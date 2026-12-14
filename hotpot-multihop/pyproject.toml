@@ -16,6 +16,7 @@ dependencies = [
 [project.optional-dependencies]
 dense = ["sentence-transformers==6.2.0", "faiss-cpu==1.15.1"]
 ner = ["spacy==3.8.16"]
+plot = ["matplotlib==3.11.2"]
 
 [dependency-groups]
 dev = ["pytest==9.1.1"]
