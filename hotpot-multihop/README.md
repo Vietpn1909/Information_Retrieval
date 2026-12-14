@@ -51,7 +51,7 @@ interface giữa các module. Các thành viên phát triển phần của mình
 | Việt | Truy xuất thưa: TF-IDF, BM25, tinh chỉnh k1/b, skip pointer, champion list, chỉ mục phân tầng | ✅ Xong |
 | Khiêm | Truy xuất dày & lai: BGE-small, FAISS, RRF, rerank bằng cross-encoder | ✅ Xong |
 | Cường | Truy xuất đa bước: sinh truy vấn bước 2, thực thể cầu nối, điều kiện dừng | Chưa bắt đầu |
-| Vinh | Đánh giá & demo: harness chấm điểm, ablation, đồ thị, phân tích lỗi, giao diện | Chưa bắt đầu |
+| Vinh | Đánh giá & demo: harness chấm điểm, ablation, đồ thị, phân tích lỗi, giao diện | ✅ Harness, demo, phân tích lỗi, nháp báo cáo ([chi tiết](docs/DANH_GIA.md)); dòng nén và 2 hop chờ M1, M4 |
 
 ## Kết quả hiện có (tập dev)
 

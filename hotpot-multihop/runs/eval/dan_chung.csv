@@ -1,0 +1,16 @@
+config,label,group,n,SP-F1,SP-P,SP-R,SP-EM
+tfidf,TF-IDF lnc.ltc,all,7405,0.387,0.3418,0.4688,0.0365
+tfidf,TF-IDF lnc.ltc,bridge,5918,0.3817,0.3345,0.4673,0.0259
+tfidf,TF-IDF lnc.ltc,comparison,1487,0.4082,0.3709,0.4748,0.0787
+bm25_tuned,"BM25 (k1=0.9, b=1.0)",all,7405,0.4106,0.3566,0.5078,0.0365
+bm25_tuned,"BM25 (k1=0.9, b=1.0)",bridge,5918,0.4048,0.3493,0.5049,0.0282
+bm25_tuned,"BM25 (k1=0.9, b=1.0)",comparison,1487,0.4339,0.3856,0.5195,0.0693
+dense_bge,Dense BGE-small,all,7405,0.4709,0.409,0.5827,0.0601
+dense_bge,Dense BGE-small,bridge,5918,0.4126,0.3547,0.5176,0.0269
+dense_bge,Dense BGE-small,comparison,1487,0.7029,0.625,0.8418,0.1923
+hybrid_rrf,Lai BM25 + dense (RRF),all,7405,0.4775,0.4141,0.5917,0.06
+hybrid_rrf,Lai BM25 + dense (RRF),bridge,5918,0.4377,0.376,0.549,0.0355
+hybrid_rrf,Lai BM25 + dense (RRF),comparison,1487,0.636,0.5657,0.7613,0.1574
+rerank_hybrid,"Lai + rerank, 1 hop",all,7405,0.577,0.5019,0.7115,0.0967
+rerank_hybrid,"Lai + rerank, 1 hop",bridge,5918,0.5319,0.459,0.6627,0.0666
+rerank_hybrid,"Lai + rerank, 1 hop",comparison,1487,0.7565,0.6727,0.9056,0.2165

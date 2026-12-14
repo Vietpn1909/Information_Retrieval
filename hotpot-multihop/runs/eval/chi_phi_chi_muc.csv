@@ -1,0 +1,7 @@
+config,label,index,index_build_s,docid_tf_mb,positions_mb,file_mb,extra_mb,extra_build_s,total_mb
+bm25_tuned,"BM25 (k1=0.9, b=1.0)",stem,14.71,34.53,23.24,70.6,0.0,0.45,34.53
+bm25_champion_r100,Champion list r=100,stem,14.71,34.53,23.24,70.6,10.13,6.47,44.66
+bm25_champion_noskip,"Champion r=500, không skip",stem,14.71,34.53,23.24,70.6,18.18,7.72,52.71
+bm25_champion,"Champion r=500, skip √P",stem,14.71,34.53,23.24,70.6,18.18,7.02,52.71
+bm25_champion_skip8,"Champion r=500, skip 8",stem,14.71,34.53,23.24,70.6,18.18,6.44,52.71
+bm25_tiered,Chỉ mục phân tầng,stem,14.71,34.53,23.24,70.6,34.53,8.66,69.06

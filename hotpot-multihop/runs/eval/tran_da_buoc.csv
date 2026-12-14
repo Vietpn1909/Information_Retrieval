@@ -1,0 +1,11 @@
+config,label,k,hop2_miss,recoverable,share
+tfidf,TF-IDF lnc.ltc,10,0.4086,0.3259,0.7975
+tfidf,TF-IDF lnc.ltc,100,0.1936,0.1653,0.8541
+bm25_tuned,"BM25 (k1=0.9, b=1.0)",10,0.3912,0.3154,0.8062
+bm25_tuned,"BM25 (k1=0.9, b=1.0)",100,0.1922,0.1623,0.8447
+dense_bge,Dense BGE-small,10,0.3829,0.3023,0.7894
+dense_bge,Dense BGE-small,100,0.1824,0.1538,0.8432
+hybrid_rrf,Lai BM25 + dense (RRF),10,0.3081,0.2552,0.8282
+hybrid_rrf,Lai BM25 + dense (RRF),100,0.1277,0.1094,0.8567
+rerank_hybrid,"Lai + rerank, 1 hop",10,0.2048,0.1687,0.8239
+rerank_hybrid,"Lai + rerank, 1 hop",100,0.1277,0.1094,0.8567

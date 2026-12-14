@@ -1,0 +1,801 @@
+config,qid,type,gold,answer,du_2_doan_vang,EM,F1,SP-EM,SP-F1,SP-P,SP-R,Joint-EM,Joint-F1
+bm25_tuned,5ae143ed55429920d5234360,bridge,1755,unknown,0,0.0,0.0,0.0,0.5,0.5,0.5,0.0,0.0
+bm25_tuned,5abc19705542993a06baf86e,bridge,Dutch,unknown,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+bm25_tuned,5ac3e0f7554299194317388b,bridge,Kevin Spacey,Kevin Spacey,0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+bm25_tuned,5ae518655542993aec5ec139,bridge,40 members,40,1,0.0,0.6667,0.0,0.2857,0.25,0.3333,0.0,0.2
+bm25_tuned,5ab985eb554299131ca42360,comparison,Greyia,Greyia,1,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+bm25_tuned,5a8753d95542994846c1cd63,comparison,yes,unknown,1,0.0,0.0,0.0,0.4,0.3333,0.5,0.0,0.0
+bm25_tuned,5ab97d0a5542996be202051e,bridge,John André,John André,1,1.0,1.0,0.0,0.4,0.3333,0.5,0.0,0.4
+bm25_tuned,5adef1b35542993a75d263af,bridge,Salma Hayek Pinault,Salma Hayek,0,0.0,0.8,0.0,0.4,0.3333,0.5,0.0,0.3333
+bm25_tuned,5a73b55855429978a71e9086,bridge,Gatwick Airport,Gatwick Airport,1,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+bm25_tuned,5ae80919554299540e5a56f6,bridge,The Changing Scottish Landscape,The Changing Scottish Landscape,1,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+bm25_tuned,5ae361605542994393b9e69b,bridge,"""Home of the Submarine Force""",unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+bm25_tuned,5ac3a76e554299741d48a2be,bridge,U2,U2,1,1.0,1.0,0.0,0.4444,0.5,0.4,0.0,0.4444
+bm25_tuned,5a7557d75542992d0ec05f68,bridge,Laurie Metcalf,unknown,0,0.0,0.0,0.0,0.5,0.5,0.5,0.0,0.0
+bm25_tuned,5a8d12ca5542994ba4e3dbe2,bridge,"Nairobi, Kenya",unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+bm25_tuned,5ab7f6d35542993667794070,bridge,Cyclic Defrost,Cyclic Defrost,1,1.0,1.0,0.0,0.5714,0.5,0.6667,0.0,0.5714
+bm25_tuned,5ac3d9135542995c82c4ac4c,bridge,729 at the 2010 census,729,1,0.0,0.4,0.0,0.3333,0.25,0.5,0.0,0.1667
+bm25_tuned,5ae129115542990adbacf722,bridge,Francis McPeake,The Braes of Balquhither,1,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+bm25_tuned,5a86769c5542994775f60776,bridge,Slaughterhouse-Five,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+bm25_tuned,5ab31864554299233954ff06,bridge,strings,Sarod,0,0.0,0.0,0.0,0.5714,0.5,0.6667,0.0,0.0
+bm25_tuned,5a7b1023554299042af8f6c2,comparison,Ride a Wild Pony,Ride a Wild Pony,1,1.0,1.0,0.0,0.3333,0.25,0.5,0.0,0.3333
+bm25_tuned,5ac19f405542991316484b5b,comparison,dogs,dogs,1,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+bm25_tuned,5ae382ee5542992e3233c430,bridge,Modern thinkers associated with classical realism are Carl von Clausewitz,Classical Realism,1,0.0,0.3333,0.0,0.5,0.5,0.5,0.0,0.1667
+bm25_tuned,5adcdf455542994ed6169c11,bridge,Royal Air Force,unknown,0,0.0,0.0,0.0,0.4,0.3333,0.5,0.0,0.0
+bm25_tuned,5ac35a7e554299741d48a257,bridge,Norwegian language,unknown,0,0.0,0.0,0.0,0.3333,0.3333,0.3333,0.0,0.0
+bm25_tuned,5ab2659e554299340b5254b2,bridge,the Parthian Empire,unknown,0,0.0,0.0,0.0,0.4,0.3333,0.5,0.0,0.0
+bm25_tuned,5adcbb815542994ed6169bde,bridge,Stone Brewing,Stone Brewing Co.,1,0.0,0.8,0.0,0.3333,0.25,0.5,0.0,0.25
+bm25_tuned,5a74f8bd5542993748c8976a,bridge,Tim Cluess,Tim Cluess,0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+bm25_tuned,5ade25ed5542997c77aded70,bridge,the Cold War (1947–91),Cold War,1,0.0,0.8,0.0,0.0,0.0,0.0,0.0,0.0
+bm25_tuned,5a78ae8b5542990784727730,bridge,about 115 miles (185 km),115 miles,1,0.0,0.5714,1.0,1.0,1.0,1.0,0.0,0.5714
+bm25_tuned,5ae12a4b55429920d52342df,bridge,Puli Alam,unknown,0,0.0,0.0,0.0,0.2857,0.25,0.3333,0.0,0.0
+bm25_tuned,5ae22eae554299495565da30,bridge,310,310,1,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+bm25_tuned,5ab6aa4c55429953192ad359,bridge,"""Kitty Hawk""",Kitty Hawk,1,1.0,1.0,0.0,0.6667,0.5,1.0,0.0,0.6667
+bm25_tuned,5adf3e835542993a75d26442,bridge,Marvel,unknown,1,0.0,0.0,0.0,0.6667,0.5,1.0,0.0,0.0
+bm25_tuned,5a8ee3a755429917b4a5be02,bridge,"Harry Lillis ""Bing"" Crosby Jr.",Bing Crosby,1,0.0,0.5714,0.0,0.8571,0.75,1.0,0.0,0.5217
+bm25_tuned,5ac0dcf25542996f0d89cc2c,bridge,Jane Mayer,unknown,0,0.0,0.0,0.0,0.4,0.3333,0.5,0.0,0.0
+bm25_tuned,5a7e618155429949594199b0,bridge,Albany,Albany County,1,0.0,0.6667,0.0,0.8571,0.75,1.0,0.0,0.5455
+bm25_tuned,5ab916e155429919ba4e23a4,bridge,Chiwetel Ejiofor,Chiwetel Ejiofor,1,1.0,1.0,0.0,0.5,0.5,0.5,0.0,0.5
+bm25_tuned,5a713b325542994082a3e6b5,bridge,Agra,unknown,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+bm25_tuned,5a87c13f5542996e4f30890c,bridge,Rome,unknown,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+bm25_tuned,5a8843cd5542994846c1ce75,bridge,Buffalo,Mwabvi river,0,0.0,0.0,0.0,0.6667,0.6667,0.6667,0.0,0.0
+bm25_tuned,5ab90d8955429916710eb0f1,bridge,Smoothie King Center,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+bm25_tuned,5ae788fa55429952e35ea964,bridge,extensive use of segues,jam band sound,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+bm25_tuned,5ae1925a554299492dc91b48,bridge,Charlotte Carnegie,Lady Charlotte Elliot,1,0.0,0.4,0.0,0.5714,0.5,0.6667,0.0,0.2222
+bm25_tuned,5ae1443855429920d5234362,bridge,World War II,World War II,1,1.0,1.0,0.0,0.5714,0.5,0.6667,0.0,0.5714
+bm25_tuned,5ac54c435542993e66e822d1,bridge,Oklahoma State University,Oklahoma State,1,0.0,0.8,0.0,0.3333,0.25,0.5,0.0,0.2857
+bm25_tuned,5a7a77425542995eb53be83e,comparison,Brady Seals,unknown,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+bm25_tuned,5a7153d05542994082a3e7dc,comparison,Nusretiye Mosque,Nusretiye Mosque,1,1.0,1.0,0.0,0.8,0.6667,1.0,0.0,0.8
+bm25_tuned,5ae361805542992e3233c3c9,bridge,Georgetown University,Georgetown University,1,1.0,1.0,0.0,0.5714,0.5,0.6667,0.0,0.5714
+bm25_tuned,5a72688c5542997f827839b2,comparison,Turkey,Turkey,1,1.0,1.0,0.0,0.8,0.6667,1.0,0.0,0.8
+bm25_tuned,5a7ce0ce554299452d57ba92,bridge,William McKinley,William McKinley,0,1.0,1.0,0.0,0.3333,0.25,0.5,0.0,0.3333
+bm25_tuned,5a83411655429966c78a6b5d,bridge,Justin Spitzer,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+bm25_tuned,5a877dd65542993e715abf79,comparison,no,unknown,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+bm25_tuned,5ab6087a554299110f2199be,comparison,yes,yes,1,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+bm25_tuned,5adbd70c55429947ff173843,bridge,Personal History,unknown,0,0.0,0.0,0.0,0.5,0.5,0.5,0.0,0.0
+bm25_tuned,5a7796e05542992a6e59df0f,bridge,Netherlands,Netherlands,1,1.0,1.0,0.0,0.8571,0.75,1.0,0.0,0.8571
+bm25_tuned,5abc030e554299642a094bdc,bridge,1945 to 1951,unknown,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+bm25_tuned,5a7bb7f2554299042af8f7b6,bridge,Gweilo,Gweilo,1,1.0,1.0,0.0,0.6667,0.5,1.0,0.0,0.6667
+bm25_tuned,5a8b3de95542997f31a41cc3,bridge,Tian Tan Buddha,1993,1,0.0,0.0,0.0,0.4,0.3333,0.5,0.0,0.0
+bm25_tuned,5ab3bfd3554299233954ff99,bridge,Dirk Werner Nowitzki,Dirk Nowitzki,0,0.0,0.8,0.0,0.3333,0.25,0.5,0.0,0.2857
+bm25_tuned,5ab9b7d555429970cfb8eb7a,bridge,Henry Lau,unknown,0,0.0,0.0,0.0,0.2857,0.25,0.3333,0.0,0.0
+bm25_tuned,5ab6bf6d55429953192ad372,comparison,no,no,0,1.0,1.0,0.0,0.2857,0.25,0.3333,0.0,0.2857
+bm25_tuned,5ae7cb9b5542994a481bbde2,bridge,Kalokuokamaile,Kalokuokamaile,1,1.0,1.0,0.0,0.5,0.5,0.5,0.0,0.5
+bm25_tuned,5ab1d6545542997061209588,bridge,Bocelli became completely blind at the age of 12,unknown,0,0.0,0.0,0.0,0.5,0.5,0.5,0.0,0.0
+bm25_tuned,5addcb215542997dc7907033,bridge,Naomi Elaine Campbell,Naomi Campbell,0,0.0,0.8,0.0,0.0,0.0,0.0,0.0,0.0
+bm25_tuned,5ae528ed5542993aec5ec16e,bridge,Revengers Tragedy,Revengers Tragedy,1,1.0,1.0,0.0,0.6667,0.6667,0.6667,0.0,0.6667
+bm25_tuned,5a8c7ced5542995e66a4761c,comparison,entertainment,entertainment industry,1,0.0,0.6667,0.0,0.8,0.6667,1.0,0.0,0.5
+bm25_tuned,5a72f74a55429901807daf59,bridge,Rosie O'Donnell,Rosie O'Donnell,1,1.0,1.0,0.0,0.3333,0.3333,0.3333,0.0,0.3333
+bm25_tuned,5ae1d4e8554299234fd04312,bridge,"Robert Ian ""Rob"" Sitch",Rob Sitch,0,0.0,0.6667,0.0,0.3333,0.25,0.5,0.0,0.25
+bm25_tuned,5a80aeef5542992097ad301a,bridge,The Shins,The Shins,1,1.0,1.0,0.0,0.3333,0.25,0.5,0.0,0.3333
+bm25_tuned,5a7f66f155429969796c1a33,bridge,Denmark–Norway–Sweden,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+bm25_tuned,5abbda84554299642a094b5b,bridge,2,Mach number,1,0.0,0.0,0.0,0.4,0.3333,0.5,0.0,0.0
+bm25_tuned,5abe3dc65542993f32c2a0c4,bridge,8,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+bm25_tuned,5ae489ab5542995ad6573d62,bridge,Mookie Blaylock,Mookie Blaylock,1,1.0,1.0,0.0,0.6667,0.5,1.0,0.0,0.6667
+bm25_tuned,5a7e1b7155429965cec5ea6c,bridge,Fiat Chrysler Automobiles N.V.,Chrysler,0,0.0,0.4,0.0,0.3333,0.25,0.5,0.0,0.1667
+bm25_tuned,5a8fae205542997ba9cb32ec,bridge,American-Canadian mystery-drama,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+bm25_tuned,5ae588cb55429960a22e0300,comparison,Chaerophyllum,Chaerophyllum,0,1.0,1.0,0.0,0.4,0.3333,0.5,0.0,0.4
+bm25_tuned,5a75e62f5542992d0ec06013,bridge,Tropicana Casino & Resort,Tropicana Casino & Resort Atlantic City,1,0.0,0.75,0.0,0.3333,0.25,0.5,0.0,0.2308
+bm25_tuned,5ac113e2554299294b21909a,bridge,"Wildhorn, Bricusse and Cuden","Frank Wildhorn, Leslie Bricusse and Steve Cuden",0,0.0,0.7273,0.0,0.25,0.25,0.25,0.0,0.1818
+bm25_tuned,5a82fe5055429966c78a6ad3,bridge,evangelical Christian,evangelical Christian,1,1.0,1.0,0.0,0.5714,0.6667,0.5,0.0,0.5714
+bm25_tuned,5a7e05ba5542995f4f402392,bridge,The Late Late Show,unknown,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+bm25_tuned,5a7264ed5542990c210a411a,bridge,Blood and soil,unknown,0,0.0,0.0,0.0,0.2857,0.25,0.3333,0.0,0.0
+bm25_tuned,5a8ed10b5542995085b374a0,bridge,The Visit,The Visit,1,1.0,1.0,0.0,0.5,0.5,0.5,0.0,0.5
+bm25_tuned,5add8f055542990dbb2f7e6d,bridge,Rudolf Höss,unknown,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+bm25_tuned,5a86ab7755429960ec39b6bf,bridge,an adventure novel,unknown,0,0.0,0.0,0.0,0.5714,0.5,0.6667,0.0,0.0
+bm25_tuned,5a7a112a5542990783324e2b,bridge,drummer,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+bm25_tuned,5ab870ee5542990e739ec8f6,bridge,Madeleine L'Engle,Madeleine L'Engle,0,1.0,1.0,0.0,0.3333,0.25,0.5,0.0,0.3333
+bm25_tuned,5a8810485542997e5c09a590,bridge,1.6 million passengers,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+bm25_tuned,5a8208ee5542990a1d231f1e,bridge,dinosaur,a large green dinosaur,1,0.0,0.5,0.0,0.5714,0.5,0.6667,0.0,0.2667
+bm25_tuned,5a86399e5542994775f60733,bridge,Punjabi/Pashtun,Norwegian,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+bm25_tuned,5a78e9a2554299148911f995,bridge,Drillers Stadium,Drillers Stadium,0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+bm25_tuned,5a84995d5542997b5ce3fee4,bridge,Alachua,unknown,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+bm25_tuned,5ab941c2554299743d22ea88,bridge,"Carolyn Janice Cherry (born September 1, 1942), better known by the pen name C. J. Cherryh,",C. J. Cherryh,0,0.0,0.3333,0.0,0.4,0.3333,0.5,0.0,0.1538
+bm25_tuned,5a8e5f1f5542995a26add4d6,comparison,Sapsali,Sapsali,1,1.0,1.0,0.0,0.6667,0.6667,0.6667,0.0,0.6667
+bm25_tuned,5abf1ad15542997ec76fd3c2,bridge,Marquis de Lafayette,Marquis de Lafayette,0,1.0,1.0,0.0,0.5714,0.5,0.6667,0.0,0.5714
+bm25_tuned,5ae5cf625542996de7b71a22,bridge,University of Texas Longhorns,University of Texas Longhorns football team,1,0.0,0.8,0.0,0.8571,1.0,0.75,0.0,0.7059
+bm25_tuned,5a7c8ae855429935c91b5207,bridge,Alexander Porfiryevich Borodin,Alexander Borodin,1,0.0,0.8,0.0,0.5714,0.5,0.6667,0.0,0.4706
+bm25_tuned,5a87106555429960ec39b71f,bridge,Rob Reiner,Rob Reiner,1,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+bm25_tuned,5a7f296f55429934daa2fd10,bridge,1974,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+bm25_tuned,5ae14b5c55429920d52343aa,bridge,Anderson Silva,Anderson Silva,1,1.0,1.0,0.0,0.3333,0.25,0.5,0.0,0.3333
+bm25_tuned,5a88b3b4554299206df2b336,comparison,music,unknown,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+bm25_tuned,5add67705542992ae4cec54f,bridge,Rafael Souza dos Anjos,unknown,0,0.0,0.0,0.0,0.5714,0.5,0.6667,0.0,0.0
+bm25_tuned,5a875fee5542996e4f3087ab,comparison,Lysiloma,unknown,0,0.0,0.0,0.0,0.4,0.3333,0.5,0.0,0.0
+bm25_tuned,5ab2b630554299545a2cfa17,comparison,yes,yes,1,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+bm25_tuned,5a851ba95542997175ce1f81,bridge,Dallas,Dallas,0,1.0,1.0,0.0,0.4,0.3333,0.5,0.0,0.4
+bm25_tuned,5ae1d0e8554299234fd0430a,bridge,Guthred or Guthfrith,Guthred,0,0.0,0.5,0.0,0.3333,0.25,0.5,0.0,0.2
+bm25_tuned,5ae1ebf95542997283cd22f2,bridge,Interstate 22,Interstate 22,1,1.0,1.0,0.0,0.3333,0.25,0.5,0.0,0.3333
+bm25_tuned,5a81d0515542990a1d231ed4,bridge,"Las Vegas Strip in Paradise, Nevada",Flamingo Las Vegas,0,0.0,0.4444,0.0,0.3333,0.25,0.5,0.0,0.1667
+bm25_tuned,5ae35e8c5542990afbd1e120,bridge,"Don Jeffrey ""Jeff"" Meldrum (born May 24, 1958) is a Professor of Anatomy and Anthropology",Jeff Meldrum and Grover Krantz,0,0.0,0.3158,0.0,0.3333,0.25,0.5,0.0,0.125
+bm25_tuned,5a87ed5b5542994846c1cdfc,bridge,GNU GPLv3,GNU GPLv3,1,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+bm25_tuned,5abc41315542993a06baf8bb,bridge,Julie Taymor,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+bm25_tuned,5a7be1ab5542997c3ec972a9,bridge,Fortean,Fortean subjects,1,0.0,0.6667,0.0,0.4,0.3333,0.5,0.0,0.25
+bm25_tuned,5a840e395542992ef85e239d,comparison,no,unknown,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+bm25_tuned,5ae8167b55429952e35eaa06,bridge,Battle of the Rosebud,Battle of the Rosebud,1,1.0,1.0,0.0,0.6667,0.5,1.0,0.0,0.6667
+bm25_tuned,5a776a805542993735360269,bridge,Double Agent,unknown,0,0.0,0.0,0.0,0.3333,0.3333,0.3333,0.0,0.0
+bm25_tuned,5ab4b9f75542990594ba9ca4,bridge,People! and The Carnabeats,People! and The Carnabeats,0,1.0,1.0,0.0,0.4,0.5,0.3333,0.0,0.4
+bm25_tuned,5a78e3b955429974737f78f1,comparison,Sherwood Stewart,unknown,0,0.0,0.0,0.0,0.5,0.5,0.5,0.0,0.0
+bm25_tuned,5a851b0d5542997175ce1f7f,comparison,yes,yes,1,1.0,1.0,0.0,0.3333,0.25,0.5,0.0,0.3333
+bm25_tuned,5a78b5f7554299148911f95b,bridge,Todd McFarlane,Todd McFarlane,1,1.0,1.0,0.0,0.5714,0.5,0.6667,0.0,0.5714
+bm25_tuned,5ab4304a55429942dd415ec5,bridge,South America,unknown,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+bm25_tuned,5a72dcb45542992359bc31af,bridge,Aloe Vera of America,Aloe Vera of America,1,1.0,1.0,0.0,0.4,0.3333,0.5,0.0,0.4
+bm25_tuned,5a7e0ed25542991319bc9424,bridge,"November 1, 2000",unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+bm25_tuned,5ab9e477554299232ef4a25d,comparison,Woolworth Building,Woolworth Building,1,1.0,1.0,0.0,0.4,0.3333,0.5,0.0,0.4
+bm25_tuned,5ab900045542991b5579f0c0,bridge,"Midtown Manhattan in New York City,",unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+bm25_tuned,5ab6e848554299710c8d1faa,bridge,"August 19, 1968",unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+bm25_tuned,5a7dc2495542997cc2c4749a,bridge,1984 South Asian Games,1984 South Asian Games,1,1.0,1.0,0.0,0.5714,0.5,0.6667,0.0,0.5714
+bm25_tuned,5a84e9d35542994c784dda84,bridge,the Switzerland national team,Switzerland,1,0.0,0.5,0.0,0.5714,0.5,0.6667,0.0,0.3077
+bm25_tuned,5a7cfea2554299452d57babe,comparison,Werner Herzog Eats His Shoe,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+bm25_tuned,5ae497f15542995ad6573db8,bridge,Distillery,unknown,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+bm25_tuned,5ae2133e554299495565d9e3,bridge,Kristine Leahy,Kristine Leahy,1,1.0,1.0,0.0,0.3636,0.5,0.2857,0.0,0.3636
+bm25_tuned,5abfe1115542997d64295909,bridge,Native American,paranormal,0,0.0,0.0,0.0,0.4,0.3333,0.5,0.0,0.0
+bm25_tuned,5a8ce55f554299441c6b9f62,bridge,Tulsa,Tulsa,1,1.0,1.0,0.0,0.6667,0.5,1.0,0.0,0.6667
+bm25_tuned,5a7c47c35542990527d55481,bridge,Army & Navy Stores,House of Fraser,1,0.0,0.0,0.0,0.6667,0.5,1.0,0.0,0.0
+bm25_tuned,5ab4107a554299753aec5a2f,bridge,1961,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+bm25_tuned,5a774e415542994aec3b7280,bridge,Kait Parker,Kait Parker,1,1.0,1.0,0.0,0.2857,0.25,0.3333,0.0,0.2857
+bm25_tuned,5abdf06355429976d4830a2d,bridge,against the feather of truth,against the feather of truth,1,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+bm25_tuned,5a8ac4dd5542992d82986f76,bridge,Barnoldswick,Barnoldswick,1,1.0,1.0,0.0,0.8571,0.75,1.0,0.0,0.8571
+bm25_tuned,5a8f503c5542992414482a34,bridge,English,unknown,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+bm25_tuned,5a8ec55f5542995a26add50c,bridge,4145 ft,unknown,0,0.0,0.0,0.0,0.5714,0.5,0.6667,0.0,0.0
+bm25_tuned,5ae1338d55429901ffe4ade1,bridge,the green fairy,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+bm25_tuned,5a7bea3d5542996dd594b847,bridge,Sean Maguire,Sean Maguire,0,1.0,1.0,0.0,0.5,0.5,0.5,0.0,0.5
+bm25_tuned,5a7f567e5542992097ad2f22,bridge,2001,unknown,1,0.0,0.0,0.0,0.6667,0.5,1.0,0.0,0.0
+bm25_tuned,5ac26ac15542992f1f2b38bc,bridge,Sam Phillips,Hustle & Flow,0,0.0,0.0,0.0,0.4,0.3333,0.5,0.0,0.0
+bm25_tuned,5adbcc085542996e6852523c,bridge,"poi, Kalua pig, poke, lomi salmon, opihi, haupia",unknown,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+bm25_tuned,5ae531695542990ba0bbb1fb,bridge,1945,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+bm25_tuned,5ac2cb09554299657fa29066,bridge,Texas Longhorns men's basketball team,Texas Longhorns,1,0.0,0.5714,0.0,0.2857,0.25,0.3333,0.0,0.1739
+bm25_tuned,5a82817555429954d2e2eb5a,bridge,"""Naked Killer""",Naked Killer,1,1.0,1.0,0.0,0.8,0.6667,1.0,0.0,0.8
+bm25_tuned,5ae34b275542992e3233c371,bridge,Outstanding Lighting Design,Drama Desk Award for Outstanding Lighting Design,1,0.0,0.6,0.0,0.5,0.5,0.5,0.0,0.3
+bm25_tuned,5a74f5155542993748c89750,comparison,The Colomac Mine,Colomac Mine,1,1.0,1.0,0.0,0.5714,0.5,0.6667,0.0,0.5714
+bm25_tuned,5add0f635542994ed6169c56,comparison,yes,unknown,1,0.0,0.0,1.0,1.0,1.0,1.0,0.0,0.0
+bm25_tuned,5ab4428c5542990594ba9bda,comparison,yes,unknown,0,0.0,0.0,0.0,0.5,0.5,0.5,0.0,0.0
+bm25_tuned,5a721a7655429971e9dc9271,bridge,Christopher Rich,unknown,0,0.0,0.0,0.0,0.5,0.5,0.5,0.0,0.0
+bm25_tuned,5ae532365542992663a4f150,bridge,2015,2015,0,1.0,1.0,0.0,0.3333,0.25,0.5,0.0,0.3333
+bm25_tuned,5a72f1cf5542994cef4bc414,bridge,Gary Oldman,unknown,0,0.0,0.0,0.0,0.5714,0.5,0.6667,0.0,0.0
+bm25_tuned,5a749e1855429979e28829c3,comparison,Emilio Ángel Sánchez Vicario,Emilio Sánchez,1,0.0,0.6667,0.0,0.8,0.6667,1.0,0.0,0.5714
+bm25_tuned,5a8b051255429971feec460e,bridge,U.S. Senator Pat McCarran,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+bm25_tuned,5a7616755542992d0ec06028,bridge,"Gulfport, Biloxi",unknown,0,0.0,0.0,0.0,0.4,0.3333,0.5,0.0,0.0
+bm25_tuned,5ac0fd56554299012d1db679,bridge,Missouri,Missouri,1,1.0,1.0,0.0,0.3333,0.25,0.5,0.0,0.3333
+bm25_tuned,5adde73f5542992200553b94,bridge,comic,Marvel Comics,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+bm25_tuned,5ab506a05542990594ba9cd6,comparison,Sonerila,Sonerila,1,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+bm25_tuned,5a7f57a45542992097ad2f29,bridge,"Liberal ""Venstre"" party",Venstre,1,0.0,0.5,0.0,0.3333,0.25,0.5,0.0,0.2
+bm25_tuned,5a8dee2455429917b4a5bce1,bridge,Pineapple Express,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+bm25_tuned,5a7cd7f055429909bec7683e,bridge,Juilliard School,Juilliard School,0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+bm25_tuned,5a7cb8bc554299452d57b9be,bridge,"27,000","27,000",1,1.0,1.0,0.0,0.6667,0.5,1.0,0.0,0.6667
+bm25_tuned,5ab9547755429970cfb8ea6c,bridge,87,87,1,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+bm25_tuned,5a8cfa2e554299585d9e378b,bridge,professional footballer,unknown,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+bm25_tuned,5ab67bd355429954757d32f2,bridge,New York Giants,New York Giants,1,1.0,1.0,0.0,0.6667,0.5,1.0,0.0,0.6667
+bm25_tuned,5abecdf45542997719eab5d4,bridge,Polk,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+bm25_tuned,5a7e37095542995ed0d166d5,comparison,Sinclair Hill,Sinclair Hill,1,1.0,1.0,0.0,0.4,0.3333,0.5,0.0,0.4
+bm25_tuned,5a8f18d555429918e830d189,bridge,Caistor is a town,Caistor,1,0.0,0.5,0.0,0.8571,0.75,1.0,0.0,0.4615
+bm25_tuned,5a7b85ac5542997c3ec971ef,bridge,Robot Overlords,Robot Overlords,1,1.0,1.0,0.0,0.4,0.3333,0.5,0.0,0.4
+bm25_tuned,5ae617285542996de7b71b4c,bridge,South African-born,unknown,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+bm25_tuned,5ae7247b5542992ae0d163c1,bridge,"November 10, 2017","November 10, 2017",1,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+bm25_tuned,5ae0ae4555429945ae959419,bridge,A mermaid,unknown,0,0.0,0.0,0.0,0.5714,0.5,0.6667,0.0,0.0
+bm25_tuned,5ae306115542992decbdcdc4,bridge,Hormel Foods Corporation,Spam,0,0.0,0.0,0.0,0.4,0.3333,0.5,0.0,0.0
+bm25_tuned,5ade4fcc5542997c77adeded,bridge,"Wilhelmus Simon Petrus Fortuijn, known as Pim Fortuyn",Pim Fortuyn,1,0.0,0.4,0.0,0.8,0.6667,1.0,0.0,0.3636
+bm25_tuned,5abdd08d5542991f6610604c,bridge,Guardians of the Galaxy Vol. 2,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+bm25_tuned,5a72abb95542992359bc3162,comparison,Smith!,unknown,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+bm25_tuned,5a7f54665542992097ad2f1a,bridge,Bow River and the Elbow River,unknown,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+bm25_tuned,5ae0bc185542993d6555ec29,bridge,Ben Savage,unknown,0,0.0,0.0,0.0,0.5714,0.5,0.6667,0.0,0.0
+bm25_tuned,5a864d9e5542994775f6073d,comparison,no,no,1,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+bm25_tuned,5ae5b25d5542990ba0bbb2bb,comparison,Christopher Haden-Guest,unknown,0,0.0,0.0,0.0,0.4,0.3333,0.5,0.0,0.0
+bm25_tuned,5ae5e62455429929b0807a07,bridge,Italian,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+bm25_tuned,5ae0120155429925eb1afbfb,bridge,"My Boss, My Hero",unknown,0,0.0,0.0,0.0,0.5714,0.5,0.6667,0.0,0.0
+bm25_tuned,5abe87cb5542993f32c2a156,bridge,state-franchised,National Lottery,0,0.0,0.0,0.0,0.4,0.3333,0.5,0.0,0.0
+bm25_tuned,5ae2b770554299495565db0f,bridge,March and April,March and April,1,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+bm25_tuned,5a7af2a455429931da12c998,bridge,Miami,Miami,1,1.0,1.0,0.0,0.2857,0.25,0.3333,0.0,0.2857
+bm25_tuned,5a7af23a55429931da12c994,bridge,The Suite Life of Zack & Cody,The Suite Life of Zack & Cody,1,1.0,1.0,0.0,0.4,0.3333,0.5,0.0,0.4
+bm25_tuned,5ab8634e5542990e739ec8de,bridge,The Vanguard Group,no value premium exists,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+bm25_tuned,5a8836445542997e5c09a5a5,bridge,public,private,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+bm25_tuned,5ae127c9554299422ee99612,bridge,Nelson County,unknown,0,0.0,0.0,0.0,0.5,0.5,0.5,0.0,0.0
+bm25_tuned,5ac194db55429964131be23a,bridge,Protestantism,Lutheranism,1,0.0,0.0,0.0,0.6667,0.5,1.0,0.0,0.0
+bm25_tuned,5ab8eabb5542991b5579f03d,bridge,Chrysler,Chrysler,1,1.0,1.0,0.0,0.2857,0.25,0.3333,0.0,0.2857
+bm25_tuned,5ab234c65542993be8fa98c6,bridge,Luca Guadagnino,Luca Guadagnino,1,1.0,1.0,0.0,0.3333,0.25,0.5,0.0,0.3333
+bm25_tuned,5ae524415542992663a4f121,bridge,"Helsinki, Finland",unknown,0,0.0,0.0,0.0,0.25,0.25,0.25,0.0,0.0
+bm25_tuned,5a7e42df5542994959419954,bridge,Ghanaian national team,unknown,0,0.0,0.0,0.0,0.5714,0.5,0.6667,0.0,0.0
+bm25_tuned,5abffc0d5542990832d3a1e2,bridge,nuclear weapons,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+bm25_tuned,5ae6914755429908198fa627,bridge,January 2001,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+bm25_tuned,5ae78f3b554299540e5a5608,bridge,CBS,The CW,0,0.0,0.0,0.0,0.4,0.3333,0.5,0.0,0.0
+bm25_tuned,5a8b46925542995d1e6f133c,bridge,"August 11, 1946",unknown,0,0.0,0.0,0.0,0.4,0.3333,0.5,0.0,0.0
+bm25_tuned,5ab4f7fc5542991779162d43,bridge,Volta,Volta Region,1,0.0,0.6667,0.0,0.6667,0.5,1.0,0.0,0.4
+hybrid_rrf,5ae143ed55429920d5234360,bridge,1755,1755,1,1.0,1.0,0.0,0.4,0.3333,0.5,0.0,0.4
+hybrid_rrf,5abc19705542993a06baf86e,bridge,Dutch,unknown,0,0.0,0.0,0.0,0.4,0.3333,0.5,0.0,0.0
+hybrid_rrf,5ac3e0f7554299194317388b,bridge,Kevin Spacey,unknown,1,0.0,0.0,0.0,0.4,0.3333,0.5,0.0,0.0
+hybrid_rrf,5ae518655542993aec5ec139,bridge,40 members,unknown,0,0.0,0.0,0.0,0.2857,0.25,0.3333,0.0,0.0
+hybrid_rrf,5ab985eb554299131ca42360,comparison,Greyia,Greyia,1,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+hybrid_rrf,5a8753d95542994846c1cd63,comparison,yes,unknown,1,0.0,0.0,0.0,0.6667,0.5,1.0,0.0,0.0
+hybrid_rrf,5ab97d0a5542996be202051e,bridge,John André,John André,1,1.0,1.0,0.0,0.4,0.3333,0.5,0.0,0.4
+hybrid_rrf,5adef1b35542993a75d263af,bridge,Salma Hayek Pinault,Salma Hayek,1,0.0,0.8,0.0,0.4,0.3333,0.5,0.0,0.3333
+hybrid_rrf,5a73b55855429978a71e9086,bridge,Gatwick Airport,Gatwick Airport,1,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+hybrid_rrf,5ae80919554299540e5a56f6,bridge,The Changing Scottish Landscape,The Changing Scottish Landscape,1,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+hybrid_rrf,5ae361605542994393b9e69b,bridge,"""Home of the Submarine Force""",unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+hybrid_rrf,5ac3a76e554299741d48a2be,bridge,U2,U2,1,1.0,1.0,0.0,0.6667,0.75,0.6,0.0,0.6667
+hybrid_rrf,5a7557d75542992d0ec05f68,bridge,Laurie Metcalf,Laurie Metcalf,1,1.0,1.0,0.0,0.75,0.75,0.75,0.0,0.75
+hybrid_rrf,5a8d12ca5542994ba4e3dbe2,bridge,"Nairobi, Kenya",unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+hybrid_rrf,5ab7f6d35542993667794070,bridge,Cyclic Defrost,Cyclic Defrost,1,1.0,1.0,0.0,0.2857,0.25,0.3333,0.0,0.2857
+hybrid_rrf,5ac3d9135542995c82c4ac4c,bridge,729 at the 2010 census,729,1,0.0,0.4,0.0,0.3333,0.25,0.5,0.0,0.1667
+hybrid_rrf,5ae129115542990adbacf722,bridge,Francis McPeake,Robert Tannahill,1,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+hybrid_rrf,5a86769c5542994775f60776,bridge,Slaughterhouse-Five,Slaughterhouse-Five,1,1.0,1.0,0.0,0.6667,0.5,1.0,0.0,0.6667
+hybrid_rrf,5ab31864554299233954ff06,bridge,strings,Sarod,0,0.0,0.0,0.0,0.5714,0.5,0.6667,0.0,0.0
+hybrid_rrf,5a7b1023554299042af8f6c2,comparison,Ride a Wild Pony,Ride a Wild Pony,1,1.0,1.0,0.0,0.8,0.6667,1.0,0.0,0.8
+hybrid_rrf,5ac19f405542991316484b5b,comparison,dogs,dogs,1,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+hybrid_rrf,5ae382ee5542992e3233c430,bridge,Modern thinkers associated with classical realism are Carl von Clausewitz,Classical Realism,1,0.0,0.3333,0.0,0.5,0.5,0.5,0.0,0.1667
+hybrid_rrf,5adcdf455542994ed6169c11,bridge,Royal Air Force,Royal Air Force,1,1.0,1.0,0.0,0.8,0.6667,1.0,0.0,0.8
+hybrid_rrf,5ac35a7e554299741d48a257,bridge,Norwegian language,Norwegian,1,0.0,0.6667,0.0,0.3333,0.3333,0.3333,0.0,0.2222
+hybrid_rrf,5ab2659e554299340b5254b2,bridge,the Parthian Empire,Parthian Empire,1,1.0,1.0,0.0,0.3333,0.25,0.5,0.0,0.3333
+hybrid_rrf,5adcbb815542994ed6169bde,bridge,Stone Brewing,Stone Brewing Co.,1,0.0,0.8,0.0,0.6667,0.5,1.0,0.0,0.5
+hybrid_rrf,5a74f8bd5542993748c8976a,bridge,Tim Cluess,unknown,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+hybrid_rrf,5ade25ed5542997c77aded70,bridge,the Cold War (1947–91),Cold War,1,0.0,0.8,0.0,0.0,0.0,0.0,0.0,0.0
+hybrid_rrf,5a78ae8b5542990784727730,bridge,about 115 miles (185 km),115 miles,1,0.0,0.5714,1.0,1.0,1.0,1.0,0.0,0.5714
+hybrid_rrf,5ae12a4b55429920d52342df,bridge,Puli Alam,Baraki Barak,0,0.0,0.0,0.0,0.2857,0.25,0.3333,0.0,0.0
+hybrid_rrf,5ae22eae554299495565da30,bridge,310,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+hybrid_rrf,5ab6aa4c55429953192ad359,bridge,"""Kitty Hawk""",unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+hybrid_rrf,5adf3e835542993a75d26442,bridge,Marvel,unknown,1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+hybrid_rrf,5a8ee3a755429917b4a5be02,bridge,"Harry Lillis ""Bing"" Crosby Jr.",Bing Crosby,1,0.0,0.5714,0.0,0.8571,0.75,1.0,0.0,0.5217
+hybrid_rrf,5ac0dcf25542996f0d89cc2c,bridge,Jane Mayer,unknown,0,0.0,0.0,0.0,0.4,0.3333,0.5,0.0,0.0
+hybrid_rrf,5a7e618155429949594199b0,bridge,Albany,Albany County,0,0.0,0.6667,0.0,0.5714,0.5,0.6667,0.0,0.3636
+hybrid_rrf,5ab916e155429919ba4e23a4,bridge,Chiwetel Ejiofor,Chiwetel Ejiofor,1,1.0,1.0,0.0,0.4,0.3333,0.5,0.0,0.4
+hybrid_rrf,5a713b325542994082a3e6b5,bridge,Agra,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+hybrid_rrf,5a87c13f5542996e4f30890c,bridge,Rome,unknown,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+hybrid_rrf,5a8843cd5542994846c1ce75,bridge,Buffalo,Mwabvi river,1,0.0,0.0,0.0,0.5714,0.5,0.6667,0.0,0.0
+hybrid_rrf,5ab90d8955429916710eb0f1,bridge,Smoothie King Center,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+hybrid_rrf,5ae788fa55429952e35ea964,bridge,extensive use of segues,segues,1,0.0,0.4,0.0,0.3333,0.25,0.5,0.0,0.1667
+hybrid_rrf,5ae1925a554299492dc91b48,bridge,Charlotte Carnegie,unknown,0,0.0,0.0,0.0,0.5714,0.5,0.6667,0.0,0.0
+hybrid_rrf,5ae1443855429920d5234362,bridge,World War II,World War II,1,1.0,1.0,0.0,0.5714,0.5,0.6667,0.0,0.5714
+hybrid_rrf,5ac54c435542993e66e822d1,bridge,Oklahoma State University,Oklahoma State,1,0.0,0.8,0.0,0.3333,0.25,0.5,0.0,0.2857
+hybrid_rrf,5a7a77425542995eb53be83e,comparison,Brady Seals,Brady Seals,1,1.0,1.0,0.0,0.25,0.25,0.25,0.0,0.25
+hybrid_rrf,5a7153d05542994082a3e7dc,comparison,Nusretiye Mosque,Nusretiye Mosque,1,1.0,1.0,0.0,0.3333,0.25,0.5,0.0,0.3333
+hybrid_rrf,5ae361805542992e3233c3c9,bridge,Georgetown University,Georgetown University,1,1.0,1.0,0.0,0.5714,0.5,0.6667,0.0,0.5714
+hybrid_rrf,5a72688c5542997f827839b2,comparison,Turkey,Turkey,1,1.0,1.0,0.0,0.8,0.6667,1.0,0.0,0.8
+hybrid_rrf,5a7ce0ce554299452d57ba92,bridge,William McKinley,William McKinley,1,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+hybrid_rrf,5a83411655429966c78a6b5d,bridge,Justin Spitzer,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+hybrid_rrf,5a877dd65542993e715abf79,comparison,no,no,1,1.0,1.0,0.0,0.3333,0.25,0.5,0.0,0.3333
+hybrid_rrf,5ab6087a554299110f2199be,comparison,yes,unknown,1,0.0,0.0,1.0,1.0,1.0,1.0,0.0,0.0
+hybrid_rrf,5adbd70c55429947ff173843,bridge,Personal History,unknown,0,0.0,0.0,0.0,0.5,0.5,0.5,0.0,0.0
+hybrid_rrf,5a7796e05542992a6e59df0f,bridge,Netherlands,Netherlands,1,1.0,1.0,0.0,0.8571,0.75,1.0,0.0,0.8571
+hybrid_rrf,5abc030e554299642a094bdc,bridge,1945 to 1951,unknown,0,0.0,0.0,0.0,0.4,0.3333,0.5,0.0,0.0
+hybrid_rrf,5a7bb7f2554299042af8f7b6,bridge,Gweilo,Gweilo,1,1.0,1.0,0.0,0.6667,0.5,1.0,0.0,0.6667
+hybrid_rrf,5a8b3de95542997f31a41cc3,bridge,Tian Tan Buddha,unknown,0,0.0,0.0,0.0,0.4,0.3333,0.5,0.0,0.0
+hybrid_rrf,5ab3bfd3554299233954ff99,bridge,Dirk Werner Nowitzki,Dirk Nowitzki,1,0.0,0.8,0.0,0.6667,0.5,1.0,0.0,0.5714
+hybrid_rrf,5ab9b7d555429970cfb8eb7a,bridge,Henry Lau,unknown,0,0.0,0.0,0.0,0.2857,0.25,0.3333,0.0,0.0
+hybrid_rrf,5ab6bf6d55429953192ad372,comparison,no,no,1,1.0,1.0,0.0,0.2857,0.25,0.3333,0.0,0.2857
+hybrid_rrf,5ae7cb9b5542994a481bbde2,bridge,Kalokuokamaile,Kalokuokamaile,1,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+hybrid_rrf,5ab1d6545542997061209588,bridge,Bocelli became completely blind at the age of 12,12,1,0.0,0.2222,0.0,0.5,0.5,0.5,0.0,0.1111
+hybrid_rrf,5addcb215542997dc7907033,bridge,Naomi Elaine Campbell,Naomi Campbell,1,0.0,0.8,0.0,0.5714,0.5,0.6667,0.0,0.4706
+hybrid_rrf,5ae528ed5542993aec5ec16e,bridge,Revengers Tragedy,Revengers Tragedy,1,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+hybrid_rrf,5a8c7ced5542995e66a4761c,comparison,entertainment,entertainment industry,1,0.0,0.6667,0.0,0.8,0.6667,1.0,0.0,0.5
+hybrid_rrf,5a72f74a55429901807daf59,bridge,Rosie O'Donnell,unknown,0,0.0,0.0,0.0,0.3333,0.3333,0.3333,0.0,0.0
+hybrid_rrf,5ae1d4e8554299234fd04312,bridge,"Robert Ian ""Rob"" Sitch",Rob Sitch,1,0.0,0.6667,0.0,0.3333,0.25,0.5,0.0,0.25
+hybrid_rrf,5a80aeef5542992097ad301a,bridge,The Shins,The Shins,1,1.0,1.0,0.0,0.3333,0.25,0.5,0.0,0.3333
+hybrid_rrf,5a7f66f155429969796c1a33,bridge,Denmark–Norway–Sweden,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+hybrid_rrf,5abbda84554299642a094b5b,bridge,2,Mach number,1,0.0,0.0,0.0,0.4,0.3333,0.5,0.0,0.0
+hybrid_rrf,5abe3dc65542993f32c2a0c4,bridge,8,8,1,1.0,1.0,0.0,0.3333,0.25,0.5,0.0,0.3333
+hybrid_rrf,5ae489ab5542995ad6573d62,bridge,Mookie Blaylock,Mookie Blaylock,0,1.0,1.0,0.0,0.3333,0.25,0.5,0.0,0.3333
+hybrid_rrf,5a7e1b7155429965cec5ea6c,bridge,Fiat Chrysler Automobiles N.V.,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+hybrid_rrf,5a8fae205542997ba9cb32ec,bridge,American-Canadian mystery-drama,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+hybrid_rrf,5ae588cb55429960a22e0300,comparison,Chaerophyllum,Chaerophyllum,1,1.0,1.0,0.0,0.3333,0.25,0.5,0.0,0.3333
+hybrid_rrf,5a75e62f5542992d0ec06013,bridge,Tropicana Casino & Resort,Tropicana Casino & Resort Atlantic City,1,0.0,0.75,0.0,0.3333,0.25,0.5,0.0,0.2308
+hybrid_rrf,5ac113e2554299294b21909a,bridge,"Wildhorn, Bricusse and Cuden","Frank Wildhorn, Leslie Bricusse and Steve Cuden",0,0.0,0.7273,0.0,0.25,0.25,0.25,0.0,0.1818
+hybrid_rrf,5a82fe5055429966c78a6ad3,bridge,evangelical Christian,Christian,1,0.0,0.6667,1.0,1.0,1.0,1.0,0.0,0.6667
+hybrid_rrf,5a7e05ba5542995f4f402392,bridge,The Late Late Show,The Late Late Show,1,1.0,1.0,0.0,0.6667,0.5,1.0,0.0,0.6667
+hybrid_rrf,5a7264ed5542990c210a411a,bridge,Blood and soil,Blood and soil,1,1.0,1.0,0.0,0.2857,0.25,0.3333,0.0,0.2857
+hybrid_rrf,5a8ed10b5542995085b374a0,bridge,The Visit,The Visit,1,1.0,1.0,0.0,0.4,0.3333,0.5,0.0,0.4
+hybrid_rrf,5add8f055542990dbb2f7e6d,bridge,Rudolf Höss,Kurt Gerstein,1,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+hybrid_rrf,5a86ab7755429960ec39b6bf,bridge,an adventure novel,unknown,0,0.0,0.0,0.0,0.5714,0.5,0.6667,0.0,0.0
+hybrid_rrf,5a7a112a5542990783324e2b,bridge,drummer,drummers,1,0.0,0.0,0.0,0.4,0.3333,0.5,0.0,0.0
+hybrid_rrf,5ab870ee5542990e739ec8f6,bridge,Madeleine L'Engle,Madeleine L'Engle,0,1.0,1.0,0.0,0.3333,0.25,0.5,0.0,0.3333
+hybrid_rrf,5a8810485542997e5c09a590,bridge,1.6 million passengers,over 1.6 million,1,0.0,0.6667,0.0,0.6667,0.5,1.0,0.0,0.4444
+hybrid_rrf,5a8208ee5542990a1d231f1e,bridge,dinosaur,a large green dinosaur,1,0.0,0.5,0.0,0.5714,0.5,0.6667,0.0,0.2667
+hybrid_rrf,5a86399e5542994775f60733,bridge,Punjabi/Pashtun,Norwegian,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+hybrid_rrf,5a78e9a2554299148911f995,bridge,Drillers Stadium,Drillers Stadium,1,1.0,1.0,0.0,0.3333,0.25,0.5,0.0,0.3333
+hybrid_rrf,5a84995d5542997b5ce3fee4,bridge,Alachua,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+hybrid_rrf,5ab941c2554299743d22ea88,bridge,"Carolyn Janice Cherry (born September 1, 1942), better known by the pen name C. J. Cherryh,",C. J. Cherryh,1,0.0,0.3333,0.0,0.6667,0.5,1.0,0.0,0.2857
+hybrid_rrf,5a8e5f1f5542995a26add4d6,comparison,Sapsali,Sapsali,1,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+hybrid_rrf,5abf1ad15542997ec76fd3c2,bridge,Marquis de Lafayette,Marquis de Lafayette,1,1.0,1.0,0.0,0.8571,0.75,1.0,0.0,0.8571
+hybrid_rrf,5ae5cf625542996de7b71a22,bridge,University of Texas Longhorns,University of Texas Longhorns,1,1.0,1.0,0.0,0.8571,1.0,0.75,0.0,0.8571
+hybrid_rrf,5a7c8ae855429935c91b5207,bridge,Alexander Porfiryevich Borodin,Alexander Borodin,1,0.0,0.8,1.0,1.0,1.0,1.0,0.0,0.8
+hybrid_rrf,5a87106555429960ec39b71f,bridge,Rob Reiner,Rob Reiner,1,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+hybrid_rrf,5a7f296f55429934daa2fd10,bridge,1974,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+hybrid_rrf,5ae14b5c55429920d52343aa,bridge,Anderson Silva,Turkey,1,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+hybrid_rrf,5a88b3b4554299206df2b336,comparison,music,opera,1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+hybrid_rrf,5add67705542992ae4cec54f,bridge,Rafael Souza dos Anjos,Rafael Dos Anjos,1,0.0,0.8571,0.0,0.5714,0.5,0.6667,0.0,0.5
+hybrid_rrf,5a875fee5542996e4f3087ab,comparison,Lysiloma,unknown,1,0.0,0.0,0.0,0.8,0.6667,1.0,0.0,0.0
+hybrid_rrf,5ab2b630554299545a2cfa17,comparison,yes,yes,1,1.0,1.0,0.0,0.6667,0.5,1.0,0.0,0.6667
+hybrid_rrf,5a851ba95542997175ce1f81,bridge,Dallas,Dallas,1,1.0,1.0,0.0,0.3333,0.25,0.5,0.0,0.3333
+hybrid_rrf,5ae1d0e8554299234fd0430a,bridge,Guthred or Guthfrith,Guthred,1,0.0,0.5,0.0,0.3333,0.25,0.5,0.0,0.2
+hybrid_rrf,5ae1ebf95542997283cd22f2,bridge,Interstate 22,Interstate 22,1,1.0,1.0,0.0,0.3333,0.25,0.5,0.0,0.3333
+hybrid_rrf,5a81d0515542990a1d231ed4,bridge,"Las Vegas Strip in Paradise, Nevada",Flamingo Las Vegas,0,0.0,0.4444,0.0,0.3333,0.25,0.5,0.0,0.1667
+hybrid_rrf,5ae35e8c5542990afbd1e120,bridge,"Don Jeffrey ""Jeff"" Meldrum (born May 24, 1958) is a Professor of Anatomy and Anthropology",Jeff Meldrum and Grover Krantz,0,0.0,0.3158,0.0,0.4,0.3333,0.5,0.0,0.1395
+hybrid_rrf,5a87ed5b5542994846c1cdfc,bridge,GNU GPLv3,GNU GPLv3,1,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+hybrid_rrf,5abc41315542993a06baf8bb,bridge,Julie Taymor,Julie Taymor,1,1.0,1.0,0.0,0.8,0.6667,1.0,0.0,0.8
+hybrid_rrf,5a7be1ab5542997c3ec972a9,bridge,Fortean,Fortean subjects,1,0.0,0.6667,0.0,0.4,0.3333,0.5,0.0,0.25
+hybrid_rrf,5a840e395542992ef85e239d,comparison,no,no,1,1.0,1.0,0.0,0.3333,0.25,0.5,0.0,0.3333
+hybrid_rrf,5ae8167b55429952e35eaa06,bridge,Battle of the Rosebud,Battle of the Rosebud,1,1.0,1.0,0.0,0.6667,0.5,1.0,0.0,0.6667
+hybrid_rrf,5a776a805542993735360269,bridge,Double Agent,unknown,0,0.0,0.0,0.0,0.3333,0.3333,0.3333,0.0,0.0
+hybrid_rrf,5ab4b9f75542990594ba9ca4,bridge,People! and The Carnabeats,People! and The Carnabeats,0,1.0,1.0,0.0,0.3333,0.3333,0.3333,0.0,0.3333
+hybrid_rrf,5a78e3b955429974737f78f1,comparison,Sherwood Stewart,Sherwood Stewart,1,1.0,1.0,0.0,0.8,0.6667,1.0,0.0,0.8
+hybrid_rrf,5a851b0d5542997175ce1f7f,comparison,yes,yes,1,1.0,1.0,0.0,0.6667,0.5,1.0,0.0,0.6667
+hybrid_rrf,5a78b5f7554299148911f95b,bridge,Todd McFarlane,Todd McFarlane,1,1.0,1.0,0.0,0.5714,0.5,0.6667,0.0,0.5714
+hybrid_rrf,5ab4304a55429942dd415ec5,bridge,South America,unknown,0,0.0,0.0,0.0,0.4,0.3333,0.5,0.0,0.0
+hybrid_rrf,5a72dcb45542992359bc31af,bridge,Aloe Vera of America,unknown,0,0.0,0.0,0.0,0.4,0.3333,0.5,0.0,0.0
+hybrid_rrf,5a7e0ed25542991319bc9424,bridge,"November 1, 2000",unknown,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+hybrid_rrf,5ab9e477554299232ef4a25d,comparison,Woolworth Building,Woolworth Building,1,1.0,1.0,0.0,0.8,0.6667,1.0,0.0,0.8
+hybrid_rrf,5ab900045542991b5579f0c0,bridge,"Midtown Manhattan in New York City,",Midtown Manhattan in New York City,1,1.0,1.0,0.0,0.3333,0.25,0.5,0.0,0.3333
+hybrid_rrf,5ab6e848554299710c8d1faa,bridge,"August 19, 1968","August 19, 1968",1,1.0,1.0,0.0,0.8,0.6667,1.0,0.0,0.8
+hybrid_rrf,5a7dc2495542997cc2c4749a,bridge,1984 South Asian Games,1984 South Asian Games,1,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+hybrid_rrf,5a84e9d35542994c784dda84,bridge,the Switzerland national team,Switzerland,1,0.0,0.5,1.0,1.0,1.0,1.0,0.0,0.5
+hybrid_rrf,5a7cfea2554299452d57babe,comparison,Werner Herzog Eats His Shoe,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+hybrid_rrf,5ae497f15542995ad6573db8,bridge,Distillery,unknown,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+hybrid_rrf,5ae2133e554299495565d9e3,bridge,Kristine Leahy,Kristine Leahy,1,1.0,1.0,0.0,0.7273,1.0,0.5714,0.0,0.7273
+hybrid_rrf,5abfe1115542997d64295909,bridge,Native American,unknown,0,0.0,0.0,0.0,0.4,0.3333,0.5,0.0,0.0
+hybrid_rrf,5a8ce55f554299441c6b9f62,bridge,Tulsa,"Tulsa, Oklahoma",1,0.0,0.6667,0.0,0.6667,0.5,1.0,0.0,0.4
+hybrid_rrf,5a7c47c35542990527d55481,bridge,Army & Navy Stores,House of Fraser,1,0.0,0.0,0.0,0.6667,0.5,1.0,0.0,0.0
+hybrid_rrf,5ab4107a554299753aec5a2f,bridge,1961,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+hybrid_rrf,5a774e415542994aec3b7280,bridge,Kait Parker,Kait Parker,1,1.0,1.0,0.0,0.2857,0.25,0.3333,0.0,0.2857
+hybrid_rrf,5abdf06355429976d4830a2d,bridge,against the feather of truth,heart was weighed against the feather of truth,1,0.0,0.7273,0.0,0.3333,0.25,0.5,0.0,0.2222
+hybrid_rrf,5a8ac4dd5542992d82986f76,bridge,Barnoldswick,Barnoldswick,1,1.0,1.0,0.0,0.2857,0.25,0.3333,0.0,0.2857
+hybrid_rrf,5a8f503c5542992414482a34,bridge,English,unknown,0,0.0,0.0,0.0,0.4,0.3333,0.5,0.0,0.0
+hybrid_rrf,5a8ec55f5542995a26add50c,bridge,4145 ft,unknown,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+hybrid_rrf,5ae1338d55429901ffe4ade1,bridge,the green fairy,la fée verte,1,0.0,0.0,0.0,0.6667,0.5,1.0,0.0,0.0
+hybrid_rrf,5a7bea3d5542996dd594b847,bridge,Sean Maguire,Sean Maguire,0,1.0,1.0,0.0,0.5714,0.6667,0.5,0.0,0.5714
+hybrid_rrf,5a7f567e5542992097ad2f22,bridge,2001,Honda K,1,0.0,0.0,0.0,0.6667,0.5,1.0,0.0,0.0
+hybrid_rrf,5ac26ac15542992f1f2b38bc,bridge,Sam Phillips,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+hybrid_rrf,5adbcc085542996e6852523c,bridge,"poi, Kalua pig, poke, lomi salmon, opihi, haupia","poi, Kalua pig, poke, lomi salmon, opihi, haupia and beer",1,0.0,0.8889,0.0,0.3333,0.25,0.5,0.0,0.2857
+hybrid_rrf,5ae531695542990ba0bbb1fb,bridge,1945,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+hybrid_rrf,5ac2cb09554299657fa29066,bridge,Texas Longhorns men's basketball team,Texas Longhorns,1,0.0,0.5714,0.0,0.2857,0.25,0.3333,0.0,0.1739
+hybrid_rrf,5a82817555429954d2e2eb5a,bridge,"""Naked Killer""",Naked Killer,1,1.0,1.0,0.0,0.8,0.6667,1.0,0.0,0.8
+hybrid_rrf,5ae34b275542992e3233c371,bridge,Outstanding Lighting Design,Drama Desk Award for Outstanding Lighting Design,1,0.0,0.6,0.0,0.5,0.5,0.5,0.0,0.3
+hybrid_rrf,5a74f5155542993748c89750,comparison,The Colomac Mine,Colomac Mine,1,1.0,1.0,0.0,0.5714,0.5,0.6667,0.0,0.5714
+hybrid_rrf,5add0f635542994ed6169c56,comparison,yes,unknown,1,0.0,0.0,1.0,1.0,1.0,1.0,0.0,0.0
+hybrid_rrf,5ab4428c5542990594ba9bda,comparison,yes,yes,1,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+hybrid_rrf,5a721a7655429971e9dc9271,bridge,Christopher Rich,unknown,0,0.0,0.0,0.0,0.4,0.3333,0.5,0.0,0.0
+hybrid_rrf,5ae532365542992663a4f150,bridge,2015,2015,0,1.0,1.0,0.0,0.3333,0.25,0.5,0.0,0.3333
+hybrid_rrf,5a72f1cf5542994cef4bc414,bridge,Gary Oldman,Gary Oldman,0,1.0,1.0,0.0,0.5714,0.5,0.6667,0.0,0.5714
+hybrid_rrf,5a749e1855429979e28829c3,comparison,Emilio Ángel Sánchez Vicario,Emilio Sánchez,1,0.0,0.6667,0.0,0.8,0.6667,1.0,0.0,0.5714
+hybrid_rrf,5a8b051255429971feec460e,bridge,U.S. Senator Pat McCarran,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+hybrid_rrf,5a7616755542992d0ec06028,bridge,"Gulfport, Biloxi",unknown,0,0.0,0.0,0.0,0.4,0.3333,0.5,0.0,0.0
+hybrid_rrf,5ac0fd56554299012d1db679,bridge,Missouri,unknown,0,0.0,0.0,0.0,0.4,0.3333,0.5,0.0,0.0
+hybrid_rrf,5adde73f5542992200553b94,bridge,comic,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+hybrid_rrf,5ab506a05542990594ba9cd6,comparison,Sonerila,Sonerila,1,1.0,1.0,0.0,0.2857,0.25,0.3333,0.0,0.2857
+hybrid_rrf,5a7f57a45542992097ad2f29,bridge,"Liberal ""Venstre"" party",Venstre,1,0.0,0.5,0.0,0.3333,0.25,0.5,0.0,0.2
+hybrid_rrf,5a8dee2455429917b4a5bce1,bridge,Pineapple Express,Milk,1,0.0,0.0,0.0,0.4,0.3333,0.5,0.0,0.0
+hybrid_rrf,5a7cd7f055429909bec7683e,bridge,Juilliard School,Juilliard School,0,1.0,1.0,0.0,0.2857,0.25,0.3333,0.0,0.2857
+hybrid_rrf,5a7cb8bc554299452d57b9be,bridge,"27,000","27,000",1,1.0,1.0,0.0,0.6667,0.5,1.0,0.0,0.6667
+hybrid_rrf,5ab9547755429970cfb8ea6c,bridge,87,87,1,1.0,1.0,0.0,0.5,0.5,0.5,0.0,0.5
+hybrid_rrf,5a8cfa2e554299585d9e378b,bridge,professional footballer,unknown,0,0.0,0.0,0.0,0.5,0.5,0.5,0.0,0.0
+hybrid_rrf,5ab67bd355429954757d32f2,bridge,New York Giants,New York Giants,1,1.0,1.0,0.0,0.6667,0.5,1.0,0.0,0.6667
+hybrid_rrf,5abecdf45542997719eab5d4,bridge,Polk,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+hybrid_rrf,5a7e37095542995ed0d166d5,comparison,Sinclair Hill,Sinclair Hill,1,1.0,1.0,0.0,0.8,0.6667,1.0,0.0,0.8
+hybrid_rrf,5a8f18d555429918e830d189,bridge,Caistor is a town,unknown,0,0.0,0.0,0.0,0.3333,0.3333,0.3333,0.0,0.0
+hybrid_rrf,5a7b85ac5542997c3ec971ef,bridge,Robot Overlords,unknown,0,0.0,0.0,0.0,0.4,0.3333,0.5,0.0,0.0
+hybrid_rrf,5ae617285542996de7b71b4c,bridge,South African-born,Canadian,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+hybrid_rrf,5ae7247b5542992ae0d163c1,bridge,"November 10, 2017","November 10, 2017",1,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+hybrid_rrf,5ae0ae4555429945ae959419,bridge,A mermaid,Mermaid,1,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+hybrid_rrf,5ae306115542992decbdcdc4,bridge,Hormel Foods Corporation,Spam,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+hybrid_rrf,5ade4fcc5542997c77adeded,bridge,"Wilhelmus Simon Petrus Fortuijn, known as Pim Fortuyn",Pim Fortuyn,1,0.0,0.4,0.0,0.8,0.6667,1.0,0.0,0.3636
+hybrid_rrf,5abdd08d5542991f6610604c,bridge,Guardians of the Galaxy Vol. 2,Guardians of the Galaxy Vol. 2,1,1.0,1.0,0.0,0.3333,0.25,0.5,0.0,0.3333
+hybrid_rrf,5a72abb95542992359bc3162,comparison,Smith!,Cars,0,0.0,0.0,0.0,0.2857,0.25,0.3333,0.0,0.0
+hybrid_rrf,5a7f54665542992097ad2f1a,bridge,Bow River and the Elbow River,unknown,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+hybrid_rrf,5ae0bc185542993d6555ec29,bridge,Ben Savage,unknown,0,0.0,0.0,0.0,0.5714,0.5,0.6667,0.0,0.0
+hybrid_rrf,5a864d9e5542994775f6073d,comparison,no,no,1,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+hybrid_rrf,5ae5b25d5542990ba0bbb2bb,comparison,Christopher Haden-Guest,Christopher Guest,1,0.0,0.5,0.0,0.8,0.6667,1.0,0.0,0.4
+hybrid_rrf,5ae5e62455429929b0807a07,bridge,Italian,Italian,1,1.0,1.0,0.0,0.4,0.3333,0.5,0.0,0.4
+hybrid_rrf,5ae0120155429925eb1afbfb,bridge,"My Boss, My Hero",unknown,0,0.0,0.0,0.0,0.5714,0.5,0.6667,0.0,0.0
+hybrid_rrf,5abe87cb5542993f32c2a156,bridge,state-franchised,National Lottery,0,0.0,0.0,0.0,0.4,0.3333,0.5,0.0,0.0
+hybrid_rrf,5ae2b770554299495565db0f,bridge,March and April,March and April,0,1.0,1.0,0.0,0.5,0.5,0.5,0.0,0.5
+hybrid_rrf,5a7af2a455429931da12c998,bridge,Miami,Miami,1,1.0,1.0,0.0,0.2857,0.25,0.3333,0.0,0.2857
+hybrid_rrf,5a7af23a55429931da12c994,bridge,The Suite Life of Zack & Cody,The Suite Life of Zack & Cody,1,1.0,1.0,0.0,0.4,0.3333,0.5,0.0,0.4
+hybrid_rrf,5ab8634e5542990e739ec8de,bridge,The Vanguard Group,no value premium exists,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+hybrid_rrf,5a8836445542997e5c09a5a5,bridge,public,private,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+hybrid_rrf,5ae127c9554299422ee99612,bridge,Nelson County,unknown,0,0.0,0.0,0.0,0.4,0.3333,0.5,0.0,0.0
+hybrid_rrf,5ac194db55429964131be23a,bridge,Protestantism,Lutheranism,1,0.0,0.0,0.0,0.6667,0.5,1.0,0.0,0.0
+hybrid_rrf,5ab8eabb5542991b5579f03d,bridge,Chrysler,Chrysler,1,1.0,1.0,0.0,0.2857,0.25,0.3333,0.0,0.2857
+hybrid_rrf,5ab234c65542993be8fa98c6,bridge,Luca Guadagnino,Luca Guadagnino,1,1.0,1.0,0.0,0.3333,0.25,0.5,0.0,0.3333
+hybrid_rrf,5ae524415542992663a4f121,bridge,"Helsinki, Finland",unknown,0,0.0,0.0,0.0,0.25,0.25,0.25,0.0,0.0
+hybrid_rrf,5a7e42df5542994959419954,bridge,Ghanaian national team,Ghana,0,0.0,0.0,0.0,0.5714,0.5,0.6667,0.0,0.0
+hybrid_rrf,5abffc0d5542990832d3a1e2,bridge,nuclear weapons,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+hybrid_rrf,5ae6914755429908198fa627,bridge,January 2001,January,1,0.0,0.6667,0.0,0.3333,0.25,0.5,0.0,0.25
+hybrid_rrf,5ae78f3b554299540e5a5608,bridge,CBS,The CW,1,0.0,0.0,1.0,1.0,1.0,1.0,0.0,0.0
+hybrid_rrf,5a8b46925542995d1e6f133c,bridge,"August 11, 1946",unknown,0,0.0,0.0,0.0,0.5,0.5,0.5,0.0,0.0
+hybrid_rrf,5ab4f7fc5542991779162d43,bridge,Volta,Volta Region,1,0.0,0.6667,0.0,0.6667,0.5,1.0,0.0,0.4
+rerank_hybrid,5ae143ed55429920d5234360,bridge,1755,unknown,0,0.0,0.0,0.0,0.4,0.3333,0.5,0.0,0.0
+rerank_hybrid,5abc19705542993a06baf86e,bridge,Dutch,unknown,0,0.0,0.0,0.0,0.4,0.3333,0.5,0.0,0.0
+rerank_hybrid,5ac3e0f7554299194317388b,bridge,Kevin Spacey,unknown,1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+rerank_hybrid,5ae518655542993aec5ec139,bridge,40 members,40,1,0.0,0.6667,0.0,0.2857,0.25,0.3333,0.0,0.2
+rerank_hybrid,5ab985eb554299131ca42360,comparison,Greyia,Greyia,1,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+rerank_hybrid,5a8753d95542994846c1cd63,comparison,yes,unknown,1,0.0,0.0,0.0,0.6667,0.5,1.0,0.0,0.0
+rerank_hybrid,5ab97d0a5542996be202051e,bridge,John André,John André,1,1.0,1.0,0.0,0.8,0.6667,1.0,0.0,0.8
+rerank_hybrid,5adef1b35542993a75d263af,bridge,Salma Hayek Pinault,Salma Hayek,1,0.0,0.8,0.0,0.6667,0.5,1.0,0.0,0.5714
+rerank_hybrid,5a73b55855429978a71e9086,bridge,Gatwick Airport,Gatwick Airport,1,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+rerank_hybrid,5ae80919554299540e5a56f6,bridge,The Changing Scottish Landscape,The Changing Scottish Landscape,1,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+rerank_hybrid,5ae361605542994393b9e69b,bridge,"""Home of the Submarine Force""",unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+rerank_hybrid,5ac3a76e554299741d48a2be,bridge,U2,U2,0,1.0,1.0,0.0,0.2222,0.25,0.2,0.0,0.2222
+rerank_hybrid,5a7557d75542992d0ec05f68,bridge,Laurie Metcalf,Laurie Metcalf,1,1.0,1.0,0.0,0.75,0.75,0.75,0.0,0.75
+rerank_hybrid,5a8d12ca5542994ba4e3dbe2,bridge,"Nairobi, Kenya",unknown,0,0.0,0.0,0.0,0.4,0.3333,0.5,0.0,0.0
+rerank_hybrid,5ab7f6d35542993667794070,bridge,Cyclic Defrost,Cyclic Defrost,1,1.0,1.0,0.0,0.8571,0.75,1.0,0.0,0.8571
+rerank_hybrid,5ac3d9135542995c82c4ac4c,bridge,729 at the 2010 census,729,1,0.0,0.4,0.0,0.3333,0.25,0.5,0.0,0.1667
+rerank_hybrid,5ae129115542990adbacf722,bridge,Francis McPeake,Francis McPeake,1,1.0,1.0,0.0,0.3333,0.25,0.5,0.0,0.3333
+rerank_hybrid,5a86769c5542994775f60776,bridge,Slaughterhouse-Five,Slaughterhouse-Five,1,1.0,1.0,0.0,0.6667,0.5,1.0,0.0,0.6667
+rerank_hybrid,5ab31864554299233954ff06,bridge,strings,Sarod,0,0.0,0.0,0.0,0.6667,0.6667,0.6667,0.0,0.0
+rerank_hybrid,5a7b1023554299042af8f6c2,comparison,Ride a Wild Pony,Ride a Wild Pony,1,1.0,1.0,0.0,0.8,0.6667,1.0,0.0,0.8
+rerank_hybrid,5ac19f405542991316484b5b,comparison,dogs,dogs,1,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+rerank_hybrid,5ae382ee5542992e3233c430,bridge,Modern thinkers associated with classical realism are Carl von Clausewitz,Classical realism,1,0.0,0.3333,0.0,0.8,0.6667,1.0,0.0,0.3077
+rerank_hybrid,5adcdf455542994ed6169c11,bridge,Royal Air Force,Royal Air Force,1,1.0,1.0,0.0,0.8,0.6667,1.0,0.0,0.8
+rerank_hybrid,5ac35a7e554299741d48a257,bridge,Norwegian language,Norwegian language,1,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+rerank_hybrid,5ab2659e554299340b5254b2,bridge,the Parthian Empire,Parthian Empire,1,1.0,1.0,0.0,0.6667,0.5,1.0,0.0,0.6667
+rerank_hybrid,5adcbb815542994ed6169bde,bridge,Stone Brewing,Stone Brewing Co.,1,0.0,0.8,0.0,0.6667,0.5,1.0,0.0,0.5
+rerank_hybrid,5a74f8bd5542993748c8976a,bridge,Tim Cluess,unknown,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+rerank_hybrid,5ade25ed5542997c77aded70,bridge,the Cold War (1947–91),Cold War,1,0.0,0.8,0.0,0.0,0.0,0.0,0.0,0.0
+rerank_hybrid,5a78ae8b5542990784727730,bridge,about 115 miles (185 km),115 miles (185 km),1,0.0,0.8889,1.0,1.0,1.0,1.0,0.0,0.8889
+rerank_hybrid,5ae12a4b55429920d52342df,bridge,Puli Alam,Baraki Barak,0,0.0,0.0,0.0,0.2857,0.25,0.3333,0.0,0.0
+rerank_hybrid,5ae22eae554299495565da30,bridge,310,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+rerank_hybrid,5ab6aa4c55429953192ad359,bridge,"""Kitty Hawk""",Kitty Hawk,1,1.0,1.0,0.0,0.6667,0.5,1.0,0.0,0.6667
+rerank_hybrid,5adf3e835542993a75d26442,bridge,Marvel,unknown,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+rerank_hybrid,5a8ee3a755429917b4a5be02,bridge,"Harry Lillis ""Bing"" Crosby Jr.",Bing Crosby,1,0.0,0.5714,0.0,0.8571,0.75,1.0,0.0,0.5217
+rerank_hybrid,5ac0dcf25542996f0d89cc2c,bridge,Jane Mayer,Jane Mayer,1,1.0,1.0,0.0,0.3333,0.25,0.5,0.0,0.3333
+rerank_hybrid,5a7e618155429949594199b0,bridge,Albany,Albany County,1,0.0,0.6667,0.0,0.8571,0.75,1.0,0.0,0.5455
+rerank_hybrid,5ab916e155429919ba4e23a4,bridge,Chiwetel Ejiofor,Chiwetel Ejiofor,1,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+rerank_hybrid,5a713b325542994082a3e6b5,bridge,Agra,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+rerank_hybrid,5a87c13f5542996e4f30890c,bridge,Rome,unknown,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+rerank_hybrid,5a8843cd5542994846c1ce75,bridge,Buffalo,Mwabvi river,1,0.0,0.0,0.0,0.8571,0.75,1.0,0.0,0.0
+rerank_hybrid,5ab90d8955429916710eb0f1,bridge,Smoothie King Center,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+rerank_hybrid,5ae788fa55429952e35ea964,bridge,extensive use of segues,unknown,1,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+rerank_hybrid,5ae1925a554299492dc91b48,bridge,Charlotte Carnegie,Lady Charlotte Elliot,1,0.0,0.4,1.0,1.0,1.0,1.0,0.0,0.4
+rerank_hybrid,5ae1443855429920d5234362,bridge,World War II,World War II,1,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+rerank_hybrid,5ac54c435542993e66e822d1,bridge,Oklahoma State University,Oklahoma State,1,0.0,0.8,0.0,0.3333,0.25,0.5,0.0,0.2857
+rerank_hybrid,5a7a77425542995eb53be83e,comparison,Brady Seals,Brady Seals,1,1.0,1.0,0.0,0.75,0.75,0.75,0.0,0.75
+rerank_hybrid,5a7153d05542994082a3e7dc,comparison,Nusretiye Mosque,Nusretiye Mosque,1,1.0,1.0,0.0,0.8,0.6667,1.0,0.0,0.8
+rerank_hybrid,5ae361805542992e3233c3c9,bridge,Georgetown University,Georgetown University,1,1.0,1.0,0.0,0.5714,0.5,0.6667,0.0,0.5714
+rerank_hybrid,5a72688c5542997f827839b2,comparison,Turkey,Turkey,1,1.0,1.0,0.0,0.8,0.6667,1.0,0.0,0.8
+rerank_hybrid,5a7ce0ce554299452d57ba92,bridge,William McKinley,William McKinley,0,1.0,1.0,0.0,0.3333,0.25,0.5,0.0,0.3333
+rerank_hybrid,5a83411655429966c78a6b5d,bridge,Justin Spitzer,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+rerank_hybrid,5a877dd65542993e715abf79,comparison,no,no,1,1.0,1.0,0.0,0.6667,0.5,1.0,0.0,0.6667
+rerank_hybrid,5ab6087a554299110f2199be,comparison,yes,unknown,1,0.0,0.0,1.0,1.0,1.0,1.0,0.0,0.0
+rerank_hybrid,5adbd70c55429947ff173843,bridge,Personal History,unknown,0,0.0,0.0,0.0,0.5,0.5,0.5,0.0,0.0
+rerank_hybrid,5a7796e05542992a6e59df0f,bridge,Netherlands,Netherlands,1,1.0,1.0,0.0,0.8571,0.75,1.0,0.0,0.8571
+rerank_hybrid,5abc030e554299642a094bdc,bridge,1945 to 1951,unknown,0,0.0,0.0,0.0,0.4,0.3333,0.5,0.0,0.0
+rerank_hybrid,5a7bb7f2554299042af8f7b6,bridge,Gweilo,Gweilo,1,1.0,1.0,0.0,0.6667,0.5,1.0,0.0,0.6667
+rerank_hybrid,5a8b3de95542997f31a41cc3,bridge,Tian Tan Buddha,1993,1,0.0,0.0,0.0,0.6667,0.5,1.0,0.0,0.0
+rerank_hybrid,5ab3bfd3554299233954ff99,bridge,Dirk Werner Nowitzki,Dirk Nowitzki,1,0.0,0.8,0.0,0.6667,0.5,1.0,0.0,0.5714
+rerank_hybrid,5ab9b7d555429970cfb8eb7a,bridge,Henry Lau,Henry Lau,1,1.0,1.0,0.0,0.5714,0.5,0.6667,0.0,0.5714
+rerank_hybrid,5ab6bf6d55429953192ad372,comparison,no,no,1,1.0,1.0,0.0,0.6667,0.6667,0.6667,0.0,0.6667
+rerank_hybrid,5ae7cb9b5542994a481bbde2,bridge,Kalokuokamaile,unknown,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+rerank_hybrid,5ab1d6545542997061209588,bridge,Bocelli became completely blind at the age of 12,12,1,0.0,0.2222,0.0,0.8,0.6667,1.0,0.0,0.2105
+rerank_hybrid,5addcb215542997dc7907033,bridge,Naomi Elaine Campbell,Naomi Campbell,1,0.0,0.8,0.0,0.5714,0.5,0.6667,0.0,0.4706
+rerank_hybrid,5ae528ed5542993aec5ec16e,bridge,Revengers Tragedy,Revengers Tragedy,1,1.0,1.0,0.0,0.5714,0.5,0.6667,0.0,0.5714
+rerank_hybrid,5a8c7ced5542995e66a4761c,comparison,entertainment,entertainment industry,1,0.0,0.6667,0.0,0.8,0.6667,1.0,0.0,0.5
+rerank_hybrid,5a72f74a55429901807daf59,bridge,Rosie O'Donnell,Rosie O'Donnell,1,1.0,1.0,0.0,0.8,1.0,0.6667,0.0,0.8
+rerank_hybrid,5ae1d4e8554299234fd04312,bridge,"Robert Ian ""Rob"" Sitch",Rob Sitch,1,0.0,0.6667,0.0,0.3333,0.25,0.5,0.0,0.25
+rerank_hybrid,5a80aeef5542992097ad301a,bridge,The Shins,The Shins,1,1.0,1.0,0.0,0.3333,0.25,0.5,0.0,0.3333
+rerank_hybrid,5a7f66f155429969796c1a33,bridge,Denmark–Norway–Sweden,Denmark–Norway–Sweden,1,1.0,1.0,0.0,0.3333,0.25,0.5,0.0,0.3333
+rerank_hybrid,5abbda84554299642a094b5b,bridge,2,Mach number,1,0.0,0.0,0.0,0.4,0.3333,0.5,0.0,0.0
+rerank_hybrid,5abe3dc65542993f32c2a0c4,bridge,8,11,1,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+rerank_hybrid,5ae489ab5542995ad6573d62,bridge,Mookie Blaylock,Mookie Blaylock,1,1.0,1.0,0.0,0.3333,0.25,0.5,0.0,0.3333
+rerank_hybrid,5a7e1b7155429965cec5ea6c,bridge,Fiat Chrysler Automobiles N.V.,Fiat Chrysler Automobiles N.V.,1,1.0,1.0,0.0,0.6667,0.5,1.0,0.0,0.6667
+rerank_hybrid,5a8fae205542997ba9cb32ec,bridge,American-Canadian mystery-drama,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+rerank_hybrid,5ae588cb55429960a22e0300,comparison,Chaerophyllum,Chaerophyllum,1,1.0,1.0,0.0,0.3333,0.25,0.5,0.0,0.3333
+rerank_hybrid,5a75e62f5542992d0ec06013,bridge,Tropicana Casino & Resort,Tropicana Casino & Resort Atlantic City,1,0.0,0.75,0.0,0.3333,0.25,0.5,0.0,0.2308
+rerank_hybrid,5ac113e2554299294b21909a,bridge,"Wildhorn, Bricusse and Cuden","Frank Wildhorn, Leslie Bricusse and Steve Cuden",0,0.0,0.7273,0.0,0.25,0.25,0.25,0.0,0.1818
+rerank_hybrid,5a82fe5055429966c78a6ad3,bridge,evangelical Christian,evangelical Christian,1,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+rerank_hybrid,5a7e05ba5542995f4f402392,bridge,The Late Late Show,The Late Late Show,1,1.0,1.0,0.0,0.6667,0.5,1.0,0.0,0.6667
+rerank_hybrid,5a7264ed5542990c210a411a,bridge,Blood and soil,Blood and soil,1,1.0,1.0,0.0,0.8571,0.75,1.0,0.0,0.8571
+rerank_hybrid,5a8ed10b5542995085b374a0,bridge,The Visit,The Visit,1,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+rerank_hybrid,5add8f055542990dbb2f7e6d,bridge,Rudolf Höss,Kurt Gerstein and Rudolf Höss,1,0.0,0.5714,0.0,0.6667,0.5,1.0,0.0,0.3333
+rerank_hybrid,5a86ab7755429960ec39b6bf,bridge,an adventure novel,unknown,0,0.0,0.0,0.0,0.5714,0.5,0.6667,0.0,0.0
+rerank_hybrid,5a7a112a5542990783324e2b,bridge,drummer,drummers,1,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+rerank_hybrid,5ab870ee5542990e739ec8f6,bridge,Madeleine L'Engle,Madeleine L'Engle,0,1.0,1.0,0.0,0.4,0.3333,0.5,0.0,0.4
+rerank_hybrid,5a8810485542997e5c09a590,bridge,1.6 million passengers,1.6 million,1,0.0,0.8,0.0,0.3333,0.25,0.5,0.0,0.2857
+rerank_hybrid,5a8208ee5542990a1d231f1e,bridge,dinosaur,a large green dinosaur,1,0.0,0.5,0.0,0.5714,0.5,0.6667,0.0,0.2667
+rerank_hybrid,5a86399e5542994775f60733,bridge,Punjabi/Pashtun,Norwegian,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+rerank_hybrid,5a78e9a2554299148911f995,bridge,Drillers Stadium,Drillers Stadium,0,1.0,1.0,0.0,0.3333,0.25,0.5,0.0,0.3333
+rerank_hybrid,5a84995d5542997b5ce3fee4,bridge,Alachua,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+rerank_hybrid,5ab941c2554299743d22ea88,bridge,"Carolyn Janice Cherry (born September 1, 1942), better known by the pen name C. J. Cherryh,",C. J. Cherryh,1,0.0,0.3333,0.0,0.6667,0.5,1.0,0.0,0.2857
+rerank_hybrid,5a8e5f1f5542995a26add4d6,comparison,Sapsali,Sapsali,1,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+rerank_hybrid,5abf1ad15542997ec76fd3c2,bridge,Marquis de Lafayette,Marquis de Lafayette,1,1.0,1.0,0.0,0.8571,0.75,1.0,0.0,0.8571
+rerank_hybrid,5ae5cf625542996de7b71a22,bridge,University of Texas Longhorns,University of Texas Longhorns,1,1.0,1.0,0.0,0.8571,1.0,0.75,0.0,0.8571
+rerank_hybrid,5a7c8ae855429935c91b5207,bridge,Alexander Porfiryevich Borodin,Alexander Borodin,1,0.0,0.8,1.0,1.0,1.0,1.0,0.0,0.8
+rerank_hybrid,5a87106555429960ec39b71f,bridge,Rob Reiner,Rob Reiner,1,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+rerank_hybrid,5a7f296f55429934daa2fd10,bridge,1974,1974,1,1.0,1.0,0.0,0.3333,0.25,0.5,0.0,0.3333
+rerank_hybrid,5ae14b5c55429920d52343aa,bridge,Anderson Silva,Anderson Silva,1,1.0,1.0,0.0,0.3333,0.25,0.5,0.0,0.3333
+rerank_hybrid,5a88b3b4554299206df2b336,comparison,music,opera,1,0.0,0.0,0.0,0.5,0.5,0.5,0.0,0.0
+rerank_hybrid,5add67705542992ae4cec54f,bridge,Rafael Souza dos Anjos,unknown,0,0.0,0.0,0.0,0.5714,0.5,0.6667,0.0,0.0
+rerank_hybrid,5a875fee5542996e4f3087ab,comparison,Lysiloma,unknown,1,0.0,0.0,0.0,0.8,0.6667,1.0,0.0,0.0
+rerank_hybrid,5ab2b630554299545a2cfa17,comparison,yes,yes,1,1.0,1.0,0.0,0.6667,0.5,1.0,0.0,0.6667
+rerank_hybrid,5a851ba95542997175ce1f81,bridge,Dallas,Dallas,1,1.0,1.0,0.0,0.4,0.3333,0.5,0.0,0.4
+rerank_hybrid,5ae1d0e8554299234fd0430a,bridge,Guthred or Guthfrith,Guthred,1,0.0,0.5,0.0,0.3333,0.25,0.5,0.0,0.2
+rerank_hybrid,5ae1ebf95542997283cd22f2,bridge,Interstate 22,Interstate 22,1,1.0,1.0,0.0,0.6667,0.5,1.0,0.0,0.6667
+rerank_hybrid,5a81d0515542990a1d231ed4,bridge,"Las Vegas Strip in Paradise, Nevada",Flamingo Las Vegas,0,0.0,0.4444,0.0,0.4,0.3333,0.5,0.0,0.1905
+rerank_hybrid,5ae35e8c5542990afbd1e120,bridge,"Don Jeffrey ""Jeff"" Meldrum (born May 24, 1958) is a Professor of Anatomy and Anthropology",Jeff Meldrum and Grover Krantz,0,0.0,0.3158,0.0,0.4,0.3333,0.5,0.0,0.1395
+rerank_hybrid,5a87ed5b5542994846c1cdfc,bridge,GNU GPLv3,GNU GPLv3,1,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+rerank_hybrid,5abc41315542993a06baf8bb,bridge,Julie Taymor,Julie Taymor,1,1.0,1.0,0.0,0.8,0.6667,1.0,0.0,0.8
+rerank_hybrid,5a7be1ab5542997c3ec972a9,bridge,Fortean,Fortean,1,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+rerank_hybrid,5a840e395542992ef85e239d,comparison,no,no,1,1.0,1.0,0.0,0.6667,0.5,1.0,0.0,0.6667
+rerank_hybrid,5ae8167b55429952e35eaa06,bridge,Battle of the Rosebud,Battle of the Rosebud,1,1.0,1.0,0.0,0.3333,0.25,0.5,0.0,0.3333
+rerank_hybrid,5a776a805542993735360269,bridge,Double Agent,unknown,0,0.0,0.0,0.0,0.3333,0.3333,0.3333,0.0,0.0
+rerank_hybrid,5ab4b9f75542990594ba9ca4,bridge,People! and The Carnabeats,People! and The Carnabeats,0,1.0,1.0,0.0,0.3333,0.3333,0.3333,0.0,0.3333
+rerank_hybrid,5a78e3b955429974737f78f1,comparison,Sherwood Stewart,Sherwood Stewart,1,1.0,1.0,0.0,0.8,0.6667,1.0,0.0,0.8
+rerank_hybrid,5a851b0d5542997175ce1f7f,comparison,yes,yes,1,1.0,1.0,0.0,0.6667,0.5,1.0,0.0,0.6667
+rerank_hybrid,5a78b5f7554299148911f95b,bridge,Todd McFarlane,Todd McFarlane,1,1.0,1.0,0.0,0.5714,0.5,0.6667,0.0,0.5714
+rerank_hybrid,5ab4304a55429942dd415ec5,bridge,South America,unknown,0,0.0,0.0,0.0,0.5,0.5,0.5,0.0,0.0
+rerank_hybrid,5a72dcb45542992359bc31af,bridge,Aloe Vera of America,Aloe Vera of America,1,1.0,1.0,0.0,0.4,0.3333,0.5,0.0,0.4
+rerank_hybrid,5a7e0ed25542991319bc9424,bridge,"November 1, 2000",unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+rerank_hybrid,5ab9e477554299232ef4a25d,comparison,Woolworth Building,Woolworth Building,1,1.0,1.0,0.0,0.8,0.6667,1.0,0.0,0.8
+rerank_hybrid,5ab900045542991b5579f0c0,bridge,"Midtown Manhattan in New York City,","Midtown Manhattan, New York City",1,0.0,0.9091,0.0,0.8,0.6667,1.0,0.0,0.7407
+rerank_hybrid,5ab6e848554299710c8d1faa,bridge,"August 19, 1968","August 19, 1968",1,1.0,1.0,0.0,0.4,0.3333,0.5,0.0,0.4
+rerank_hybrid,5a7dc2495542997cc2c4749a,bridge,1984 South Asian Games,1984 South Asian Games,1,1.0,1.0,0.0,0.5714,0.5,0.6667,0.0,0.5714
+rerank_hybrid,5a84e9d35542994c784dda84,bridge,the Switzerland national team,Switzerland,1,0.0,0.5,1.0,1.0,1.0,1.0,0.0,0.5
+rerank_hybrid,5a7cfea2554299452d57babe,comparison,Werner Herzog Eats His Shoe,Werner Herzog Eats His Shoe,1,1.0,1.0,0.0,0.6667,0.5,1.0,0.0,0.6667
+rerank_hybrid,5ae497f15542995ad6573db8,bridge,Distillery,unknown,0,0.0,0.0,0.0,0.5714,0.5,0.6667,0.0,0.0
+rerank_hybrid,5ae2133e554299495565d9e3,bridge,Kristine Leahy,Kristine Leahy,1,1.0,1.0,0.0,0.3636,0.5,0.2857,0.0,0.3636
+rerank_hybrid,5abfe1115542997d64295909,bridge,Native American,unknown,0,0.0,0.0,0.0,0.4,0.3333,0.5,0.0,0.0
+rerank_hybrid,5a8ce55f554299441c6b9f62,bridge,Tulsa,"Tulsa, Oklahoma",1,0.0,0.6667,0.0,0.6667,0.5,1.0,0.0,0.4
+rerank_hybrid,5a7c47c35542990527d55481,bridge,Army & Navy Stores,House of Fraser,1,0.0,0.0,0.0,0.6667,0.5,1.0,0.0,0.0
+rerank_hybrid,5ab4107a554299753aec5a2f,bridge,1961,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+rerank_hybrid,5a774e415542994aec3b7280,bridge,Kait Parker,Kait Parker,1,1.0,1.0,0.0,0.5714,0.5,0.6667,0.0,0.5714
+rerank_hybrid,5abdf06355429976d4830a2d,bridge,against the feather of truth,against the feather of truth,1,1.0,1.0,0.0,0.3333,0.25,0.5,0.0,0.3333
+rerank_hybrid,5a8ac4dd5542992d82986f76,bridge,Barnoldswick,Barnoldswick,1,1.0,1.0,0.0,0.8571,0.75,1.0,0.0,0.8571
+rerank_hybrid,5a8f503c5542992414482a34,bridge,English,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+rerank_hybrid,5a8ec55f5542995a26add50c,bridge,4145 ft,unknown,0,0.0,0.0,0.0,0.5714,0.5,0.6667,0.0,0.0
+rerank_hybrid,5ae1338d55429901ffe4ade1,bridge,the green fairy,la fée verte,1,0.0,0.0,0.0,0.6667,0.5,1.0,0.0,0.0
+rerank_hybrid,5a7bea3d5542996dd594b847,bridge,Sean Maguire,Sean Maguire,0,1.0,1.0,0.0,0.5714,0.6667,0.5,0.0,0.5714
+rerank_hybrid,5a7f567e5542992097ad2f22,bridge,2001,2001,1,1.0,1.0,0.0,0.6667,0.5,1.0,0.0,0.6667
+rerank_hybrid,5ac26ac15542992f1f2b38bc,bridge,Sam Phillips,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+rerank_hybrid,5adbcc085542996e6852523c,bridge,"poi, Kalua pig, poke, lomi salmon, opihi, haupia","poi, Kalua pig, poke, lomi salmon, opihi, haupia and beer",1,0.0,0.8889,0.0,0.3333,0.25,0.5,0.0,0.2857
+rerank_hybrid,5ae531695542990ba0bbb1fb,bridge,1945,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+rerank_hybrid,5ac2cb09554299657fa29066,bridge,Texas Longhorns men's basketball team,Texas Longhorns,1,0.0,0.5714,0.0,0.8571,0.75,1.0,0.0,0.5217
+rerank_hybrid,5a82817555429954d2e2eb5a,bridge,"""Naked Killer""",Naked Killer,1,1.0,1.0,0.0,0.8,0.6667,1.0,0.0,0.8
+rerank_hybrid,5ae34b275542992e3233c371,bridge,Outstanding Lighting Design,Drama Desk Award for Outstanding Lighting Design,1,0.0,0.6,0.0,0.8,0.6667,1.0,0.0,0.4444
+rerank_hybrid,5a74f5155542993748c89750,comparison,The Colomac Mine,Colomac Mine,1,1.0,1.0,0.0,0.5714,0.5,0.6667,0.0,0.5714
+rerank_hybrid,5add0f635542994ed6169c56,comparison,yes,unknown,1,0.0,0.0,1.0,1.0,1.0,1.0,0.0,0.0
+rerank_hybrid,5ab4428c5542990594ba9bda,comparison,yes,yes,1,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+rerank_hybrid,5a721a7655429971e9dc9271,bridge,Christopher Rich,unknown,0,0.0,0.0,0.0,0.4,0.3333,0.5,0.0,0.0
+rerank_hybrid,5ae532365542992663a4f150,bridge,2015,2015,0,1.0,1.0,0.0,0.3333,0.25,0.5,0.0,0.3333
+rerank_hybrid,5a72f1cf5542994cef4bc414,bridge,Gary Oldman,unknown,0,0.0,0.0,0.0,0.5714,0.5,0.6667,0.0,0.0
+rerank_hybrid,5a749e1855429979e28829c3,comparison,Emilio Ángel Sánchez Vicario,Emilio Sánchez,1,0.0,0.6667,0.0,0.8,0.6667,1.0,0.0,0.5714
+rerank_hybrid,5a8b051255429971feec460e,bridge,U.S. Senator Pat McCarran,Pat McCarran,1,0.0,0.6667,0.0,0.3333,0.25,0.5,0.0,0.25
+rerank_hybrid,5a7616755542992d0ec06028,bridge,"Gulfport, Biloxi",unknown,0,0.0,0.0,0.0,0.4,0.3333,0.5,0.0,0.0
+rerank_hybrid,5ac0fd56554299012d1db679,bridge,Missouri,Missouri,1,1.0,1.0,0.0,0.6667,0.5,1.0,0.0,0.6667
+rerank_hybrid,5adde73f5542992200553b94,bridge,comic,Stan Lee and Steve Ditko,1,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+rerank_hybrid,5ab506a05542990594ba9cd6,comparison,Sonerila,Sonerila,1,1.0,1.0,0.0,0.8571,0.75,1.0,0.0,0.8571
+rerank_hybrid,5a7f57a45542992097ad2f29,bridge,"Liberal ""Venstre"" party",Venstre,1,0.0,0.5,0.0,0.3333,0.25,0.5,0.0,0.2
+rerank_hybrid,5a8dee2455429917b4a5bce1,bridge,Pineapple Express,Milk,1,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+rerank_hybrid,5a7cd7f055429909bec7683e,bridge,Juilliard School,Juilliard School,1,1.0,1.0,0.0,0.5714,0.5,0.6667,0.0,0.5714
+rerank_hybrid,5a7cb8bc554299452d57b9be,bridge,"27,000","27,000",1,1.0,1.0,0.0,0.3333,0.25,0.5,0.0,0.3333
+rerank_hybrid,5ab9547755429970cfb8ea6c,bridge,87,87,1,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+rerank_hybrid,5a8cfa2e554299585d9e378b,bridge,professional footballer,footballer,1,0.0,0.6667,0.0,0.4,0.3333,0.5,0.0,0.2857
+rerank_hybrid,5ab67bd355429954757d32f2,bridge,New York Giants,New York Giants,1,1.0,1.0,0.0,0.6667,0.5,1.0,0.0,0.6667
+rerank_hybrid,5abecdf45542997719eab5d4,bridge,Polk,unknown,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+rerank_hybrid,5a7e37095542995ed0d166d5,comparison,Sinclair Hill,Sinclair Hill,1,1.0,1.0,0.0,0.8,0.6667,1.0,0.0,0.8
+rerank_hybrid,5a8f18d555429918e830d189,bridge,Caistor is a town,Caistor,1,0.0,0.5,0.0,0.8571,0.75,1.0,0.0,0.4615
+rerank_hybrid,5a7b85ac5542997c3ec971ef,bridge,Robot Overlords,Robot Overlords,1,1.0,1.0,0.0,0.4,0.3333,0.5,0.0,0.4
+rerank_hybrid,5ae617285542996de7b71b4c,bridge,South African-born,unknown,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+rerank_hybrid,5ae7247b5542992ae0d163c1,bridge,"November 10, 2017","November 10, 2017",1,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+rerank_hybrid,5ae0ae4555429945ae959419,bridge,A mermaid,Mermaid,1,1.0,1.0,0.0,0.6667,0.6667,0.6667,0.0,0.6667
+rerank_hybrid,5ae306115542992decbdcdc4,bridge,Hormel Foods Corporation,Spam,1,0.0,0.0,0.0,0.4,0.3333,0.5,0.0,0.0
+rerank_hybrid,5ade4fcc5542997c77adeded,bridge,"Wilhelmus Simon Petrus Fortuijn, known as Pim Fortuyn",Pim Fortuyn,1,0.0,0.4,0.0,0.8,0.6667,1.0,0.0,0.3636
+rerank_hybrid,5abdd08d5542991f6610604c,bridge,Guardians of the Galaxy Vol. 2,Guardians of the Galaxy Vol. 2,1,1.0,1.0,0.0,0.3333,0.25,0.5,0.0,0.3333
+rerank_hybrid,5a72abb95542992359bc3162,comparison,Smith!,Smith!,1,1.0,1.0,0.0,0.8571,0.75,1.0,0.0,0.8571
+rerank_hybrid,5a7f54665542992097ad2f1a,bridge,Bow River and the Elbow River,unknown,0,0.0,0.0,0.0,0.2857,0.25,0.3333,0.0,0.0
+rerank_hybrid,5ae0bc185542993d6555ec29,bridge,Ben Savage,unknown,0,0.0,0.0,0.0,0.5714,0.5,0.6667,0.0,0.0
+rerank_hybrid,5a864d9e5542994775f6073d,comparison,no,no,1,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+rerank_hybrid,5ae5b25d5542990ba0bbb2bb,comparison,Christopher Haden-Guest,Christopher Guest,1,0.0,0.5,0.0,0.8,0.6667,1.0,0.0,0.4
+rerank_hybrid,5ae5e62455429929b0807a07,bridge,Italian,Italian,1,1.0,1.0,0.0,0.3333,0.25,0.5,0.0,0.3333
+rerank_hybrid,5ae0120155429925eb1afbfb,bridge,"My Boss, My Hero",unknown,0,0.0,0.0,0.0,0.5714,0.5,0.6667,0.0,0.0
+rerank_hybrid,5abe87cb5542993f32c2a156,bridge,state-franchised,National Lottery,1,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+rerank_hybrid,5ae2b770554299495565db0f,bridge,March and April,March and April,1,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+rerank_hybrid,5a7af2a455429931da12c998,bridge,Miami,Miami,0,1.0,1.0,0.0,0.2857,0.25,0.3333,0.0,0.2857
+rerank_hybrid,5a7af23a55429931da12c994,bridge,The Suite Life of Zack & Cody,The Suite Life of Zack & Cody,1,1.0,1.0,0.0,0.4,0.3333,0.5,0.0,0.4
+rerank_hybrid,5ab8634e5542990e739ec8de,bridge,The Vanguard Group,period dependent,0,0.0,0.0,0.0,0.4,0.3333,0.5,0.0,0.0
+rerank_hybrid,5a8836445542997e5c09a5a5,bridge,public,private,0,0.0,0.0,0.0,0.3333,0.25,0.5,0.0,0.0
+rerank_hybrid,5ae127c9554299422ee99612,bridge,Nelson County,unknown,0,0.0,0.0,0.0,0.4,0.3333,0.5,0.0,0.0
+rerank_hybrid,5ac194db55429964131be23a,bridge,Protestantism,Lutheranism,1,0.0,0.0,0.0,0.6667,0.5,1.0,0.0,0.0
+rerank_hybrid,5ab8eabb5542991b5579f03d,bridge,Chrysler,Chrysler,1,1.0,1.0,0.0,0.2857,0.25,0.3333,0.0,0.2857
+rerank_hybrid,5ab234c65542993be8fa98c6,bridge,Luca Guadagnino,Luca Guadagnino,1,1.0,1.0,0.0,0.3333,0.25,0.5,0.0,0.3333
+rerank_hybrid,5ae524415542992663a4f121,bridge,"Helsinki, Finland",unknown,0,0.0,0.0,0.0,0.25,0.25,0.25,0.0,0.0
+rerank_hybrid,5a7e42df5542994959419954,bridge,Ghanaian national team,unknown,0,0.0,0.0,0.0,0.5714,0.5,0.6667,0.0,0.0
+rerank_hybrid,5abffc0d5542990832d3a1e2,bridge,nuclear weapons,nuclear weapons,1,1.0,1.0,0.0,0.3333,0.25,0.5,0.0,0.3333
+rerank_hybrid,5ae6914755429908198fa627,bridge,January 2001,January,1,0.0,0.6667,0.0,0.6667,0.5,1.0,0.0,0.5
+rerank_hybrid,5ae78f3b554299540e5a5608,bridge,CBS,The CW,1,0.0,0.0,1.0,1.0,1.0,1.0,0.0,0.0
+rerank_hybrid,5a8b46925542995d1e6f133c,bridge,"August 11, 1946",unknown,0,0.0,0.0,0.0,0.5,0.5,0.5,0.0,0.0
+rerank_hybrid,5ab4f7fc5542991779162d43,bridge,Volta,Volta Region,1,0.0,0.6667,0.0,0.6667,0.5,1.0,0.0,0.4
+gold,5ae143ed55429920d5234360,bridge,1755,1755,1,1.0,1.0,,,,,,
+gold,5abc19705542993a06baf86e,bridge,Dutch,Dutch,1,1.0,1.0,,,,,,
+gold,5ac3e0f7554299194317388b,bridge,Kevin Spacey,Kevin Spacey,1,1.0,1.0,,,,,,
+gold,5ae518655542993aec5ec139,bridge,40 members,40,1,0.0,0.6667,,,,,,
+gold,5ab985eb554299131ca42360,comparison,Greyia,Greyia,1,1.0,1.0,,,,,,
+gold,5a8753d95542994846c1cd63,comparison,yes,unknown,1,0.0,0.0,,,,,,
+gold,5ab97d0a5542996be202051e,bridge,John André,John André,1,1.0,1.0,,,,,,
+gold,5adef1b35542993a75d263af,bridge,Salma Hayek Pinault,Salma Hayek,1,0.0,0.8,,,,,,
+gold,5a73b55855429978a71e9086,bridge,Gatwick Airport,Gatwick Airport,1,1.0,1.0,,,,,,
+gold,5ae80919554299540e5a56f6,bridge,The Changing Scottish Landscape,The Changing Scottish Landscape,1,1.0,1.0,,,,,,
+gold,5ae361605542994393b9e69b,bridge,"""Home of the Submarine Force""",Naval Submarine Base New London,1,0.0,0.2222,,,,,,
+gold,5ac3a76e554299741d48a2be,bridge,U2,U2,1,1.0,1.0,,,,,,
+gold,5a7557d75542992d0ec05f68,bridge,Laurie Metcalf,Laurie Metcalf,1,1.0,1.0,,,,,,
+gold,5a8d12ca5542994ba4e3dbe2,bridge,"Nairobi, Kenya",Nairobi,1,0.0,0.6667,,,,,,
+gold,5ab7f6d35542993667794070,bridge,Cyclic Defrost,Cyclic Defrost,1,1.0,1.0,,,,,,
+gold,5ac3d9135542995c82c4ac4c,bridge,729 at the 2010 census,729,1,0.0,0.4,,,,,,
+gold,5ae129115542990adbacf722,bridge,Francis McPeake,Francis McPeake,1,1.0,1.0,,,,,,
+gold,5a86769c5542994775f60776,bridge,Slaughterhouse-Five,Slaughterhouse-Five,1,1.0,1.0,,,,,,
+gold,5ab31864554299233954ff06,bridge,strings,stringed instrument,1,0.0,0.0,,,,,,
+gold,5a7b1023554299042af8f6c2,comparison,Ride a Wild Pony,Ride a Wild Pony,1,1.0,1.0,,,,,,
+gold,5ac19f405542991316484b5b,comparison,dogs,dog,1,0.0,0.0,,,,,,
+gold,5ae382ee5542992e3233c430,bridge,Modern thinkers associated with classical realism are Carl von Clausewitz,Classical Realism,1,0.0,0.3333,,,,,,
+gold,5adcdf455542994ed6169c11,bridge,Royal Air Force,Royal Air Force,1,1.0,1.0,,,,,,
+gold,5ac35a7e554299741d48a257,bridge,Norwegian language,Norwegian,1,0.0,0.6667,,,,,,
+gold,5ab2659e554299340b5254b2,bridge,the Parthian Empire,Sasanian Empire,1,0.0,0.5,,,,,,
+gold,5adcbb815542994ed6169bde,bridge,Stone Brewing,Stone Brewing Co.,1,0.0,0.8,,,,,,
+gold,5a74f8bd5542993748c8976a,bridge,Tim Cluess,Tim Cluess,1,1.0,1.0,,,,,,
+gold,5ade25ed5542997c77aded70,bridge,the Cold War (1947–91),Cold War,1,0.0,0.8,,,,,,
+gold,5a78ae8b5542990784727730,bridge,about 115 miles (185 km),115 miles (185 km),1,0.0,0.8889,,,,,,
+gold,5ae12a4b55429920d52342df,bridge,Puli Alam,Puli Alam,1,1.0,1.0,,,,,,
+gold,5ae22eae554299495565da30,bridge,310,310,1,1.0,1.0,,,,,,
+gold,5ab6aa4c55429953192ad359,bridge,"""Kitty Hawk""",Kitty Hawk,1,1.0,1.0,,,,,,
+gold,5adf3e835542993a75d26442,bridge,Marvel,Marvel Comics,1,0.0,0.6667,,,,,,
+gold,5a8ee3a755429917b4a5be02,bridge,"Harry Lillis ""Bing"" Crosby Jr.",Bing Crosby,1,0.0,0.5714,,,,,,
+gold,5ac0dcf25542996f0d89cc2c,bridge,Jane Mayer,Jane Mayer,1,1.0,1.0,,,,,,
+gold,5a7e618155429949594199b0,bridge,Albany,Albany County,1,0.0,0.6667,,,,,,
+gold,5ab916e155429919ba4e23a4,bridge,Chiwetel Ejiofor,Chiwetel Ejiofor,1,1.0,1.0,,,,,,
+gold,5a713b325542994082a3e6b5,bridge,Agra,Agra,1,1.0,1.0,,,,,,
+gold,5a87c13f5542996e4f30890c,bridge,Rome,Rome,1,1.0,1.0,,,,,,
+gold,5a8843cd5542994846c1ce75,bridge,Buffalo,Mwabvi river,1,0.0,0.0,,,,,,
+gold,5ab90d8955429916710eb0f1,bridge,Smoothie King Center,Smoothie King Center,1,1.0,1.0,,,,,,
+gold,5ae788fa55429952e35ea964,bridge,extensive use of segues,segues,1,0.0,0.4,,,,,,
+gold,5ae1925a554299492dc91b48,bridge,Charlotte Carnegie,Lady Charlotte Elliot,1,0.0,0.4,,,,,,
+gold,5ae1443855429920d5234362,bridge,World War II,World War II,1,1.0,1.0,,,,,,
+gold,5ac54c435542993e66e822d1,bridge,Oklahoma State University,Oklahoma State,1,0.0,0.8,,,,,,
+gold,5a7a77425542995eb53be83e,comparison,Brady Seals,Brady Seals,1,1.0,1.0,,,,,,
+gold,5a7153d05542994082a3e7dc,comparison,Nusretiye Mosque,Nusretiye Mosque,1,1.0,1.0,,,,,,
+gold,5ae361805542992e3233c3c9,bridge,Georgetown University,Georgetown University,1,1.0,1.0,,,,,,
+gold,5a72688c5542997f827839b2,comparison,Turkey,Turkey,1,1.0,1.0,,,,,,
+gold,5a7ce0ce554299452d57ba92,bridge,William McKinley,William McKinley,1,1.0,1.0,,,,,,
+gold,5a83411655429966c78a6b5d,bridge,Justin Spitzer,Justin Spitzer,1,1.0,1.0,,,,,,
+gold,5a877dd65542993e715abf79,comparison,no,no,1,1.0,1.0,,,,,,
+gold,5ab6087a554299110f2199be,comparison,yes,unknown,1,0.0,0.0,,,,,,
+gold,5adbd70c55429947ff173843,bridge,Personal History,Personal History,1,1.0,1.0,,,,,,
+gold,5a7796e05542992a6e59df0f,bridge,Netherlands,Netherlands,1,1.0,1.0,,,,,,
+gold,5abc030e554299642a094bdc,bridge,1945 to 1951,from 1945 to 1951,1,0.0,0.8571,,,,,,
+gold,5a7bb7f2554299042af8f7b6,bridge,Gweilo,Gweilo,1,1.0,1.0,,,,,,
+gold,5a8b3de95542997f31a41cc3,bridge,Tian Tan Buddha,1993,1,0.0,0.0,,,,,,
+gold,5ab3bfd3554299233954ff99,bridge,Dirk Werner Nowitzki,Dirk Nowitzki,1,0.0,0.8,,,,,,
+gold,5ab9b7d555429970cfb8eb7a,bridge,Henry Lau,Henry Lau,1,1.0,1.0,,,,,,
+gold,5ab6bf6d55429953192ad372,comparison,no,no,1,1.0,1.0,,,,,,
+gold,5ae7cb9b5542994a481bbde2,bridge,Kalokuokamaile,Kalokuokamaile,1,1.0,1.0,,,,,,
+gold,5ab1d6545542997061209588,bridge,Bocelli became completely blind at the age of 12,12,1,0.0,0.2222,,,,,,
+gold,5addcb215542997dc7907033,bridge,Naomi Elaine Campbell,Naomi Campbell,1,0.0,0.8,,,,,,
+gold,5ae528ed5542993aec5ec16e,bridge,Revengers Tragedy,Revengers Tragedy,1,1.0,1.0,,,,,,
+gold,5a8c7ced5542995e66a4761c,comparison,entertainment,entertainment industry,1,0.0,0.6667,,,,,,
+gold,5a72f74a55429901807daf59,bridge,Rosie O'Donnell,Rosie O'Donnell,1,1.0,1.0,,,,,,
+gold,5ae1d4e8554299234fd04312,bridge,"Robert Ian ""Rob"" Sitch",Rob Sitch,1,0.0,0.6667,,,,,,
+gold,5a80aeef5542992097ad301a,bridge,The Shins,The Shins,1,1.0,1.0,,,,,,
+gold,5a7f66f155429969796c1a33,bridge,Denmark–Norway–Sweden,Denmark–Norway–Sweden,1,1.0,1.0,,,,,,
+gold,5abbda84554299642a094b5b,bridge,2,Mach number,1,0.0,0.0,,,,,,
+gold,5abe3dc65542993f32c2a0c4,bridge,8,11,1,0.0,0.0,,,,,,
+gold,5ae489ab5542995ad6573d62,bridge,Mookie Blaylock,Mookie Blaylock,1,1.0,1.0,,,,,,
+gold,5a7e1b7155429965cec5ea6c,bridge,Fiat Chrysler Automobiles N.V.,Chrysler,1,0.0,0.4,,,,,,
+gold,5a8fae205542997ba9cb32ec,bridge,American-Canadian mystery-drama,mystery-drama,1,0.0,0.6667,,,,,,
+gold,5ae588cb55429960a22e0300,comparison,Chaerophyllum,Chaerophyllum,1,1.0,1.0,,,,,,
+gold,5a75e62f5542992d0ec06013,bridge,Tropicana Casino & Resort,Tropicana Casino & Resort Atlantic City,1,0.0,0.75,,,,,,
+gold,5ac113e2554299294b21909a,bridge,"Wildhorn, Bricusse and Cuden","Frank Wildhorn, Leslie Bricusse and Steve Cuden",1,0.0,0.7273,,,,,,
+gold,5a82fe5055429966c78a6ad3,bridge,evangelical Christian,evangelical Christian,1,1.0,1.0,,,,,,
+gold,5a7e05ba5542995f4f402392,bridge,The Late Late Show,The Late Late Show,1,1.0,1.0,,,,,,
+gold,5a7264ed5542990c210a411a,bridge,Blood and soil,Blood and soil,1,1.0,1.0,,,,,,
+gold,5a8ed10b5542995085b374a0,bridge,The Visit,The Visit,1,1.0,1.0,,,,,,
+gold,5add8f055542990dbb2f7e6d,bridge,Rudolf Höss,Kurt Gerstein,1,0.0,0.0,,,,,,
+gold,5a86ab7755429960ec39b6bf,bridge,an adventure novel,adventure,1,0.0,0.6667,,,,,,
+gold,5a7a112a5542990783324e2b,bridge,drummer,musician,1,0.0,0.0,,,,,,
+gold,5ab870ee5542990e739ec8f6,bridge,Madeleine L'Engle,Madeleine L'Engle,1,1.0,1.0,,,,,,
+gold,5a8810485542997e5c09a590,bridge,1.6 million passengers,over 1.6 million,1,0.0,0.6667,,,,,,
+gold,5a8208ee5542990a1d231f1e,bridge,dinosaur,a large green dinosaur,1,0.0,0.5,,,,,,
+gold,5a86399e5542994775f60733,bridge,Punjabi/Pashtun,Punjabi/Pashtun,1,1.0,1.0,,,,,,
+gold,5a78e9a2554299148911f995,bridge,Drillers Stadium,Drillers Stadium,1,1.0,1.0,,,,,,
+gold,5a84995d5542997b5ce3fee4,bridge,Alachua,Alachua County,1,0.0,0.6667,,,,,,
+gold,5ab941c2554299743d22ea88,bridge,"Carolyn Janice Cherry (born September 1, 1942), better known by the pen name C. J. Cherryh,",C. J. Cherryh,1,0.0,0.3333,,,,,,
+gold,5a8e5f1f5542995a26add4d6,comparison,Sapsali,Sapsali,1,1.0,1.0,,,,,,
+gold,5abf1ad15542997ec76fd3c2,bridge,Marquis de Lafayette,Marquis de Lafayette,1,1.0,1.0,,,,,,
+gold,5ae5cf625542996de7b71a22,bridge,University of Texas Longhorns,University of Texas Longhorns football team,1,0.0,0.8,,,,,,
+gold,5a7c8ae855429935c91b5207,bridge,Alexander Porfiryevich Borodin,Alexander Borodin,1,0.0,0.8,,,,,,
+gold,5a87106555429960ec39b71f,bridge,Rob Reiner,Rob Reiner,1,1.0,1.0,,,,,,
+gold,5a7f296f55429934daa2fd10,bridge,1974,1974,1,1.0,1.0,,,,,,
+gold,5ae14b5c55429920d52343aa,bridge,Anderson Silva,Anderson Silva,1,1.0,1.0,,,,,,
+gold,5a88b3b4554299206df2b336,comparison,music,opera,1,0.0,0.0,,,,,,
+gold,5add67705542992ae4cec54f,bridge,Rafael Souza dos Anjos,Rafael dos Anjos,1,0.0,0.8571,,,,,,
+gold,5a875fee5542996e4f3087ab,comparison,Lysiloma,unknown,1,0.0,0.0,,,,,,
+gold,5ab2b630554299545a2cfa17,comparison,yes,no,1,0.0,0.0,,,,,,
+gold,5a851ba95542997175ce1f81,bridge,Dallas,Dallas,1,1.0,1.0,,,,,,
+gold,5ae1d0e8554299234fd0430a,bridge,Guthred or Guthfrith,Guthred,1,0.0,0.5,,,,,,
+gold,5ae1ebf95542997283cd22f2,bridge,Interstate 22,Interstate 22,1,1.0,1.0,,,,,,
+gold,5a81d0515542990a1d231ed4,bridge,"Las Vegas Strip in Paradise, Nevada",Flamingo Las Vegas,1,0.0,0.4444,,,,,,
+gold,5ae35e8c5542990afbd1e120,bridge,"Don Jeffrey ""Jeff"" Meldrum (born May 24, 1958) is a Professor of Anatomy and Anthropology",Jeffrey Meldrum,1,0.0,0.25,,,,,,
+gold,5a87ed5b5542994846c1cdfc,bridge,GNU GPLv3,GNU GPLv3,1,1.0,1.0,,,,,,
+gold,5abc41315542993a06baf8bb,bridge,Julie Taymor,Julie Taymor,1,1.0,1.0,,,,,,
+gold,5a7be1ab5542997c3ec972a9,bridge,Fortean,Fortean,1,1.0,1.0,,,,,,
+gold,5a840e395542992ef85e239d,comparison,no,no,1,1.0,1.0,,,,,,
+gold,5ae8167b55429952e35eaa06,bridge,Battle of the Rosebud,Battle of the Rosebud,1,1.0,1.0,,,,,,
+gold,5a776a805542993735360269,bridge,Double Agent,Double Agent,1,1.0,1.0,,,,,,
+gold,5ab4b9f75542990594ba9ca4,bridge,People! and The Carnabeats,People! and The Carnabeats,1,1.0,1.0,,,,,,
+gold,5a78e3b955429974737f78f1,comparison,Sherwood Stewart,Sherwood Stewart,1,1.0,1.0,,,,,,
+gold,5a851b0d5542997175ce1f7f,comparison,yes,yes,1,1.0,1.0,,,,,,
+gold,5a78b5f7554299148911f95b,bridge,Todd McFarlane,Todd McFarlane,1,1.0,1.0,,,,,,
+gold,5ab4304a55429942dd415ec5,bridge,South America,South America,1,1.0,1.0,,,,,,
+gold,5a72dcb45542992359bc31af,bridge,Aloe Vera of America,Aloe Vera of America,1,1.0,1.0,,,,,,
+gold,5a7e0ed25542991319bc9424,bridge,"November 1, 2000","November 1, 2000",1,1.0,1.0,,,,,,
+gold,5ab9e477554299232ef4a25d,comparison,Woolworth Building,Woolworth Building,1,1.0,1.0,,,,,,
+gold,5ab900045542991b5579f0c0,bridge,"Midtown Manhattan in New York City,",Midtown Manhattan,1,0.0,0.5,,,,,,
+gold,5ab6e848554299710c8d1faa,bridge,"August 19, 1968","August 19, 1968",1,1.0,1.0,,,,,,
+gold,5a7dc2495542997cc2c4749a,bridge,1984 South Asian Games,1984 South Asian Games,1,1.0,1.0,,,,,,
+gold,5a84e9d35542994c784dda84,bridge,the Switzerland national team,Switzerland,1,0.0,0.5,,,,,,
+gold,5a7cfea2554299452d57babe,comparison,Werner Herzog Eats His Shoe,Werner Herzog Eats His Shoe,1,1.0,1.0,,,,,,
+gold,5ae497f15542995ad6573db8,bridge,Distillery,Lisburn Distillery,1,0.0,0.6667,,,,,,
+gold,5ae2133e554299495565d9e3,bridge,Kristine Leahy,Kristine Leahy,1,1.0,1.0,,,,,,
+gold,5abfe1115542997d64295909,bridge,Native American,Native American,1,1.0,1.0,,,,,,
+gold,5a8ce55f554299441c6b9f62,bridge,Tulsa,Tulsa,1,1.0,1.0,,,,,,
+gold,5a7c47c35542990527d55481,bridge,Army & Navy Stores,House of Fraser,1,0.0,0.0,,,,,,
+gold,5ab4107a554299753aec5a2f,bridge,1961,1961,1,1.0,1.0,,,,,,
+gold,5a774e415542994aec3b7280,bridge,Kait Parker,Kait Parker,1,1.0,1.0,,,,,,
+gold,5abdf06355429976d4830a2d,bridge,against the feather of truth,against the feather of truth,1,1.0,1.0,,,,,,
+gold,5a8ac4dd5542992d82986f76,bridge,Barnoldswick,Barnoldswick,1,1.0,1.0,,,,,,
+gold,5a8f503c5542992414482a34,bridge,English,English,1,1.0,1.0,,,,,,
+gold,5a8ec55f5542995a26add50c,bridge,4145 ft,4145 ft,1,1.0,1.0,,,,,,
+gold,5ae1338d55429901ffe4ade1,bridge,the green fairy,la fée verte,1,0.0,0.0,,,,,,
+gold,5a7bea3d5542996dd594b847,bridge,Sean Maguire,Sean Maguire,1,1.0,1.0,,,,,,
+gold,5a7f567e5542992097ad2f22,bridge,2001,2001,1,1.0,1.0,,,,,,
+gold,5ac26ac15542992f1f2b38bc,bridge,Sam Phillips,Hustle & Flow,1,0.0,0.0,,,,,,
+gold,5adbcc085542996e6852523c,bridge,"poi, Kalua pig, poke, lomi salmon, opihi, haupia","poi, Kalua pig, poke, lomi salmon, opihi, haupia",1,1.0,1.0,,,,,,
+gold,5ae531695542990ba0bbb1fb,bridge,1945,1945,1,1.0,1.0,,,,,,
+gold,5ac2cb09554299657fa29066,bridge,Texas Longhorns men's basketball team,Texas Longhorns men's basketball,1,0.0,0.8889,,,,,,
+gold,5a82817555429954d2e2eb5a,bridge,"""Naked Killer""",Naked Killer,1,1.0,1.0,,,,,,
+gold,5ae34b275542992e3233c371,bridge,Outstanding Lighting Design,Drama Desk Award for Outstanding Lighting Design,1,0.0,0.6,,,,,,
+gold,5a74f5155542993748c89750,comparison,The Colomac Mine,Colomac Mine,1,1.0,1.0,,,,,,
+gold,5add0f635542994ed6169c56,comparison,yes,unknown,1,0.0,0.0,,,,,,
+gold,5ab4428c5542990594ba9bda,comparison,yes,yes,1,1.0,1.0,,,,,,
+gold,5a721a7655429971e9dc9271,bridge,Christopher Rich,Christopher Rich,1,1.0,1.0,,,,,,
+gold,5ae532365542992663a4f150,bridge,2015,2015,1,1.0,1.0,,,,,,
+gold,5a72f1cf5542994cef4bc414,bridge,Gary Oldman,Gary Oldman,1,1.0,1.0,,,,,,
+gold,5a749e1855429979e28829c3,comparison,Emilio Ángel Sánchez Vicario,Emilio Sánchez,1,0.0,0.6667,,,,,,
+gold,5a8b051255429971feec460e,bridge,U.S. Senator Pat McCarran,Pat McCarran,1,0.0,0.6667,,,,,,
+gold,5a7616755542992d0ec06028,bridge,"Gulfport, Biloxi",Biloxi,1,0.0,0.6667,,,,,,
+gold,5ac0fd56554299012d1db679,bridge,Missouri,Missouri,1,1.0,1.0,,,,,,
+gold,5adde73f5542992200553b94,bridge,comic,Spider-Man,1,0.0,0.0,,,,,,
+gold,5ab506a05542990594ba9cd6,comparison,Sonerila,Sonerila,1,1.0,1.0,,,,,,
+gold,5a7f57a45542992097ad2f29,bridge,"Liberal ""Venstre"" party",Venstre,1,0.0,0.5,,,,,,
+gold,5a8dee2455429917b4a5bce1,bridge,Pineapple Express,Milk,1,0.0,0.0,,,,,,
+gold,5a7cd7f055429909bec7683e,bridge,Juilliard School,Juilliard School,1,1.0,1.0,,,,,,
+gold,5a7cb8bc554299452d57b9be,bridge,"27,000","27,000",1,1.0,1.0,,,,,,
+gold,5ab9547755429970cfb8ea6c,bridge,87,87,1,1.0,1.0,,,,,,
+gold,5a8cfa2e554299585d9e378b,bridge,professional footballer,footballer,1,0.0,0.6667,,,,,,
+gold,5ab67bd355429954757d32f2,bridge,New York Giants,New York Giants,1,1.0,1.0,,,,,,
+gold,5abecdf45542997719eab5d4,bridge,Polk,Polk County,1,0.0,0.6667,,,,,,
+gold,5a7e37095542995ed0d166d5,comparison,Sinclair Hill,Sinclair Hill,1,1.0,1.0,,,,,,
+gold,5a8f18d555429918e830d189,bridge,Caistor is a town,Caistor,1,0.0,0.5,,,,,,
+gold,5a7b85ac5542997c3ec971ef,bridge,Robot Overlords,Robot Overlords,1,1.0,1.0,,,,,,
+gold,5ae617285542996de7b71b4c,bridge,South African-born,South African,1,0.0,0.5,,,,,,
+gold,5ae7247b5542992ae0d163c1,bridge,"November 10, 2017","November 10, 2017",1,1.0,1.0,,,,,,
+gold,5ae0ae4555429945ae959419,bridge,A mermaid,Mermaid,1,1.0,1.0,,,,,,
+gold,5ae306115542992decbdcdc4,bridge,Hormel Foods Corporation,Spam,1,0.0,0.0,,,,,,
+gold,5ade4fcc5542997c77adeded,bridge,"Wilhelmus Simon Petrus Fortuijn, known as Pim Fortuyn",Pim Fortuyn,1,0.0,0.4,,,,,,
+gold,5abdd08d5542991f6610604c,bridge,Guardians of the Galaxy Vol. 2,Guardians of the Galaxy Vol. 2,1,1.0,1.0,,,,,,
+gold,5a72abb95542992359bc3162,comparison,Smith!,Smith!,1,1.0,1.0,,,,,,
+gold,5a7f54665542992097ad2f1a,bridge,Bow River and the Elbow River,Bow River and the Elbow River,1,1.0,1.0,,,,,,
+gold,5ae0bc185542993d6555ec29,bridge,Ben Savage,Ben Savage,1,1.0,1.0,,,,,,
+gold,5a864d9e5542994775f6073d,comparison,no,no,1,1.0,1.0,,,,,,
+gold,5ae5b25d5542990ba0bbb2bb,comparison,Christopher Haden-Guest,Christopher Guest,1,0.0,0.5,,,,,,
+gold,5ae5e62455429929b0807a07,bridge,Italian,Italian,1,1.0,1.0,,,,,,
+gold,5ae0120155429925eb1afbfb,bridge,"My Boss, My Hero","My Boss, My Hero",1,1.0,1.0,,,,,,
+gold,5abe87cb5542993f32c2a156,bridge,state-franchised,National Lottery,1,0.0,0.0,,,,,,
+gold,5ae2b770554299495565db0f,bridge,March and April,March and April,1,1.0,1.0,,,,,,
+gold,5a7af2a455429931da12c998,bridge,Miami,Miami,1,1.0,1.0,,,,,,
+gold,5a7af23a55429931da12c994,bridge,The Suite Life of Zack & Cody,The Suite Life of Zack & Cody,1,1.0,1.0,,,,,,
+gold,5ab8634e5542990e739ec8de,bridge,The Vanguard Group,no value premium exists,1,0.0,0.0,,,,,,
+gold,5a8836445542997e5c09a5a5,bridge,public,public,1,1.0,1.0,,,,,,
+gold,5ae127c9554299422ee99612,bridge,Nelson County,Nelson County,1,1.0,1.0,,,,,,
+gold,5ac194db55429964131be23a,bridge,Protestantism,Lutheranism,1,0.0,0.0,,,,,,
+gold,5ab8eabb5542991b5579f03d,bridge,Chrysler,Chrysler,1,1.0,1.0,,,,,,
+gold,5ab234c65542993be8fa98c6,bridge,Luca Guadagnino,Luca Guadagnino,1,1.0,1.0,,,,,,
+gold,5ae524415542992663a4f121,bridge,"Helsinki, Finland",Helsinki,1,0.0,0.6667,,,,,,
+gold,5a7e42df5542994959419954,bridge,Ghanaian national team,Ghanaian national team,1,1.0,1.0,,,,,,
+gold,5abffc0d5542990832d3a1e2,bridge,nuclear weapons,nuclear weapons,1,1.0,1.0,,,,,,
+gold,5ae6914755429908198fa627,bridge,January 2001,January,1,0.0,0.6667,,,,,,
+gold,5ae78f3b554299540e5a5608,bridge,CBS,The CW,1,0.0,0.0,,,,,,
+gold,5a8b46925542995d1e6f133c,bridge,"August 11, 1946","August 11, 1946",1,1.0,1.0,,,,,,
+gold,5ab4f7fc5542991779162d43,bridge,Volta,Volta Region,1,0.0,0.6667,,,,,,
