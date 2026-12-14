@@ -72,3 +72,31 @@ def format_table(rows: Sequence[tuple[str, int, Mapping[str, float]]]) -> str:
     for label, n, vals in rows:
         lines.append(f"{label:<18}{n:>6}" + "".join(f"{vals[m]:>10.4f}" for m in names))
     return "\n".join(lines)
+
+
+# ---------------------------------------------------------------- độ đo bổ sung cho bài toán đa bước
+def ranked_docs(scores: Mapping[str, float]) -> list[str]:
+    """doc_id theo điểm giảm dần; hoà điểm giữ thứ tự trong run file."""
+    return sorted(scores, key=lambda d: -scores[d])
+
+
+def all_gold_at_k(run: Run, qrels: Qrels, qids: Iterable[str], ks: Sequence[int]) -> PerQuery:
+    """``AllGold@k`` = 1 nếu MỌI đoạn vàng của câu hỏi nằm trong top-k, ngược lại 0.
+
+    Khác Recall@k: câu cần hai đoạn mà chỉ lấy được một thì Recall = 0.5 nhưng vẫn không
+    trả lời được. Đây là điều kiện cần để trả lời câu hỏi đa bước.
+    """
+    out: PerQuery = {}
+    for q in qids:
+        if q not in qrels:
+            continue
+        gold = {d for d, rel in qrels[q].items() if rel > 0}
+        ranking = ranked_docs(run.get(q, {}))
+        out[q] = {f"AllGold@{k}": float(gold <= set(ranking[:k])) for k in ks}
+    return out
+
+
+def merge_per_query(*tables: PerQuery) -> PerQuery:
+    """Ghép cột của nhiều bảng điểm theo qid (chỉ giữ qid có ở mọi bảng)."""
+    common = set(tables[0]).intersection(*tables[1:])
+    return {q: {name: v for t in tables for name, v in t[q].items()} for q in tables[0] if q in common}
