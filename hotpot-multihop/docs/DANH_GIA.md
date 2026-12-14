@@ -88,8 +88,7 @@ kiểu OpenAI (vd. Ollama ở `http://localhost:11434/v1`). Khoá API để tron
 - **Độ trễ chỉ so được trong cùng một bảng.** Máy đo ở đây chậm hơn máy của Việt và Khiêm, nên số tuyệt đối khác
   `CHI_TIET.md` và `DENSE.md`; các độ đo chất lượng thì trùng khớp (lệch tối đa 0.0001 ở rerank do số thực trên GPU). Dense và
   rerank chạy trên GPU, BM25 chạy trên CPU. GPU laptop chạm 89 °C khi chạy rerank nên độ trễ rerank cao hơn bình thường.
-- **Số liệu dense, lai, rerank chạy trên code của PR #3** (Khiêm, commit `de1d8e7`). Nếu PR đó còn sửa trước khi merge thì
-  chạy lại.
+- **Số liệu dense, lai, rerank chạy trên code M3 ở commit `de1d8e7`**, đúng bản đã merge vào `main` (PR #3).
 - **Nhãn 50 câu lỗi do Claude đọc và gán** (cột `nhan_tay`, `ghi_chu` trong `loi_50.csv`). Cần người trong nhóm soát lại trước
   khi đưa vào báo cáo nộp.
 - **EM/F1 chỉ chấm trên mẫu 200 câu dev** (seed 42, dùng chung cho mọi cấu hình), vì chấm cả 7405 câu quá tốn. Khoảng tin

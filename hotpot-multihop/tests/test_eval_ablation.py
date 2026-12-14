@@ -164,8 +164,7 @@ def test_configured_systems_are_consistent() -> None:
     specs = load_systems(CFG)
     assert {1, 3} <= {a for s in specs for a in s.axes}
     for s in specs:
-        # Cấu hình thiếu phải ghi rõ chờ ai, trừ phần M3 đang nằm ở PR riêng
-        assert is_available(CFG, s.config) or s.owner or s.config in {"dense_bge", "hybrid_rrf", "rerank_hybrid"}
+        assert is_available(CFG, s.config) or s.owner, f"{s.config}: thiếu cấu hình thì phải ghi rõ chờ ai (owner)"
 
 
 def test_efficiency_variants_differ_only_in_pruning() -> None:
