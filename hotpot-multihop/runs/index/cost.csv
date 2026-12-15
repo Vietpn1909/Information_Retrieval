@@ -1,0 +1,4 @@
+index,codec,file_mb,ram_mb,add_s,encode_s,save_s,load_s,read_all_postings_s,mpostings_per_s,tokenize_s
+stem,identity,74.0,156.8,4.2,1.5,1.21,1.47,0.36,12.6,5.3
+stem (đối chứng),raw_bytes,66.5,119.3,4.2,0.64,0.27,0.12,0.46,9.8,5.3
+stem_vbyte,delta_vbyte,22.9,75.7,4.6,2.52,0.21,0.1,0.8,5.6,5.3
