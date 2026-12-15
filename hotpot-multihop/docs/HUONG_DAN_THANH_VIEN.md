@@ -23,11 +23,15 @@ và số liệu phần đã xong xem [CHI_TIET.md](CHI_TIET.md).
 ```bash
 git clone https://github.com/Vietpn1909/Information_Retrieval.git
 cd Information_Retrieval/hotpot-multihop
-uv sync                                              # + --extra dense (Khiêm) / --extra ner (Cường)
+uv sync --extra dense                                # Cường: uv sync --extra dense --extra ner
 uv run python scripts/build_corpus.py                # tải HotpotQA, dựng data/ (~2 phút)
 uv run python scripts/build_index.py --index stem nostem   # chỉ mục ngược (~30 giây)
 uv run pytest                                        # PHẢI xanh, kể cả nhóm test dữ liệu thật
 ```
+
+**Các `--extra` phải gộp trong một lệnh.** `uv sync` gỡ mọi gói không được nêu trong lệnh, nên chạy
+`uv sync --extra ner` sau `uv sync --extra dense` sẽ gỡ mất torch và FAISS. Chỉ cài `uv sync` trần thì
+test cần FAISS tự skip, phần còn lại vẫn chạy đủ.
 
 `uv run pytest` sẽ tự kiểm tra **md5 dữ liệu bạn vừa dựng trùng bản chuẩn** (mục 2.5). Nếu fail
 ở `test_data_matches_reference_checksum` → dữ liệu của bạn lệch với cả nhóm, đừng chạy thí nghiệm,
@@ -143,6 +147,9 @@ pin version, nên máy có bản cũ sẽ ra chỉ mục khác mà không có l�
 | Chỉ mục ngược | `InvertedIndex`: `postings`, `df`, `doc_len`, `positional_postings`, `positions`, `analyze` | `hmr.index.inverted` |
 | Truy xuất thưa có sẵn | `build_retriever(cfg, "bm25_tuned")` — hoặc `bm25`, `tfidf`, `bm25_champion` | `hmr.retrieval.factory` |
 | Chạy + ghi run | `scripts/run_retrieval.py --config <tên>` | mọi loại (kể cả đa bước) đi qua `build_system` |
+| Vết từng hop | `hmr.common.io.read_hop_traces("runs/<tên>.hops.jsonl")` | `run_retrieval.py` tự ghi cạnh run file; trả `{qid: [HopTrace]}` |
+| Sinh câu trả lời | `scripts/answer_questions.py --run runs/<tên>.txt` | FLAN-T5 trong máy, chấm EM / F1 toàn dev bằng `hmr.eval.answer`; xem [ANSWER.md](ANSWER.md) |
+| Đo thời gian chạy | `scripts/benchmark_latency.py --config <tên> ...` | đo nhanh trên 500 câu; số chính thức của báo cáo lấy từ `run_ablation.py` [M5] |
 | Chấm điểm | `scripts/evaluate.py --run ...`; `hmr.eval.metrics.evaluate_per_query`, `aggregate` | câu thiếu trong run tính 0 điểm |
 | Đoạn hop 2 của câu bridge | `hmr.data.hops.identify_hop2` | dùng cho phân tích đa bước |
 | Giao postings / skip | `hmr.index.skip`: `intersect`, `intersect_with_skips`, `SkipPostings` | |
@@ -161,6 +168,9 @@ pin version, nên máy có bản cũ sẽ ra chỉ mục khác mà không có l�
 | Dày & lai | `retrieval/dense.py`, `retrieval/hybrid.py`, `retrieval/rerank.py` *(tạo mới)*, `config/parts/dense.yaml`, `data/dense/`, `runs/dense/` | **Khiêm** | Chỉ đọc |
 | Đa bước | `multihop/*` *(tạo mới)*, `config/parts/multihop.yaml`, `scripts/analyze_hop2.py`, `runs/multihop/` | **Cường** | Chỉ đọc |
 | Đánh giá & demo | `eval/*`, `scripts/evaluate.py`, các script vẽ đồ thị / demo *(tạo mới)*, `config/parts/eval.yaml` | **Vinh** | Chỉ đọc |
+| Sinh câu trả lời | `answer/*`, `scripts/answer_questions.py`, `config/parts/answer.yaml`, `tests/test_answer.py`, `runs/answer/` | **Việt** | Chỉ đọc |
+| Đo thời gian nhanh | `scripts/benchmark_latency.py`, `runs/latency/` | **Việt** | Chỉ đọc |
+| Báo cáo, slide | `docs/BAO_CAO.md`, `docs/SLIDE.md` | Mỗi người viết mục của mình, **Vinh** ghép | |
 | Tài liệu | `README.md`: mỗi người chỉ sửa **dòng tiến độ của mình**; tài liệu riêng: `docs/<phần>.md` | Mỗi người | |
 
 Test: mỗi người viết file test riêng `tests/test_<phần>_*.py` — không thêm vào file test của người khác.
@@ -218,8 +228,8 @@ def build(cfg, rcfg):          # rcfg["type"] cho biết chiến lược nào �
     return MyMultiHop(base, ...)   # search(question, k) -> RetrievalResult
 ```
 
-- Điền `RetrievalResult.hops` (mỗi hop một `HopTrace` với `query`, `retrieved_ids`, `bridge_entities`)
-  — Vinh dùng để phân tích lỗi.
+- Điền `RetrievalResult.hops` (mỗi hop một `HopTrace` với `query`, `retrieved_ids`, `bridge_entities`).
+  `run_retrieval.py` ghi chúng ra `runs/<tên>.hops.jsonl` để Vinh phân tích lỗi.
 - `qid` để `""` — `run_retrieval.py` tự gán.
 - Model spaCy cần cài thêm vào môi trường — thống nhất cách cài (ghi vào tài liệu của phần mình).
 

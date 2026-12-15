@@ -1,0 +1,7 @@
+config,n,k,mean_ms,median_ms,p95_ms,model_device
+tfidf,500,100,15.4,12.8,36.8,cuda
+bm25_tuned,500,100,15.4,12.8,36.6,cuda
+bm25_champion,500,100,7.0,6.0,16.8,cuda
+dense_bge,500,100,12.3,12.1,13.8,cuda
+hybrid_rrf,500,100,29.9,27.4,50.0,cuda
+rerank_hybrid,500,100,246.9,244.9,275.2,cuda

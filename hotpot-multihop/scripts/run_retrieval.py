@@ -1,5 +1,7 @@
 """Bước 3: chạy một cấu hình truy xuất trên một split, xuất TREC run file.
 
+Kèm ``<run>.hops.jsonl``: truy vấn, kết quả và thực thể cầu nối của từng hop (phân tích lỗi đa bước).
+
 Ví dụ: python scripts/run_retrieval.py --config bm25 --split dev --k 10
 """
 
@@ -14,7 +16,7 @@ from pathlib import Path
 from tqdm import tqdm
 
 from hmr.common.config import load_config
-from hmr.common.io import read_jsonl, write_trec_run
+from hmr.common.io import hops_path, read_jsonl, write_hop_traces, write_trec_run
 from hmr.common.log import setup_logging
 from hmr.retrieval.factory import build_system
 
@@ -47,6 +49,7 @@ def main() -> None:
 
     out = Path(args.out) if args.out else Path(paths["runs_dir"]) / f"{args.config}.txt"
     write_trec_run(out, {qid: r.as_ranking() for qid, r in results.items()}, run_name=args.config)
+    write_hop_traces(hops_path(out), results.values())
     lat = [r.latency_ms for r in results.values()]
     logger.info(
         "Đã ghi %d câu hỏi -> %s | latency trung bình %.1f ms, p95 %.1f ms",

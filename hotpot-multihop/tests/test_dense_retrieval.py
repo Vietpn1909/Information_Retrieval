@@ -1,9 +1,13 @@
-"""Test truy xuất dày / lai / rerank [M3 – Khiêm]. Không tải model: dùng bộ mã hoá giả."""
+"""Test truy xuất dày / lai / rerank [M3 – Khiêm]. Không tải model: dùng bộ mã hoá giả.
+
+Test cần FAISS tự skip nếu chưa cài ``--extra dense``.
+"""
 
 from __future__ import annotations
 
 import json
 from collections.abc import Sequence
+from importlib.util import find_spec
 from pathlib import Path
 
 import numpy as np
@@ -17,6 +21,8 @@ from hmr.retrieval.dense import DenseRetriever, build_faiss, embedding_paths, fi
 from hmr.retrieval.factory import build_retriever, build_system
 from hmr.retrieval.hybrid import HybridRetriever, fuse, fusion_weights, linear_fuse, normalize, rrf_fuse
 from hmr.retrieval.rerank import RerankRetriever, rerank_ranking
+
+needs_faiss = pytest.mark.skipif(find_spec("faiss") is None, reason="Chưa cài faiss: uv sync --extra dense")
 
 VOCAB = ["apple", "banana", "cherry", "durian"]
 
@@ -32,6 +38,7 @@ DOCS = ["apple apple", "banana", "cherry banana", "durian cherry", "apple banana
 
 
 # ------------------------------------------------------------------ dense
+@needs_faiss
 @pytest.mark.parametrize("spec", [{"kind": "flat"}, {"kind": "hnsw", "M": 8, "ef_search": 64}])
 def test_dense_search_returns_doc_ids_by_cosine(spec: dict) -> None:
     retr = DenseRetriever(bow_encode, build_faiss(bow_encode(DOCS), spec))
@@ -43,6 +50,7 @@ def test_dense_search_returns_doc_ids_by_cosine(spec: dict) -> None:
     assert retr.search_batch(["apple", "durian"], 2) == [retr.search("apple", 2), retr.search("durian", 2)]
 
 
+@needs_faiss
 def test_dense_k_larger_than_corpus_and_ivf() -> None:
     emb = bow_encode(DOCS)
     retr = DenseRetriever(bow_encode, build_faiss(emb, {"kind": "ivf", "nlist": 2, "nprobe": 2}))
@@ -172,6 +180,7 @@ def m3_cfg(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, toy_index: InvertedI
     return cfg
 
 
+@needs_faiss
 def test_encode_load_and_factory(m3_cfg: dict) -> None:
     with pytest.raises(FileNotFoundError, match="build_dense.py"):
         build_retriever(m3_cfg, "d")

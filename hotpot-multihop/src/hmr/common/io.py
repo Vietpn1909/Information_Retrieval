@@ -1,7 +1,8 @@
-"""Đọc/ghi JSONL, TREC run file và qrels.
+"""Đọc/ghi JSONL, TREC run file, vết từng hop và qrels.
 
 TREC run: ``qid  Q0  doc_id  rank  score  run_name`` (rank bắt đầu từ 1).
 Qrels:    ``qid  0  doc_id  rel``.
+Vết hop:  ``<run>.hops.jsonl`` cạnh run file, mỗi câu hỏi một dòng (xem ``write_hop_traces``).
 Khi đọc, doc_id được giữ dạng chuỗi vì pytrec_eval yêu cầu như vậy.
 """
 
@@ -9,8 +10,11 @@ from __future__ import annotations
 
 import json
 from collections.abc import Iterable, Iterator, Mapping, Sequence
+from dataclasses import asdict
 from pathlib import Path
 from typing import Any
+
+from hmr.common.interfaces import HopTrace, RetrievalResult
 
 Run = dict[str, dict[str, float]]
 Qrels = dict[str, dict[str, int]]
@@ -67,6 +71,35 @@ def read_trec_run(path: str | Path) -> Run:
             qid, _, doc_id, _, score, _ = parts
             run.setdefault(qid, {})[doc_id] = float(score)
     return run
+
+
+def hops_path(run_path: str | Path) -> Path:
+    """File vết hop đi kèm một run file: ``runs/x.txt`` -> ``runs/x.hops.jsonl``."""
+    return Path(run_path).with_suffix(".hops.jsonl")
+
+
+def write_hop_traces(path: str | Path, results: Iterable[RetrievalResult]) -> int:
+    """Ghi vết từng hop: ``{qid, config, latency_ms, hops: [{query, retrieved_ids, bridge_entities}]}``.
+
+    TREC run chỉ giữ xếp hạng cuối; file này giữ truy vấn, kết quả và thực thể cầu nối của từng hop.
+    """
+    return write_jsonl(
+        path,
+        (
+            {
+                "qid": r.qid,
+                "config": r.config_name,
+                "latency_ms": round(r.latency_ms, 3),
+                "hops": [asdict(h) for h in r.hops],
+            }
+            for r in results
+        ),
+    )
+
+
+def read_hop_traces(path: str | Path) -> dict[str, list[HopTrace]]:
+    """Đọc vết hop thành ``{qid: [HopTrace, ...]}`` theo thứ tự hop."""
+    return {rec["qid"]: [HopTrace(**h) for h in rec["hops"]] for rec in read_jsonl(path)}
 
 
 def write_qrels(path: str | Path, qrels: Mapping[str, Iterable[int]]) -> None:
