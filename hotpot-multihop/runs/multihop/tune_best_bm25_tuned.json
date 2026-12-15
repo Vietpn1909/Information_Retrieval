@@ -1,0 +1,17 @@
+{
+  "expand": {
+    "beam": 5,
+    "max_entities": 3,
+    "hop_weight": 0.25
+  },
+  "entity": {
+    "beam": 1,
+    "max_entities": 1,
+    "hop_weight": 1.0
+  },
+  "entity_only": {
+    "beam": 1,
+    "max_entities": 3,
+    "hop_weight": 1.0
+  }
+}
