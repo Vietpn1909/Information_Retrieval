@@ -107,4 +107,4 @@ docs/        tài liệu chi tiết
 - **Chỉ mục ngược & nén postings:** [docs/INDEX.md](docs/INDEX.md).
 - **Truy xuất dày & lai (dense, hybrid, rerank):** [docs/DENSE.md](docs/DENSE.md).
 - **Sinh câu trả lời:** [docs/ANSWER.md](docs/ANSWER.md).
-- **Việc còn lại của từng người:** [docs/VIEC_CON_LAI.md](docs/VIEC_CON_LAI.md). Bản nháp báo cáo: [docs/BAO_CAO.md](docs/BAO_CAO.md), slide: [docs/SLIDE.md](docs/SLIDE.md).
+- **Báo cáo và slide:** bản nháp báo cáo [docs/BAO_CAO.md](docs/BAO_CAO.md), slide: [docs/SLIDE.md](docs/SLIDE.md).
