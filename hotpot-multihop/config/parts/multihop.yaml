@@ -1,0 +1,23 @@
+# [M4 – Cường] Truy xuất đa bước. Giá trị khởi điểm, CHƯA dò trên train.
+retrievers:
+  multihop_expand: {type: multihop_expand}
+  multihop_entity: {type: multihop_entity}
+  multihop_entity_only: {type: multihop_entity_only}
+multihop:
+  base: bm25_tuned   # đổi thành hybrid_rrf khi đã dựng dense
+  max_hops: 2
+  beam: 3            # số đoạn đầu dùng để sinh truy vấn hop sau
+  max_entities: 3    # số thực thể mỗi đoạn
+  depth: 100
+  rrf_k: 20
+  hop_weight: 1.0
+  experiments:
+    tune_split: train      # dò trên train, KHÔNG dùng dev
+    tune_questions: 1000
+    objective: both_gold@10
+    tiebreak: R@100
+    grid:
+      beam: [1, 2, 3, 5]
+      max_entities: [1, 3, 5]
+      hop_weight: [0.25, 0.5, 1.0]
+    both_gold_k: [2, 10]
