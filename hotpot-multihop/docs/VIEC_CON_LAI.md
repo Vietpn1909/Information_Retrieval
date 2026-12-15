@@ -42,7 +42,7 @@ Kết quả chính (dev, 7405 câu):
 
 - [x] **Soát lại nhãn 50 câu lỗi**: Hoàng Đức Cường đã soát (`runs/eval/loi_50.csv`), số liệu đã cập nhật trong `BAO_CAO.md`,
       slide và `loi_tong_hop.csv`.
-- [ ] **Điền họ tên, mã số sinh viên, giảng viên hướng dẫn** vào `BAO_CAO.md` và slide đầu của `docs/SLIDE.md`.
+- [x] **Điền họ tên, mã số sinh viên, giảng viên hướng dẫn** vào `BAO_CAO.md` và slide đầu của `docs/SLIDE.md`.
 - [ ] **Chốt slide và phân công người trình bày** từng phần. Thêm ảnh chụp demo vào slide (chạy demo: `docs/DANH_GIA.md`).
       Xuất PDF bằng extension Marp.
 - [ ] Nếu sửa code hoặc config sau này: chạy lại `run_ablation.py run`, `report` và `plot_results.py` (`docs/DANH_GIA.md`).

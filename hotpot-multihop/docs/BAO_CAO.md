@@ -1,6 +1,18 @@
 # Truy xuất đa bước trên HotpotQA: từ chỉ mục ngược đến truy xuất lặp có dẫn hướng
 
-Báo cáo bài tập lớn IT5411 Truy vấn dữ liệu, HUST. Nhóm: Nguyên (M1), Việt (M2), Khiêm (M3), Cường (M4), Vinh (M5).
+Báo cáo bài tập lớn học phần **Truy vấn dữ liệu (IT5411)**, HUST.
+
+Giảng viên hướng dẫn: Trần Đức Thắng, Lê Thanh Hương.
+
+Nhóm thực hiện:
+
+| Mã | Họ tên | MSSV |
+|---|---|---|
+| M1 (Nguyên) | Phạm Nguyễn Hùng Nguyên | 20260082E |
+| M2 (Việt) | Phạm Nguyên Việt | 20250751E |
+| M3 (Khiêm) | Phạm Gia Khiêm | 20260037E |
+| M4 (Cường) | Hoàng Đức Cường | 20225698 |
+| M5 (Vinh) | Nguyễn Quang Vinh | 20250752E |
 
 > Mọi số liệu đã chạy thật, lấy từ `runs/eval/`, `runs/sparse/`, `runs/dense/`, `runs/multihop/`, `runs/answer/`. Độ trễ ở
 > mục 5 đo trên cùng một máy cho mọi cấu hình.
@@ -300,7 +312,6 @@ nhãn tự động theo đúng thứ tự pipeline, rồi đọc từng câu đ�
 
 ## 7. Việc còn lại trước khi nộp
 
-- Điền họ tên, mã số sinh viên, giảng viên hướng dẫn.
 - Nếu sửa code hoặc config: chạy lại `run_ablation.py run`, `report` và `plot_results.py`.
 
 Cách chạy lại từng bảng: [DANH_GIA.md](DANH_GIA.md).

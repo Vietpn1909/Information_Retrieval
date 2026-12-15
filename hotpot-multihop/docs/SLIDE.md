@@ -5,16 +5,18 @@ title: Truy xuất đa bước trên HotpotQA
 ---
 
 <!-- Bản nháp slide dạng Marp (mở bằng extension "Marp for VS Code", xuất PDF/PPTX được).
-     Mọi số liệu đã điền từ runs/. Còn [CẦN BỔ SUNG] ở chỗ cần người thật: họ tên, MSSV, người trình bày, ảnh demo.
+     Mọi số liệu đã điền từ runs/. Còn [CẦN BỔ SUNG] ở chỗ cần người thật: người trình bày, ảnh demo.
      Mỗi slide khoảng 1 phút. -->
 
 # Truy xuất đa bước trên HotpotQA
 
 Từ chỉ mục ngược đến truy xuất lặp có dẫn hướng
 
-IT5411 Truy vấn dữ liệu, HUST
-Nguyên · Việt · Khiêm · Cường · Vinh
-**[CẦN BỔ SUNG: họ tên đầy đủ, MSSV, giảng viên hướng dẫn]**
+Học phần Truy vấn dữ liệu (IT5411), HUST
+Giảng viên hướng dẫn: Trần Đức Thắng, Lê Thanh Hương
+
+Phạm Nguyên Việt (20250751E) · Hoàng Đức Cường (20225698) · Phạm Gia Khiêm (20260037E)
+Phạm Nguyễn Hùng Nguyên (20260082E) · Nguyễn Quang Vinh (20250752E)
 
 ---
 
