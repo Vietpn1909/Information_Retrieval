@@ -40,8 +40,8 @@ Kết quả chính (dev, 7405 câu):
 
 ## 2. Còn lại: cần người thật
 
-- [ ] **Soát lại nhãn 50 câu lỗi** (`runs/eval/loi_50.csv`, cột `nhan_tay`). Nhãn do Claude gán. Nếu đổi nhãn, sửa bảng ở mục
-      5.5 của `BAO_CAO.md` và slide "Phân tích lỗi và demo".
+- [x] **Soát lại nhãn 50 câu lỗi**: Hoàng Đức Cường đã soát (`runs/eval/loi_50.csv`), số liệu đã cập nhật trong `BAO_CAO.md`,
+      slide và `loi_tong_hop.csv`.
 - [ ] **Điền họ tên, mã số sinh viên, giảng viên hướng dẫn** vào `BAO_CAO.md` và slide đầu của `docs/SLIDE.md`.
 - [ ] **Chốt slide và phân công người trình bày** từng phần. Thêm ảnh chụp demo vào slide (chạy demo: `docs/DANH_GIA.md`).
       Xuất PDF bằng extension Marp.

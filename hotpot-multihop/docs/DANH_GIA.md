@@ -90,8 +90,8 @@ kiểu OpenAI (vd. Ollama ở `http://localhost:11434/v1`). Khoá API để tron
   `CHI_TIET.md` và `DENSE.md`; các độ đo chất lượng thì trùng khớp (lệch tối đa 0.0001 ở rerank do số thực trên GPU). Dense và
   rerank chạy trên GPU, BM25 chạy trên CPU. GPU laptop chạm 89 °C khi chạy rerank nên độ trễ rerank cao hơn bình thường.
 - **Số liệu dense, lai, rerank chạy trên code M3 ở commit `de1d8e7`**, đúng bản đã merge vào `main` (PR #3).
-- **Nhãn 50 câu lỗi do Claude đọc và gán** (cột `nhan_tay`, `ghi_chu` trong `loi_50.csv`). Cần người trong nhóm soát lại trước
-  khi đưa vào báo cáo nộp.
+- **Nhãn 50 câu lỗi do Claude gán, Hoàng Đức Cường soát lại** (cột `nhan_tay`, `ghi_chu` trong `loi_50.csv`). Mẫu chỉ có 50
+  câu nên các tỉ lệ chỉ mang tính chỉ báo.
 - **EM/F1 chỉ chấm trên mẫu 200 câu dev** (seed 42, dùng chung cho mọi cấu hình), vì chấm cả 7405 câu quá tốn. Khoảng tin
   cậy vì vậy rộng hơn các độ đo truy xuất.
 - **LLM trả lời là Claude Haiku, chạy qua sub-agent của Claude Code**, mỗi lô 50 câu, chỉ được đọc file prompt. Đây không

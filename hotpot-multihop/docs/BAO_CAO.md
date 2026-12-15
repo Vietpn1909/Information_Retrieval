@@ -245,38 +245,39 @@ Một bài học thực nghiệm: khi đặt câu hỏi trước các đoạn v�
 ### 5.5 Phân tích lỗi
 
 Trong mẫu 200 câu, cấu hình tốt nhất (lai + rerank) có 73 câu đạt F1 dưới 0.5. Báo cáo lấy ngẫu nhiên 50 câu trong số này, gán
-nhãn tự động theo đúng thứ tự pipeline, rồi đọc từng câu để sửa nhãn (18 câu đổi nhãn). Hồ sơ đầy đủ:
+nhãn tự động theo đúng thứ tự pipeline, rồi đọc từng câu để sửa nhãn. Sau đó thành viên Hoàng Đức Cường soát lại toàn bộ và chỉnh 4 dòng (3 dòng đổi nhãn, 1 dòng chỉ sửa ghi chú), nên nhãn cuối khác nhãn tự động ở 20 câu. Hồ sơ đầy đủ:
 [`runs/eval/loi_50_ho_so.md`](../runs/eval/loi_50_ho_so.md), nhãn và lý do: `runs/eval/loi_50.csv`.
 
 | Nguyên nhân | Số câu | Tỉ lệ |
 |---|---|---|
-| Hop 1 không lấy được đoạn đúng | 1 | 2% |
+| Hop 1 không lấy được đoạn đúng | 2 | 4% |
 | Hop 1 đúng, trích sai thực thể cầu nối | 0 | 0% |
-| Hop 2 không lấy được đoạn đúng | 29 | 58% |
+| Hop 2 không lấy được đoạn đúng | 27 | 54% |
 | Đủ đoạn, LLM trả lời sai | 5 | 10% |
-| Nhãn gốc sai hoặc mơ hồ | 9 | 18% |
-| Trả lời đúng ý, khác cách viết | 6 | 12% |
+| Nhãn gốc sai hoặc mơ hồ | 8 | 16% |
+| Trả lời đúng ý, khác cách viết | 8 | 16% |
 
-> Nhãn do Claude đọc và gán, **nhóm cần soát lại trước khi nộp**.
+> Nhãn do Claude gán, sau đó được Hoàng Đức Cường soát lại. Mẫu chỉ có 50 câu nên các tỉ lệ chỉ mang tính chỉ báo.
 
-- **15/50 câu không phải lỗi của hệ thống**: nhãn gốc sai hoặc mơ hồ (9 câu), hoặc trả lời đúng ý nhưng khác cách viết (6 câu). Ví
+- **16/50 câu không phải lỗi của hệ thống**: nhãn gốc sai hoặc mơ hồ (8 câu), hoặc trả lời đúng ý nhưng khác cách viết (8 câu). Ví
   dụ, câu *"In what year was the most famous statute at Po Lin Monastery built?"* có đáp án gốc là *Tian Tan Buddha*, trong khi hệ
-  thống trả lời đúng là 1993. F1 vì vậy đánh giá thấp hệ thống.
-- **Trong 35 lỗi thật, 29 câu (83%) là trượt hop 2.** Ở 16 câu, đoạn hop 2 đã có trong danh sách nhưng ở hạng 6–100, ngoài tầm đọc
+  thống trả lời đúng là 1993. F1 vì vậy đánh giá thấp hệ thống. Tương tự, câu *"What type of art does The Consul and Arlecchino have in common?"* có đáp án gốc là *music*, còn hệ thống trả lời *opera*, cụ thể hơn và vẫn đúng.
+- **Trong 34 lỗi thật, 27 câu (79%) là trượt hop 2.** Ở 14 câu, đoạn hop 2 đã có trong danh sách nhưng ở hạng 6–100, ngoài tầm đọc
   của LLM; 13 câu còn lại nằm ngoài top-100.
 - Mẫu lỗi điển hình: *"When was the singer of Miss Emily's Picture born?"*. Đoạn hop 1 đứng hạng 1 và nêu tên ca sĩ John Conlee,
   nhưng bốn đoạn tiếp theo là Mick Jagger, Mariah Carey, Gwen Stefani và David Bowie. Bộ truy xuất hiểu "ca sĩ" và "ngày sinh", còn
   tên ca sĩ thì chỉ biết được **sau khi** đọc đoạn thứ nhất.
+- Trượt hop 1 (2 câu) có một ca đáng chú ý: câu hỏi gọi thực thể bằng biệt danh *"Prince of tenors"* chứ không bằng tiêu đề, nên đoạn về Franco Corelli nằm ngoài top-5 và hệ thống trả lời *unknown* thay vì *Rome*.
 - Nhóm "trích sai thực thể cầu nối" bằng 0 vì mẫu lỗi lấy từ cấu hình một lượt, chưa có bước trích thực thể.
-- **Đa bước sửa được bước tìm, chưa sửa được bước xếp hạng.** Chạy lại 29 câu trượt hop 2 bằng cấu hình 2 hop + rerank: 27 câu có
-  đủ 2 đoạn vàng trong top-100 (trước là 16), nhưng chỉ 3 câu có đủ trong top-5 mà bộ đọc nhận.
+- **Đa bước sửa được bước tìm, chưa sửa được bước xếp hạng.** Chạy lại 27 câu trượt hop 2 bằng cấu hình 2 hop + rerank: 25 câu có
+  đủ 2 đoạn vàng trong top-100 (trước là 14), nhưng chỉ 3 câu có đủ trong top-5 mà bộ đọc nhận.
 
 ## 6. Kết luận
 
 1. **Mỗi thành phần đóng góp một việc khác nhau.** BM25 và dense có R@100 ngang nhau nhưng bỏ sót những đoạn khác nhau, nên gộp lại
    mới tăng được recall. Rerank không tăng recall nhưng đưa nDCG@10 từ 0.805 lên 0.882.
 2. **Truy xuất một lượt có trần, và trần đó là hop 2.** Cấu hình một lượt tốt nhất vẫn trượt đoạn hop 2 khỏi top-10 ở 20.5% câu
-   bridge, và 83% lỗi thật trong mẫu phân tích thuộc loại này. Câu comparison thì gần như đã giải xong.
+   bridge, và 79% lỗi thật trong mẫu phân tích (27/34) thuộc loại này. Câu comparison thì gần như đã giải xong.
 3. **Đa bước nâng được trần đó.** Từ đoạn hop 1, hệ thống trích thực thể cầu nối bằng title của kho rồi truy xuất lần hai. Đoạn hop 2
    lọt top-100 ở 95.5% câu bridge (từ 87.2%). Có thêm rerank, cấu hình tốt nhất đạt nDCG@10 0.892, AllGold@10 0.843 và F1 0.621.
    So với lai + rerank một lượt, mỗi độ đo đều cao hơn với p < 0.001, mà mỗi câu chỉ tốn thêm 16 ms. Phần lợi nằm ở câu bridge;
@@ -284,7 +285,7 @@ nhãn tự động theo đúng thứ tự pipeline, rồi đọc từng câu đ�
 4. **Đa bước cần rerank đi kèm.** Không có rerank, 2 hop tăng recall nhưng làm MRR giảm. Thứ hạng câu comparison cũng kém đi (nDCG@10
    0.941 → 0.874), vì các đoạn hop 2 chen vào đầu danh sách.
 5. **Phần còn lại là xếp hạng, không phải tìm.** Sau đa bước, đoạn hop 2 đã có trong top-100 ở 95.5% câu bridge, nhưng còn 16.3% chưa
-   lên top-10. Trong mẫu lỗi, 27/29 câu trượt hop 2 nay có đủ đoạn vàng trong top-100, nhưng chỉ 3 câu lên được top-5.
+   lên top-10. Trong mẫu lỗi, 25/27 câu trượt hop 2 nay có đủ đoạn vàng trong top-100, nhưng chỉ 3 câu lên được top-5.
 6. **Về hiệu năng**, champion list r = 500 là lựa chọn hợp lý nhất cho truy xuất thưa. Nén delta + VByte giảm postings 3.4 lần mà
    kết quả không đổi, đổi lại truy vấn chậm hơn vì giải mã bằng Python. Skip pointer và chỉ mục phân tầng không có lợi trong cài
    đặt này.
@@ -299,7 +300,6 @@ nhãn tự động theo đúng thứ tự pipeline, rồi đọc từng câu đ�
 
 ## 7. Việc còn lại trước khi nộp
 
-- Soát lại nhãn 50 câu lỗi do Claude gán (mục 5.5).
 - Điền họ tên, mã số sinh viên, giảng viên hướng dẫn.
 - Nếu sửa code hoặc config: chạy lại `run_ablation.py run`, `report` và `plot_results.py`.
 

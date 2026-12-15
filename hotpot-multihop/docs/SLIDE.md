@@ -174,16 +174,16 @@ Xếp hạng lại chiếm hơn 90% thời gian của cấu hình tốt nhất; 
 
 | Nguyên nhân | Số câu |
 |---|---|
-| **Hop 2 không lấy được đoạn đúng** | **29 (58%)** |
-| Nhãn gốc sai / mơ hồ | 9 |
-| Đúng ý, khác cách viết | 6 |
+| **Hop 2 không lấy được đoạn đúng** | **27 (54%)** |
+| Nhãn gốc sai / mơ hồ | 8 |
+| Đúng ý, khác cách viết | 8 |
 | Đủ đoạn, bộ đọc trả lời sai | 5 |
-| Hop 1 sai | 1 |
+| Hop 1 sai | 2 |
 
 *"When was the singer of Miss Emily's Picture born?"*: đoạn hop 1 nêu tên John Conlee, nhưng 4 đoạn tiếp theo là Mick Jagger,
-Mariah Carey, Gwen Stefani, David Bowie. Với 2 hop: 27/29 câu loại này có đủ đoạn vàng trong top-100 (trước 16), chỉ 3 câu lên top-5.
+Mariah Carey, Gwen Stefani, David Bowie. Với 2 hop: 25/27 câu loại này có đủ đoạn vàng trong top-100 (trước 14), chỉ 3 câu lên top-5.
 
-**[CẦN BỔ SUNG: ảnh chụp demo; nhóm soát lại nhãn trước khi trình bày]**
+**[CẦN BỔ SUNG: ảnh chụp demo]**
 
 ---
 
