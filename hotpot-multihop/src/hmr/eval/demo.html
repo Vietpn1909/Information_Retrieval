@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Truy xuất đa bước trên HotpotQA</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: light-dark(#f6f7f5, #14181a); --panel: light-dark(#ffffff, #1c2225); --ink: light-dark(#1b2224, #e6eae8);
+    --muted: light-dark(#5c686b, #9aa7a8); --line: light-dark(#d9dfdc, #313a3d);
+    --accent: light-dark(#0b6570, #6cc3cd); --on-accent: light-dark(#ffffff, #0e1517);
+    --hit: light-dark(#fbe6a2, #5c4a12); --gold: light-dark(#1d6b3c, #7fd19d); --warn: light-dark(#9a3412, #f2a27e);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 60rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  h1 { font-size: 1.5rem; line-height: 1.25; margin: 0 0 .25rem; text-wrap: balance; }
+  h2 { font-size: 1.05rem; margin: 2rem 0 .6rem; }
+  p { margin: 0; }
+  .muted { color: var(--muted); font-size: .9rem; }
+  form { margin-top: 1.25rem; display: grid; grid-template-columns: 1fr auto; gap: .6rem; }
+  textarea, select, button { font: inherit; color: inherit; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+  textarea { grid-column: 1 / -1; padding: .65rem .75rem; min-height: 4.2rem; resize: vertical; width: 100%; }
+  select { padding: .5rem .6rem; min-width: 0; width: 100%; }
+  button { padding: .5rem 1.1rem; cursor: pointer; }
+  button[type=submit] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+  button:disabled { opacity: .6; cursor: progress; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  details { margin-top: .9rem; }
+  summary { cursor: pointer; color: var(--accent); }
+  .examples { display: grid; gap: .35rem; margin-top: .5rem; }
+  .examples button { text-align: left; padding: .45rem .7rem; font-size: .92rem; }
+  .facts { display: flex; flex-wrap: wrap; gap: .35rem 1.5rem; margin-top: 1.5rem; padding: .8rem 1rem; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+  .facts b { font-variant-numeric: tabular-nums; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; background: var(--panel); }
+  th, td { text-align: left; vertical-align: top; padding: .5rem .7rem; border: 1px solid var(--line); }
+  th { font-weight: 600; color: var(--muted); }
+  ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+  li.passage { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: .8rem 1rem; }
+  .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .7rem; margin-bottom: .3rem; }
+  .rank { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .title { font-weight: 600; }
+  .score { margin-left: auto; font-variant-numeric: tabular-nums; }
+  .tag { font-size: .82rem; font-weight: 600; color: var(--gold); }
+  .evidence { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  mark { background: var(--hit); color: inherit; border-radius: 2px; padding: 0 1px; }
+  .warn { color: var(--warn); }
+  #status { margin-top: 1rem; min-height: 1.5rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Truy xuất đa bước trên HotpotQA</h1>
+  <p class="muted">Tìm trong 105.862 đoạn Wikipedia. Đổi cấu hình để xem thứ hạng thay đổi ra sao với cùng một câu hỏi.</p>
+
+  <form id="form">
+    <textarea id="question" required aria-label="Câu hỏi tiếng Anh" placeholder="Nhập câu hỏi tiếng Anh"></textarea>
+    <select id="config" aria-label="Cấu hình truy xuất"></select>
+    <button type="submit" id="go">Tìm</button>
+  </form>
+  <details>
+    <summary>Câu hỏi mẫu từ tập dev</summary>
+    <div class="examples" id="examples"></div>
+  </details>
+
+  <p id="status" class="muted" role="status"></p>
+  <div id="result" hidden>
+    <div class="facts" id="facts"></div>
+    <h2>Các bước truy xuất</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Hop</th><th>Truy vấn</th><th>Năm đoạn đầu</th><th>Thực thể cầu nối</th></tr></thead>
+      <tbody id="hops"></tbody>
+    </table></div>
+    <h2>Đoạn văn xếp hạng</h2>
+    <p class="muted" style="margin-bottom:.6rem"><mark>Nền vàng</mark>: từ khớp truy vấn (sau khi rút gốc từ). <span class="evidence">Gạch chân</span>: câu được chọn làm dẫn chứng.</p>
+    <ol id="passages"></ol>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+let previous = null;  // kết quả trước đó của CÙNG câu hỏi, để so thứ hạng
+let latest = 0;
+
+function fact(label, value, cls) {
+  const p = el("p", cls); p.append(label + " "); p.append(el("b", "", value)); return p;
+}
+
+function render(data, question) {
+  const t = data.trace, label = $("config").selectedOptions[0].textContent;
+  const facts = [fact("Độ trễ:", t.latency_ms.toLocaleString("vi") + " ms"), fact("Số hop:", t.n_hops)];
+  if (data.answer) facts.unshift(fact("Trả lời:", data.answer));
+  if (data.known) {
+    facts.push(fact("Đáp án gốc:", data.known.answer), fact("Loại câu:", data.known.type));
+    if (data.known.missing_gold.length)
+      facts.push(fact("Đoạn vàng không lấy được:", data.known.missing_gold.join("; "), "warn"));
+  }
+  $("facts").replaceChildren(...facts);
+
+  $("hops").replaceChildren(...t.hops.map((h, i) => {
+    const tr = el("tr");
+    const q = el("td", "", h.query); q.append(el("div", "muted", "Sau tách từ: " + h.terms.join(" ")));
+    tr.append(el("td", "", i + 1), q, el("td", "", h.top_k.join("; ")), el("td", "", h.bridge_entities.join("; ") || "–"));
+    return tr;
+  }));
+
+  const before = previous && previous.question === question && previous.config !== t.config ? previous : null;
+  $("passages").replaceChildren(...data.ranked_passages.map(p => {
+    const li = el("li", "passage"), head = el("div", "head"), body = el("p");
+    head.append(el("span", "rank", p.rank), el("span", "title", p.title));
+    if (p.gold) head.append(el("span", "tag", "đoạn vàng"));
+    if (before) {
+      const old = before.ranks.get(p.doc_id);
+      head.append(el("span", "muted", old ? `${before.label}: hạng ${old}` : `${before.label}: ngoài top ${before.ranks.size}`));
+    }
+    head.append(el("span", "score muted", p.score));
+    p.sentences.forEach((segments, i) => {
+      const s = el("span", p.sent_ids.includes(i) ? "evidence" : "");
+      segments.forEach(([text, hit]) => s.append(hit ? el("mark", "", text) : text));
+      body.append(s, " ");
+    });
+    li.append(head, body); return li;
+  }));
+  $("result").hidden = false;
+  previous = { question, config: t.config, label, ranks: new Map(data.ranked_passages.map(p => [p.doc_id, p.rank])) };
+}
+
+async function search() {
+  const question = $("question").value.trim();
+  if (!question) return;
+  const ticket = ++latest;
+  $("go").disabled = true;
+  $("status").textContent = "Đang tìm… (lần đầu dùng một cấu hình sẽ mất thêm thời gian nạp)";
+  try {
+    const r = await fetch("/api/search", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question, config: $("config").value }) });
+    const data = await r.json();
+    if (ticket !== latest) return;
+    if (!r.ok) throw new Error(data.error);
+    render(data, question);
+    $("status").textContent = "";
+  } catch (e) {
+    if (ticket === latest) $("status").textContent = "Không tìm được: " + e.message;
+  } finally {
+    if (ticket === latest) $("go").disabled = false;
+  }
+}
+
+$("form").addEventListener("submit", e => { e.preventDefault(); search(); });
+$("config").addEventListener("change", search);
+$("question").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); search(); } });
+
+fetch("/api/meta").then(r => r.json()).then(meta => {
+  const groups = [["Trong bảng ablation", true], ["Cấu hình khác", false]].map(([label, main]) => {
+    const g = el("optgroup"); g.label = label;
+    g.append(...meta.configs.filter(c => c.main === main).map(c => { const o = el("option", "", c.label); o.value = c.name; return o; }));
+    return g;
+  });
+  $("config").replaceChildren(...groups.filter(g => g.children.length));
+  $("config").value = meta.configs.some(c => c.name === "bm25_tuned") ? "bm25_tuned" : meta.configs[0].name;
+  $("examples").replaceChildren(...meta.examples.map(x => {
+    const b = el("button", "", x.question); b.type = "button"; b.append(el("span", "muted", " (" + x.type + ")"));
+    b.onclick = () => { $("question").value = x.question; search(); };
+    return b;
+  }));
+}).catch(() => { $("status").textContent = "Không kết nối được server demo."; });
+</script>
+</body>
+</html>

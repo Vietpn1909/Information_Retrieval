@@ -1,0 +1,116 @@
+# [M5 – Vinh] Đánh giá & demo — được gộp tự động vào config/default.yaml.
+
+paths:
+  eval_dir: runs/eval       # bảng kết quả, phân tích lỗi [M5]
+  figures_dir: docs/hinh    # đồ thị dùng trong docs/ (runs/ bị gitignore với file ảnh) [M5]
+
+retrievers:
+  # Biến thể chỉ dùng cho bảng hiệu năng (trục 3). k1/b phải trùng bm25_tuned
+  # (tests/test_eval_ablation.py kiểm tra) để mỗi dòng chỉ khác nhau một yếu tố.
+  bm25_champion_r100:
+    type: bm25
+    index: stem
+    k1: 0.9
+    b: 1.0
+    pruning: {kind: champion, r: 100, rescore: true}
+  bm25_champion_noskip:     # như bm25_champion nhưng tra postings tuần tự (bước 1 = không skip)
+    type: bm25
+    index: stem
+    k1: 0.9
+    b: 1.0
+    pruning: {kind: champion, r: 500, rescore: true, skip_step: 1}
+  bm25_champion_skip8:      # bước skip tốt nhất theo runs/sparse/skip.csv
+    type: bm25
+    index: stem
+    k1: 0.9
+    b: 1.0
+    pruning: {kind: champion, r: 500, rescore: true, skip_step: 8}
+  bm25_vbyte:               # chờ chỉ mục nén stem_vbyte của M1
+    type: bm25
+    index: stem_vbyte
+    k1: 0.9
+    b: 1.0
+
+ablation:
+  split: dev
+  depth: 100                # độ sâu run (cần cho R@100)
+  warmup: 20                # số truy vấn chạy nháp trước khi đo độ trễ
+  trace_depth: 10           # số doc_id mỗi hop lưu trong trace
+  all_gold_k: [2, 5, 10, 20, 50, 100]   # tỉ lệ câu có ĐỦ mọi đoạn vàng trong top-k
+  hop_k: [10, 100]          # tỉ lệ hop 1 / hop 2 nằm trong top-k (câu bridge)
+  curve_k: [1, 2, 3, 5, 10, 20, 30, 50, 100]   # các điểm vẽ đường độ phủ theo k
+  bootstrap: {samples: 10000, seed: 42, measures: [nDCG@10, R@100, AllGold@10]}
+  # Thứ tự = thứ tự dòng trong bảng. ``vs`` = cấu hình đứng trước, chỉ khác MỘT yếu tố.
+  # Cấu hình chưa có trong ``retrievers`` (phần của thành viên khác chưa merge) -> dòng "chưa có".
+  # Khi M4 chốt tên cấu hình, chỉ cần sửa hai dòng hybrid_2hop / hybrid_2hop_rerank ở đây.
+  systems:
+    - {config: tfidf,               label: "TF-IDF lnc.ltc",            axes: [1]}
+    - {config: bm25_tuned,          label: "BM25 (k1=0.9, b=1.0)",      axes: [1, 3], vs: tfidf}
+    - {config: dense_bge,           label: "Dense BGE-small",           axes: [1], vs: bm25_tuned}
+    - {config: hybrid_rrf,          label: "Lai BM25 + dense (RRF)",    axes: [1], vs: dense_bge}
+    - {config: rerank_hybrid,       label: "Lai + rerank, 1 hop",       axes: [1], vs: hybrid_rrf}
+    - {config: hybrid_2hop,         label: "Lai, 2 hop",                axes: [1], vs: hybrid_rrf, owner: "M4"}
+    - {config: hybrid_2hop_rerank,  label: "Lai, 2 hop + rerank",       axes: [1], vs: hybrid_2hop, owner: "M4"}
+    - {config: bm25_vbyte,          label: "Nén delta + VByte",         axes: [3], vs: bm25_tuned, owner: "M1"}
+    - {config: bm25_champion_r100,  label: "Champion list r=100",       axes: [3], vs: bm25_tuned}
+    - {config: bm25_champion_noskip, label: "Champion r=500, không skip", axes: [3], vs: bm25_tuned}
+    - {config: bm25_champion,       label: "Champion r=500, skip √P",   axes: [3], vs: bm25_champion_noskip}
+    - {config: bm25_champion_skip8, label: "Champion r=500, skip 8",    axes: [3], vs: bm25_champion_noskip}
+    - {config: bm25_tiered,         label: "Chỉ mục phân tầng",         axes: [3], vs: bm25_tuned}
+
+# Chọn câu dẫn chứng (Supporting-Fact F1) — tham số dò trên train: runs/eval/dan_chung_tune.csv
+evidence:
+  top_passages: 2
+  per_passage: 1
+  lead: true
+  tune:
+    split: train
+    config: hybrid_rrf      # bộ truy xuất dùng khi dò
+    questions: 1000
+    seed: 42
+    top_passages: [2, 3, 4, 5]
+    per_passage: [0, 1, 2]
+    lead: [true, false]
+
+# Sinh câu trả lời: một lời gọi LLM, prompt cố định (src/hmr/eval/reader.py)
+reader:
+  top_k: 5                  # số đoạn đưa cho LLM
+  sample: {n: 200, seed: 42}   # mẫu ngẫu nhiên câu dev để chấm EM/F1
+  batch_size: 50            # số câu mỗi file prompt khi xuất
+  configs: [bm25_tuned, hybrid_rrf, rerank_hybrid]
+  oracle: true              # thêm điều kiện "gold": đưa đúng 2 đoạn vàng — trần của tầng LLM
+  # Demo gọi trực tiếp: endpoint kiểu OpenAI (vd. http://localhost:11434/v1 của Ollama). null = tắt.
+  base_url: null
+  model: null
+  api_key_env: null         # TÊN biến môi trường chứa khoá; không ghi khoá vào đây
+  max_tokens: 64
+  timeout_s: 60
+
+# Phân tích lỗi: lấy mẫu câu mà hệ thống tốt nhất trả lời sai
+errors:
+  config: rerank_hybrid
+  max_f1: 0.5               # "sai" = F1 dưới ngưỡng này; EM = 0 lẫn quá nhiều câu đúng ý khác cách viết
+  n: 50
+  seed: 42
+
+demo:
+  host: 127.0.0.1
+  port: 8000
+  k: 10
+  max_loaded: 2             # số cấu hình giữ trong bộ nhớ (mỗi cấu hình nạp một bản chỉ mục riêng)
+  featured: [5a8c7595554299585d9e36b6]   # câu "Kiss and Tell" trong README, luôn đứng đầu danh sách gợi ý
+  n_examples: 8             # tổng số câu dev gợi ý trên trang
+  example_seed: 42
+
+# Đồ thị (scripts/plot_results.py)
+plots:
+  dpi: 200
+  tradeoff_hide: [bm25_champion_noskip, bm25_champion_skip8]   # cùng nDCG với bm25_champion, điểm đè lên nhau
+  label_offsets:            # [dx, dy, căn lề] (điểm ảnh) cho nhãn dễ đè nhau; mặc định [9, 0, left]
+    bm25_champion: [-9, 8, right]
+    dense_bge: [9, -8, left]
+    hybrid_rrf: [9, -8, left]
+    rerank_hybrid: [-10, 9, right]
+  curve_systems: [bm25_tuned, hybrid_rrf, rerank_hybrid]   # mỗi hệ thống một khung trong hình độ phủ
+  # Màu theo HỌ phương pháp, cố định giữa các hình (bộ ba màu đã kiểm tra an toàn với người mù màu)
+  colors: {sparse: "#257de0", dense: "#f47230", multihop: "#00b894"}

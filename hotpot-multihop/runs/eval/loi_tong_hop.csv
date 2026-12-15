@@ -1,0 +1,7 @@
+nhan,nguyen_nhan,so_cau,ti_le_pct,bridge,comparison
+hop1_truot,Hop 1 không lấy được đoạn đúng,1,2.0,1,0
+sai_thuc_the_cau_noi,"Hop 1 đúng, trích sai thực thể cầu nối",0,0.0,0,0
+hop2_truot,Hop 2 không lấy được đoạn đúng,29,58.0,29,0
+llm_sai,"Đủ đoạn, LLM trả lời sai",5,10.0,4,1
+nhan_goc_mo_ho,Nhãn gốc sai hoặc mơ hồ,9,18.0,7,2
+dung_y_khac_cach_viet,"Trả lời đúng ý, khác cách viết",6,12.0,6,0
