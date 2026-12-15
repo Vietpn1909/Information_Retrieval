@@ -14,3 +14,9 @@ hybrid_rrf,Lai BM25 + dense (RRF),comparison,1487,0.636,0.5657,0.7613,0.1574
 rerank_hybrid,"Lai + rerank, 1 hop",all,7405,0.577,0.5019,0.7115,0.0967
 rerank_hybrid,"Lai + rerank, 1 hop",bridge,5918,0.5319,0.459,0.6627,0.0666
 rerank_hybrid,"Lai + rerank, 1 hop",comparison,1487,0.7565,0.6727,0.9056,0.2165
+hybrid_2hop,"Lai, 2 hop",all,7405,0.4716,0.4106,0.5814,0.0597
+hybrid_2hop,"Lai, 2 hop",bridge,5918,0.4581,0.3955,0.5708,0.0504
+hybrid_2hop,"Lai, 2 hop",comparison,1487,0.5253,0.4705,0.6236,0.0968
+hybrid_2hop_rerank,"Lai, 2 hop + rerank",all,7405,0.5807,0.505,0.7163,0.0975
+hybrid_2hop_rerank,"Lai, 2 hop + rerank",bridge,5918,0.5365,0.4628,0.6687,0.0674
+hybrid_2hop_rerank,"Lai, 2 hop + rerank",comparison,1487,0.7568,0.673,0.9058,0.2172

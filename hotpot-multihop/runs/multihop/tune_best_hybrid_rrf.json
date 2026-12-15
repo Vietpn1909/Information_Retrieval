@@ -1,0 +1,20 @@
+{
+  "expand": {
+    "beam": 1,
+    "max_entities": 3,
+    "hop_weight": 0.5,
+    "stop_titles": 2
+  },
+  "entity": {
+    "beam": 1,
+    "max_entities": 3,
+    "hop_weight": 1.0,
+    "stop_titles": 0
+  },
+  "entity_only": {
+    "beam": 1,
+    "max_entities": 5,
+    "hop_weight": 1.0,
+    "stop_titles": 0
+  }
+}

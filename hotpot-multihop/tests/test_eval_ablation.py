@@ -165,11 +165,14 @@ def test_configured_systems_are_consistent() -> None:
     assert {1, 3} <= {a for s in specs for a in s.axes}
     for s in specs:
         assert is_available(CFG, s.config) or s.owner, f"{s.config}: thiếu cấu hình thì phải ghi rõ chờ ai (owner)"
+    names = {s.config for s in specs}
+    for pair in CFG["ablation"].get("extra_pairs") or []:
+        assert len(pair) == 2 and set(pair) <= names, f"extra_pairs {pair}: phải là [trước, sau] trong ablation.systems"
 
 
 def test_efficiency_variants_differ_only_in_pruning() -> None:
     base = CFG["retrievers"]["bm25_tuned"]
-    for name in ("bm25_champion_r100", "bm25_champion_noskip", "bm25_champion_skip8", "bm25_vbyte"):
+    for name in ("bm25_champion_r100", "bm25_champion_noskip", "bm25_champion_skip8", "bm25_tuned_vbyte"):
         rcfg = CFG["retrievers"][name]
         assert (rcfg["type"], rcfg["k1"], rcfg["b"]) == (base["type"], base["k1"], base["b"]), name
 

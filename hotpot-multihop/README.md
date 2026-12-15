@@ -50,27 +50,30 @@ interface giữa các module. Các thành viên phát triển phần của mình
 | Nguyên | Chỉ mục ngược, chuẩn hoá văn bản, nén postings (delta + VByte) | ✅ Xong |
 | Việt | Truy xuất thưa: TF-IDF, BM25, tinh chỉnh k1/b, skip pointer, champion list, chỉ mục phân tầng | ✅ Xong |
 | Khiêm | Truy xuất dày & lai: BGE-small, FAISS, RRF, rerank bằng cross-encoder | ✅ Xong |
-| Cường | Truy xuất đa bước: sinh truy vấn bước 2, thực thể cầu nối, điều kiện dừng | Xong phần BM25, xem [docs/MULTIHOP.md](docs/MULTIHOP.md) |
-| Vinh | Đánh giá & demo: harness chấm điểm, ablation, đồ thị, phân tích lỗi, giao diện | ✅ Harness, demo, phân tích lỗi, nháp báo cáo ([chi tiết](docs/DANH_GIA.md)); dòng nén và 2 hop chờ M1, M4 |
+| Cường | Truy xuất đa bước: sinh truy vấn bước 2, thực thể cầu nối, điều kiện dừng | ✅ Xong, trên nền BM25 và nền lai ([docs/MULTIHOP.md](docs/MULTIHOP.md)) |
+| Vinh | Đánh giá & demo: harness chấm điểm, ablation, đồ thị, phân tích lỗi, giao diện | ✅ Xong ([chi tiết](docs/DANH_GIA.md), báo cáo [docs/BAO_CAO.md](docs/BAO_CAO.md)); còn soát nhãn 50 câu lỗi |
 | Việt | Sinh câu trả lời (FLAN-T5, EM / F1), lưu vết từng hop, đo thời gian chạy, bản nháp báo cáo và slide | ✅ Xong |
 
 ## Kết quả hiện có (tập dev)
 
-| Phương pháp | Recall@100 | nDCG@10 | F1 câu trả lời | Thời gian / câu |
-|---|---|---|---|---|
-| TF-IDF (lnc.ltc) | 0.909 | 0.683 | | 15 ms |
-| BM25 đã tinh chỉnh | 0.910 | 0.721 | 0.516 | 15 ms |
-| BM25 + champion list (r = 500) | 0.905 | 0.721 | | **7 ms** |
-| Dense BGE-small (FAISS flat) | 0.912 | 0.776 | | 12 ms |
-| Lai BM25 + dense (RRF) | **0.943** | 0.805 | 0.555 | 30 ms |
-| Lai + rerank bge-reranker-base (top-100) | **0.943** | **0.882** | **0.610** | 247 ms |
+| Phương pháp | Recall@100 | nDCG@10 | Đủ 2 đoạn vàng @10 | F1 câu trả lời | Thời gian / câu |
+|---|---|---|---|---|---|
+| TF-IDF (lnc.ltc) | 0.909 | 0.682 | 0.567 | | 11.8 ms |
+| BM25 đã tinh chỉnh | 0.910 | 0.721 | 0.594 | 0.516 | 12.2 ms |
+| BM25 + champion list (r = 500) | 0.905 | 0.721 | 0.593 | | **5.5 ms** |
+| Dense BGE-small (FAISS flat) | 0.912 | 0.776 | 0.642 | | 11.4 ms |
+| Lai BM25 + dense (RRF) | 0.943 | 0.805 | 0.716 | 0.555 | 26.3 ms |
+| Lai + rerank bge-reranker-base (top-100) | 0.943 | 0.882 | 0.811 | 0.610 | 231 ms |
+| Lai, 2 hop (thực thể cầu nối) | **0.973** | 0.803 | 0.771 | 0.599 | 47.4 ms |
+| **Lai, 2 hop + rerank** | **0.973** | **0.892** | **0.843** | **0.621** | 248 ms |
 
-Thời gian đo trên cùng một máy (`scripts/benchmark_latency.py`, `runs/latency/latency.csv`): BM25 và FAISS chạy CPU, mã hoá
-câu hỏi và rerank chạy GPU RTX 5070 Ti. F1: bộ đọc FLAN-T5-large với 5 đoạn đầu; mức trần khi đưa đúng 2 đoạn vàng là 0.790
-([docs/ANSWER.md](docs/ANSWER.md)).
+Toàn bộ 7405 câu dev, chạy bằng `scripts/run_ablation.py` trên cùng một máy: BM25 chạy CPU, dense và rerank chạy GPU RTX
+5070 Ti. Thời gian là trung vị ([docs/BAO_CAO.md](docs/BAO_CAO.md), `runs/eval/`). F1 dùng bộ đọc FLAN-T5-large với 5 đoạn
+đầu; mức trần khi đưa đúng 2 đoạn vàng là 0.790 ([docs/ANSWER.md](docs/ANSWER.md)).
 
-Truy xuất lai giảm tỉ lệ câu bridge có đoạn hop 2 trượt top-100 từ 19,2% xuống **12,8%**; phần
-còn lại là việc của truy xuất đa bước. Chi tiết phần dày & lai: [docs/DENSE.md](docs/DENSE.md).
+Tỉ lệ câu bridge có đoạn hop 2 trượt top-100 giảm từ 19,2% (BM25) xuống 12,8% (lai), rồi **4,6%** (lai, 2 hop). Cấu hình tốt
+nhất hơn lai + rerank một lượt ở cả nDCG@10, R@100 và đủ 2 đoạn vàng @10 (p < 0.001), nhưng chỉ hơn ở câu bridge. Chi tiết:
+[docs/DENSE.md](docs/DENSE.md), [docs/MULTIHOP.md](docs/MULTIHOP.md).
 
 ## Chạy thử
 

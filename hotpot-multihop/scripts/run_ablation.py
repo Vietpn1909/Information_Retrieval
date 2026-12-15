@@ -176,18 +176,20 @@ def cmd_report(cfg: Config, args: argparse.Namespace) -> None:
     boot = acfg["bootstrap"]
     types = {q["qid"]: q["type"] for q in questions}
     comparisons = []
-    for s in specs:
-        if s.vs not in per_query or s.config not in per_query:
+    # Cặp (trước, sau): cấu hình đứng trước theo ``vs``, cộng các cặp ngoài chuỗi trong ``extra_pairs``
+    pairs = [(s.vs, s.config) for s in specs if s.vs] + [(a, b) for a, b in acfg.get("extra_pairs") or []]
+    for vs, config in pairs:
+        if vs not in per_query or config not in per_query:
             continue
         for group in ("all", "bridge", "comparison"):
             qids = [q for q in ctx.qids if group in ("all", types[q])]
             for m in boot["measures"]:
                 c = paired_compare(
-                    [per_query[s.vs][q][m] for q in qids], [per_query[s.config][q][m] for q in qids],
+                    [per_query[vs][q][m] for q in qids], [per_query[config][q][m] for q in qids],
                     int(boot["samples"]), int(boot["seed"]),
                 )
                 comparisons.append({
-                    "config": s.config, "vs": s.vs, "group": group, "measure": m, "n": c.n,
+                    "config": config, "vs": vs, "group": group, "measure": m, "n": c.n,
                     "vs_mean": round(c.mean_a, 4), "mean": round(c.mean_b, 4), "diff": round(c.diff, 4),
                     "ci_low": round(c.ci_low, 4), "ci_high": round(c.ci_high, 4), "p": round(c.p_value, 4),
                 })

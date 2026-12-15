@@ -5,7 +5,8 @@ title: Truy xuất đa bước trên HotpotQA
 ---
 
 <!-- Bản nháp slide dạng Marp (mở bằng extension "Marp for VS Code", xuất PDF/PPTX được).
-     Slide có [CẦN BỔ SUNG] chờ kết quả của Nguyên, Cường, Vinh. Mỗi slide khoảng 1 phút. -->
+     Mọi số liệu đã điền từ runs/. Còn [CẦN BỔ SUNG] ở chỗ cần người thật: họ tên, MSSV, người trình bày, ảnh demo.
+     Mỗi slide khoảng 1 phút. -->
 
 # Truy xuất đa bước trên HotpotQA
 
@@ -13,6 +14,7 @@ Từ chỉ mục ngược đến truy xuất lặp có dẫn hướng
 
 IT5411 Truy vấn dữ liệu, HUST
 Nguyên · Việt · Khiêm · Cường · Vinh
+**[CẦN BỔ SUNG: họ tên đầy đủ, MSSV, giảng viên hướng dẫn]**
 
 ---
 
@@ -57,7 +59,7 @@ Chỉ mục ngược, TF-IDF, BM25 **tự cài đặt**. Mọi cấu hình xuấ
 | BM25: thời gian mỗi câu | 21,0 ms | 22,9 ms |
 
 Bỏ stopword: mỗi câu chấm ít postings hơn 11 lần, chất lượng không giảm.
-**[CẦN BỔ SUNG – Nguyên: soát lại số, thêm một ý về stemming]**
+Stemming (Porter): nDCG@10 +1,3 điểm (0,710 → 0,723).
 
 ---
 
@@ -70,7 +72,7 @@ Bỏ stopword: mỗi câu chấm ít postings hơn 11 lần, chất lượng kh�
 | **BM25 tinh chỉnh** (k1 = 0,9; b = 1,0) | **0,910** | **0,721** |
 
 - idf quan trọng nhất (bỏ idf: −6,8 điểm R@100)
-- Champion list r = 500: **nhanh hơn 2,3 lần**, chỉ mất 0,5 điểm R@100
+- Champion list r = 500: **nhanh hơn 2,2 lần**, chỉ mất 0,5 điểm R@100
 
 ---
 
@@ -108,7 +110,25 @@ Thực thể cầu nối = **tiêu đề Wikipedia** được nhắc trong đo�
 | Câu hỏi + thực thể | 0,932 | 62% | 13,7% |
 | **Chỉ thực thể** | **0,942** | **64%** | **10,3%** |
 
-**[CẦN BỔ SUNG – Cường: kết quả trên nền lai sau khi dò lại trên train]**
+Trên nền lai (dò lại trên train, chốt "chỉ thực thể"), dev:
+
+| Mỗi hop dùng lai | R@100 | nDCG@10 | Đủ 2 vàng @10 | Hop 2 trượt |
+|---|---|---|---|---|
+| Lai, 1 lượt | 0,943 | 0,805 | 72% | 12,8% |
+| Lai, 2 hop | **0,973** | 0,803 | 77% | **4,6%** |
+
+---
+
+## Đa bước + xếp hạng lại: cấu hình tốt nhất
+
+| | R@100 | nDCG@10 | Đủ 2 vàng @10 | Bridge đủ 2 vàng @10 | ms / câu |
+|---|---|---|---|---|---|
+| Lai + cross-encoder, 1 hop | 0,943 | 0,882 | 81% | 76% | 231 |
+| **Lai, 2 hop + cross-encoder** | **0,973** | **0,892** | **84%** | **80%** | 248 |
+
+- Hơn cấu hình một lượt tốt nhất ở cả ba độ đo, p < 0,001; chỉ thêm 16 ms mỗi câu
+- Lợi ích nằm trọn ở câu **bridge**; câu comparison không đổi (99,7%)
+- Không có xếp hạng lại, đa bước làm hỏng thứ tự câu comparison (nDCG@10 0,941 → 0,874)
 
 ---
 
@@ -120,32 +140,50 @@ Cùng bộ đọc FLAN-T5-large, 5 đoạn đầu, chỉ đổi bộ truy xuất
 |---|---|---|---|
 | BM25 | 0,405 | 0,516 | 44% |
 | Lai | 0,438 | 0,555 | 61% |
-| Lai + xếp hạng lại | **0,490** | **0,610** | **75%** |
+| Lai + xếp hạng lại | 0,490 | 0,610 | 75% |
+| Lai, 2 hop | 0,478 | 0,599 | 66% |
+| **Lai, 2 hop + xếp hạng lại** | **0,499** | **0,621** | **77%** |
 | 2 đoạn vàng (mức trần) | 0,649 | 0,790 | 100% |
 
-Truy xuất tốt hơn → trả lời tốt hơn; còn cách mức trần 18 điểm F1.
+Truy xuất tốt hơn → trả lời tốt hơn; còn cách mức trần 17 điểm F1.
 
 ---
 
 ## Thời gian chạy
 
-Cùng một máy, 500 câu dev, mỗi câu 100 kết quả:
+Cùng một máy (CPU Intel 24 luồng, RTX 5070 Ti), toàn bộ 7.405 câu dev, mỗi câu 100 kết quả:
 
-| | ms / câu |
+| | ms / câu (trung vị) |
 |---|---|
-| BM25 tinh chỉnh | 15,4 |
-| BM25 + champion list | **7,0** |
-| Dày BGE-small | 12,3 |
-| Lai (RRF) | 29,9 |
-| Lai + xếp hạng lại (GPU) | 246,9 |
+| BM25 tinh chỉnh | 12,2 |
+| BM25, postings nén VByte | 16,1 |
+| BM25 + champion list r = 500 | **5,5** |
+| Dày BGE-small (GPU) | 11,4 |
+| Lai (RRF) | 26,3 |
+| Lai, 2 hop | 47,4 |
+| Lai + xếp hạng lại (GPU) | 231,3 |
+| Lai, 2 hop + xếp hạng lại | 247,6 |
 
-Xếp hạng lại chiếm gần 90% thời gian của cấu hình tốt nhất.
+Xếp hạng lại chiếm hơn 90% thời gian của cấu hình tốt nhất; bước hop 2 chỉ thêm 16–21 ms.
 
 ---
 
 ## Phân tích lỗi và demo
 
-**[CẦN BỔ SUNG – Vinh: các loại lỗi kèm ví dụ; ảnh chụp demo]**
+50 câu sai (F1 < 0,5) của cấu hình một lượt tốt nhất, gán nhãn theo thứ tự pipeline:
+
+| Nguyên nhân | Số câu |
+|---|---|
+| **Hop 2 không lấy được đoạn đúng** | **29 (58%)** |
+| Nhãn gốc sai / mơ hồ | 9 |
+| Đúng ý, khác cách viết | 6 |
+| Đủ đoạn, bộ đọc trả lời sai | 5 |
+| Hop 1 sai | 1 |
+
+*"When was the singer of Miss Emily's Picture born?"*: đoạn hop 1 nêu tên John Conlee, nhưng 4 đoạn tiếp theo là Mick Jagger,
+Mariah Carey, Gwen Stefani, David Bowie. Với 2 hop: 27/29 câu loại này có đủ đoạn vàng trong top-100 (trước 16), chỉ 3 câu lên top-5.
+
+**[CẦN BỔ SUNG: ảnh chụp demo; nhóm soát lại nhãn trước khi trình bày]**
 
 ---
 
@@ -153,6 +191,8 @@ Xếp hạng lại chiếm gần 90% thời gian của cấu hình tốt nhất.
 
 - Truy xuất thưa tự cài đặt là mốc mạnh, nhưng thiếu từ khoá thì không cứu được
 - Lai + xếp hạng lại: R@100 0,910 → 0,943; nDCG@10 0,721 → 0,882
-- **[CẦN BỔ SUNG – Cường, Vinh: đóng góp của đa bước, kết luận cuối]**
+- Đa bước (thực thể cầu nối = tiêu đề Wikipedia): đoạn hop 2 trượt top-100 giảm 12,8% → 4,6%
+- Đa bước + xếp hạng lại là tốt nhất: nDCG@10 0,892, đủ 2 vàng @10 84%, F1 trả lời 0,621; lợi ích nằm ở câu bridge
+- Còn lại là bài toán **xếp hạng**: đoạn hop 2 đã có trong top-100 ở 95,5% câu bridge nhưng chưa lên top đầu
 
 Hạn chế: kho nhỏ hơn Wikipedia đầy đủ; nhãn hop 2 suy ra bằng quy tắc; bộ đọc không huấn luyện thêm.
