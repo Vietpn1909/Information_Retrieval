@@ -35,3 +35,31 @@ def test_skips_common_words_and_own_title() -> None:
     linker = TitleLinker(["Film Alpha", "Jean Dupont", "They", "After"])
     text = "Film Alpha is by Jean Dupont. They met. After that it ended."
     assert linker.extract(text, "Who directed it?", 5, "Film Alpha") == ["Jean Dupont"]
+
+
+def test_stop_when_question_names_top_titles() -> None:
+    # Câu hỏi nêu tên đoạn đứng đầu hop 1 -> stop_titles=1 bỏ hop 2; stop_titles=0 thì vẫn đi tiếp
+    question = "Is Film Alpha a drama?"
+    assert len(make("entity", stop_titles=1).search(question, 5).hops) == 1
+    assert len(make("entity", stop_titles=0).search(question, 5).hops) == 2
+
+
+def test_no_stop_when_title_missing_from_question() -> None:
+    # Bridge: title đoạn hop 1 không có trong câu hỏi -> không dừng
+    mh = make("entity", stop_titles=1)
+    assert not mh.answered_by_question("Where was the director born?", [(0, 1.0)])
+    assert mh.answered_by_question("Who directed Film Alpha?", [(0, 1.0)])
+
+
+def test_reranker_applied_after_fusion() -> None:
+    calls = []
+
+    def reverse(question, ranking, k):
+        calls.append(len(ranking))
+        return list(reversed(ranking))[:k]
+
+    res = make("entity", reranker=reverse, rerank_depth=50).search("Where was the director of Film Alpha born?", 5)
+    # gộp RRF: hai đoạn hoà điểm -> [0, 1] (doc_id nhỏ trước); bộ chấm lại đảo thứ tự
+    assert calls == [2]
+    assert [p.doc_id for p in res.ranked_passages] == [1, 0]
+    assert [p.rank for p in res.ranked_passages] == [1, 2]

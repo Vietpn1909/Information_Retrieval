@@ -79,7 +79,9 @@ Chọn **flan-t5-large, top_n = 5**. 10 đoạn chỉ thêm 0,4 điểm F1 mà c
 |---|---|---|---|---|---|
 | 5 đoạn đầu của `bm25_tuned` | 0,405 | 0,516 | 0,482 | 0,653 | 44,3% |
 | 5 đoạn đầu của `hybrid_rrf` | 0,438 | 0,555 | 0,520 | **0,693** | 61,2% |
-| 5 đoạn đầu của `rerank_hybrid` | **0,490** | **0,610** | **0,591** | 0,688 | **75,2%** |
+| 5 đoạn đầu của `rerank_hybrid` | 0,490 | 0,610 | 0,591 | 0,688 | 75,2% |
+| 5 đoạn đầu của `hybrid_2hop` | 0,478 | 0,599 | 0,577 | 0,689 | 66,2% |
+| 5 đoạn đầu của `hybrid_2hop_rerank` | **0,499** | **0,621** | **0,604** | 0,689 | **77,1%** |
 | 2 đoạn vàng (mức trần) | 0,649 | 0,790 | 0,807 | 0,724 | 100% |
 
 Bộ đọc cố định (flan-t5-large, 5 đoạn), chỉ đổi bộ truy xuất:
@@ -90,6 +92,11 @@ Bộ đọc cố định (flan-t5-large, 5 đoạn), chỉ đổi bộ truy xu�
   đủ 2 đoạn vàng, và F1 ở nhóm này chỉ 0,228 so với 0,737 khi đủ. Đây là phần truy xuất đa bước có thể cải thiện.
 - **Câu comparison không hưởng lợi từ xếp hạng lại** (0,693 → 0,688), vì truy xuất lai đã đưa đủ hai đoạn lên đầu.
   Với câu loại này, bộ đọc chứ không phải truy xuất là giới hạn: ngay cả với 2 đoạn vàng, F1 comparison chỉ 0,724.
+- **Đa bước tăng F1 ở câu bridge.** So với cấu hình một lượt tương ứng (kiểm định cặp theo câu, như `runs/eval/so_sanh.csv`):
+  - `hybrid_2hop` so với `hybrid_rrf`: F1 +4,4 điểm (KTC 95% [+3,8, +5,1]), câu bridge +5,7.
+  - `hybrid_2hop_rerank` so với `rerank_hybrid`: F1 +1,1 điểm ([+0,7, +1,4]), câu bridge +1,3. Cả hai p < 0,001.
+
+  Câu comparison không đổi ở cả hai cặp (p > 0,4). Khoảng cách tới mức trần còn 16,9 điểm F1.
 - **Điểm dev thấp hơn train** (F1 0,610 so với 0,738 với cùng cấu hình), vì dev của HotpotQA chỉ gồm câu khó (`hard`),
   còn train lấy mẫu cả ba mức. Không dùng dev để chọn tham số.
 

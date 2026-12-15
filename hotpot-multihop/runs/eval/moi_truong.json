@@ -3,24 +3,24 @@
     "config": "tfidf",
     "n": 7405,
     "depth": 100,
-    "setup_s": 4.4,
+    "setup_s": 1.7,
     "params": {
       "type": "tfidf",
       "index": "stem",
       "scheme": "lnc.ltc"
     },
     "machine": {
-      "platform": "Windows-10-10.0.26300-SP0",
-      "cpu": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
-      "cpu_count": 12,
-      "python": "3.11.15"
+      "platform": "Windows-10-10.0.26200-SP0",
+      "cpu": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+      "cpu_count": 24,
+      "python": "3.11.2"
     }
   },
   {
     "config": "bm25_tuned",
     "n": 7405,
     "depth": 100,
-    "setup_s": 1.9,
+    "setup_s": 1.1,
     "params": {
       "type": "bm25",
       "index": "stem",
@@ -28,17 +28,17 @@
       "b": 1.0
     },
     "machine": {
-      "platform": "Windows-10-10.0.26300-SP0",
-      "cpu": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
-      "cpu_count": 12,
-      "python": "3.11.15"
+      "platform": "Windows-10-10.0.26200-SP0",
+      "cpu": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+      "cpu_count": 24,
+      "python": "3.11.2"
     }
   },
   {
     "config": "dense_bge",
     "n": 7405,
     "depth": 100,
-    "setup_s": 16.5,
+    "setup_s": 5.0,
     "params": {
       "type": "dense",
       "model": "bge_small",
@@ -47,11 +47,11 @@
       }
     },
     "machine": {
-      "platform": "Windows-10-10.0.26300-SP0",
-      "cpu": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
-      "cpu_count": 12,
-      "python": "3.11.15",
-      "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU"
+      "platform": "Windows-10-10.0.26200-SP0",
+      "cpu": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+      "cpu_count": 24,
+      "python": "3.11.2",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti"
     },
     "dense_device": "cuda"
   },
@@ -59,7 +59,7 @@
     "config": "hybrid_rrf",
     "n": 7405,
     "depth": 100,
-    "setup_s": 3.6,
+    "setup_s": 2.6,
     "params": {
       "type": "hybrid",
       "components": [
@@ -75,11 +75,11 @@
       "depth": 200
     },
     "machine": {
-      "platform": "Windows-10-10.0.26300-SP0",
-      "cpu": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
-      "cpu_count": 12,
-      "python": "3.11.15",
-      "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU"
+      "platform": "Windows-10-10.0.26200-SP0",
+      "cpu": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+      "cpu_count": 24,
+      "python": "3.11.2",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti"
     },
     "dense_device": "cuda"
   },
@@ -87,7 +87,7 @@
     "config": "rerank_hybrid",
     "n": 7405,
     "depth": 100,
-    "setup_s": 45.3,
+    "setup_s": 6.9,
     "params": {
       "type": "rerank",
       "base": "hybrid_rrf",
@@ -95,19 +95,84 @@
       "rerank_depth": 100
     },
     "machine": {
-      "platform": "Windows-10-10.0.26300-SP0",
-      "cpu": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
-      "cpu_count": 12,
-      "python": "3.11.15",
-      "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU"
+      "platform": "Windows-10-10.0.26200-SP0",
+      "cpu": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+      "cpu_count": 24,
+      "python": "3.11.2",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti"
     },
     "dense_device": "cuda"
+  },
+  {
+    "config": "hybrid_2hop",
+    "n": 7405,
+    "depth": 100,
+    "setup_s": 3.7,
+    "params": {
+      "type": "multihop_entity_only",
+      "base": "hybrid_rrf",
+      "beam": 1,
+      "max_entities": 5,
+      "hop_weight": 1.0,
+      "stop_titles": 0
+    },
+    "machine": {
+      "platform": "Windows-10-10.0.26200-SP0",
+      "cpu": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+      "cpu_count": 24,
+      "python": "3.11.2",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti"
+    },
+    "dense_device": "cuda"
+  },
+  {
+    "config": "hybrid_2hop_rerank",
+    "n": 7405,
+    "depth": 100,
+    "setup_s": 7.8,
+    "params": {
+      "type": "multihop_entity_only",
+      "base": "hybrid_rrf",
+      "beam": 1,
+      "max_entities": 5,
+      "hop_weight": 1.0,
+      "stop_titles": 0,
+      "rerank_model": "bge_reranker",
+      "rerank_depth": 100
+    },
+    "machine": {
+      "platform": "Windows-10-10.0.26200-SP0",
+      "cpu": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+      "cpu_count": 24,
+      "python": "3.11.2",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti"
+    },
+    "dense_device": "cuda"
+  },
+  {
+    "config": "bm25_tuned_vbyte",
+    "n": 7405,
+    "depth": 100,
+    "setup_s": 0.2,
+    "params": {
+      "type": "bm25",
+      "index": "stem_vbyte",
+      "k1": 0.9,
+      "b": 1.0
+    },
+    "machine": {
+      "platform": "Windows-10-10.0.26200-SP0",
+      "cpu": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+      "cpu_count": 24,
+      "python": "3.11.2",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti"
+    }
   },
   {
     "config": "bm25_champion_r100",
     "n": 7405,
     "depth": 100,
-    "setup_s": 9.7,
+    "setup_s": 4.7,
     "params": {
       "type": "bm25",
       "index": "stem",
@@ -120,17 +185,18 @@
       }
     },
     "machine": {
-      "platform": "Windows-10-10.0.26300-SP0",
-      "cpu": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
-      "cpu_count": 12,
-      "python": "3.11.15"
+      "platform": "Windows-10-10.0.26200-SP0",
+      "cpu": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+      "cpu_count": 24,
+      "python": "3.11.2",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti"
     }
   },
   {
     "config": "bm25_champion_noskip",
     "n": 7405,
     "depth": 100,
-    "setup_s": 10.0,
+    "setup_s": 4.5,
     "params": {
       "type": "bm25",
       "index": "stem",
@@ -144,17 +210,18 @@
       }
     },
     "machine": {
-      "platform": "Windows-10-10.0.26300-SP0",
-      "cpu": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
-      "cpu_count": 12,
-      "python": "3.11.15"
+      "platform": "Windows-10-10.0.26200-SP0",
+      "cpu": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+      "cpu_count": 24,
+      "python": "3.11.2",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti"
     }
   },
   {
     "config": "bm25_champion",
     "n": 7405,
     "depth": 100,
-    "setup_s": 9.6,
+    "setup_s": 4.4,
     "params": {
       "type": "bm25",
       "index": "stem",
@@ -167,17 +234,18 @@
       }
     },
     "machine": {
-      "platform": "Windows-10-10.0.26300-SP0",
-      "cpu": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
-      "cpu_count": 12,
-      "python": "3.11.15"
+      "platform": "Windows-10-10.0.26200-SP0",
+      "cpu": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+      "cpu_count": 24,
+      "python": "3.11.2",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti"
     }
   },
   {
     "config": "bm25_champion_skip8",
     "n": 7405,
     "depth": 100,
-    "setup_s": 11.2,
+    "setup_s": 4.5,
     "params": {
       "type": "bm25",
       "index": "stem",
@@ -191,17 +259,18 @@
       }
     },
     "machine": {
-      "platform": "Windows-10-10.0.26300-SP0",
-      "cpu": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
-      "cpu_count": 12,
-      "python": "3.11.15"
+      "platform": "Windows-10-10.0.26200-SP0",
+      "cpu": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+      "cpu_count": 24,
+      "python": "3.11.2",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti"
     }
   },
   {
     "config": "bm25_tiered",
     "n": 7405,
     "depth": 100,
-    "setup_s": 13.0,
+    "setup_s": 5.3,
     "params": {
       "type": "bm25",
       "index": "stem",
@@ -219,10 +288,11 @@
       }
     },
     "machine": {
-      "platform": "Windows-10-10.0.26300-SP0",
-      "cpu": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
-      "cpu_count": 12,
-      "python": "3.11.15"
+      "platform": "Windows-10-10.0.26200-SP0",
+      "cpu": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+      "cpu_count": 24,
+      "python": "3.11.2",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti"
     }
   }
 ]

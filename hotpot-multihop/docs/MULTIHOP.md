@@ -58,7 +58,44 @@ Dev 7.405 câu, bộ truy xuất mỗi hop: `bm25_tuned`. Tham số dò trên 1.
 Title hop 2 nằm trong các thực thể trích được ở 17,5% số câu (`entity`) và 36,8% (`entity_only`).
 Đây là điểm nghẽn chính: tham số đã dò chỉ dùng đoạn đầu của hop 1 (`beam = 1`) để trích thực thể.
 
+## Nền truy xuất lai (`hybrid_rrf`)
+Mỗi hop dùng truy xuất lai BM25 + dense của M3 thay cho BM25. Dò lại trên cùng 1.000 câu train, lưới thêm `stop_titles ∈ {0, 2}`
+(bỏ hop 2 nếu title của 2 đoạn đầu hop 1 đều có trong câu hỏi, nhắm vào câu comparison). Tái lập:
+```bash
+uv run python scripts/multihop_experiments.py tune --base hybrid_rrf   # train: runs/multihop/tune_hybrid_rrf.csv
+uv run python scripts/multihop_experiments.py eval --base hybrid_rrf   # dev:   runs/multihop/dev_hybrid_rrf.csv
+```
+
+Tham số tốt nhất mỗi chiến lược trên train (mục tiêu đủ 2 đoạn @10, hoà thì xét R@100):
+
+| Chiến lược | beam | max_entities | hop_weight | stop_titles | Đủ 2 đoạn @10 (train) | R@100 (train) |
+|---|---|---|---|---|---|---|
+| expand | 1 | 3 | 0,5 | 2 | 0,772 | 0,9725 |
+| entity | 1 | 3 | 1,0 | 0 | 0,789 | 0,9780 |
+| entity_only | 1 | 5 | 1,0 | 0 | **0,809** | 0,9790 |
+
+Dev 7.405 câu (độ trễ đo trên máy bàn RTX 5070 Ti, dense chạy GPU):
+
+| Cấu hình | R@10 | R@100 | MAP | nDCG@10 | MRR | Comparison nDCG@10 | Đủ 2 đoạn @10 | Hop 2 trượt top-100 | ms/câu |
+|---|---|---|---|---|---|---|---|---|---|
+| hybrid_rrf | 0,8527 | 0,9425 | 0,7340 | 0,8049 | 0,9161 | 0,9411 | 0,7159 | 12,77% | – |
+| multihop_expand | 0,8598 | 0,9631 | 0,7337 | 0,8055 | 0,9144 | 0,9360 | 0,7298 | 8,17% | 67,8 |
+| multihop_entity | 0,8703 | 0,9735 | 0,7472 | 0,8161 | 0,9168 | 0,9387 | 0,7495 | 4,90% | 75,0 |
+| multihop_entity_only | 0,8800 | 0,9732 | 0,7307 | 0,8030 | 0,8789 | 0,8740 | 0,7710 | 4,55% | 43,5 |
+
+- Cả ba chiến lược đều tăng bao phủ trên nền lai, kể cả `expand` (trên nền BM25 thì không). `entity_only` tốt nhất theo mục tiêu đã
+  chọn trên train: đủ 2 đoạn @10 tăng 5,5 điểm, hop 2 trượt top-100 giảm từ 12,77% xuống 4,55%.
+- Cái giá vẫn như trên BM25: thứ tự đầu danh sách kém đi (MRR 0,916 → 0,879), nhất là câu comparison (nDCG@10 0,941 → 0,874),
+  vì danh sách hop 2 chỉ gồm tên thực thể chen vào top đầu.
+- `stop_titles = 2` không được chọn: trung bình trên 84 cặp tham số, nó tăng nDCG@10 comparison 1,3 điểm nhưng giảm nhẹ R@100,
+  và mục tiêu (đủ 2 đoạn @10) gần như không đổi.
+- Cấu hình chốt trong `config/parts/multihop.yaml`: `hybrid_2hop` (= `entity_only` ở trên) và `hybrid_2hop_rerank` (thêm
+  cross-encoder `bge-reranker-base` chấm lại 100 đoạn đầu sau khi gộp hop, như `rerank_hybrid` của M3). Rerank sửa được phần
+  thứ tự bị kém đi mà vẫn giữ tập ứng viên rộng hơn. Trên dev, `hybrid_2hop_rerank` đạt nDCG@10 0,892, MRR 0,965, đủ 2 đoạn
+  @10 0,843 và comparison nDCG@10 0,993. So với `rerank_hybrid` một lượt, nDCG@10 +0,9, R@100 +3,1 và đủ 2 đoạn @10 +3,1 điểm,
+  cả ba với p < 0,001. F1 câu trả lời của FLAN-T5 là 0,621 (một lượt: 0,610). Bảng đầy đủ: `runs/eval/bang_ket_qua.md`, mục 5
+  của `BAO_CAO.md`.
+
 ### Hạn chế
-- Chưa kiểm định ý nghĩa thống kê.
-- Chưa thử với `hybrid_rrf` làm bộ truy xuất mỗi hop.
-- Một số tham số chọn ở biên lưới, có thể chưa tối ưu.
+- Chưa kiểm định ý nghĩa thống kê trong bảng của mục này (bảng ablation chung của M5 có kiểm định cặp).
+- Một số tham số chọn ở biên lưới (`beam = 1`, `max_entities = 5`), có thể chưa tối ưu.

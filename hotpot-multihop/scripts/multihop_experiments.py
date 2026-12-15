@@ -75,7 +75,11 @@ def evaluate(system: Any, questions: Sequence[Mapping[str, Any]], qrels: Any, do
         else:
             run[q["qid"]] = {str(d): float(v) for d, v in system.search(q["question"], depth)}
     per_query = evaluate_per_query(run, qrels, [q["qid"] for q in questions], cfg["eval"]["measures"])
-    row = {m: round(v, 4) for m, v in aggregate(per_query)[0][2].items()}
+    table = aggregate(per_query, {q["qid"]: {"type": q["type"]} for q in questions}, ["type"])
+    row = {m: round(v, 4) for m, v in table[0][2].items()}
+    for label, _, vals in table[1:]:  # tách theo loại câu: hop thừa làm hại câu comparison
+        kind = label.split("=")[1]
+        row[f"{kind}_R@100"], row[f"{kind}_nDCG@10"] = round(vals["R@100"], 4), round(vals["nDCG@10"], 4)
     ranked = {qid: [int(d) for d in scores] for qid, scores in run.items()}  # dict giữ đúng thứ hạng
     for k in cfg["multihop"]["experiments"]["both_gold_k"]:
         row[f"both_gold@{k}"] = round(statistics.fmean(set(q["gold_doc_ids"]) <= set(ranked[q["qid"]][:k]) for q in questions), 4)
@@ -121,7 +125,8 @@ def main() -> None:
     def make(strategy: str, searcher: Any, **over: Any) -> MultiHop:
         p = {**mcfg, **over}
         return MultiHop(searcher, docs, linker, strategy, f"multihop_{strategy}", int(p["max_hops"]), int(p["beam"]),
-                        int(p["max_entities"]), int(p["depth"]), float(p["rrf_k"]), float(p["hop_weight"]))
+                        int(p["max_entities"]), int(p["depth"]), float(p["rrf_k"]), float(p["hop_weight"]),
+                        stop_titles=int(p.get("stop_titles", 0)))
 
     rows: list[dict[str, Any]] = []
     if args.command == "tune":

@@ -25,11 +25,6 @@ retrievers:
     k1: 0.9
     b: 1.0
     pruning: {kind: champion, r: 500, rescore: true, skip_step: 8}
-  bm25_vbyte:               # chờ chỉ mục nén stem_vbyte của M1
-    type: bm25
-    index: stem_vbyte
-    k1: 0.9
-    b: 1.0
 
 ablation:
   split: dev
@@ -51,12 +46,15 @@ ablation:
     - {config: rerank_hybrid,       label: "Lai + rerank, 1 hop",       axes: [1], vs: hybrid_rrf}
     - {config: hybrid_2hop,         label: "Lai, 2 hop",                axes: [1], vs: hybrid_rrf, owner: "M4"}
     - {config: hybrid_2hop_rerank,  label: "Lai, 2 hop + rerank",       axes: [1], vs: hybrid_2hop, owner: "M4"}
-    - {config: bm25_vbyte,          label: "Nén delta + VByte",         axes: [3], vs: bm25_tuned, owner: "M1"}
+    - {config: bm25_tuned_vbyte,    label: "Nén delta + VByte",         axes: [3], vs: bm25_tuned, owner: "M1"}   # cấu hình trong parts/index.yaml
     - {config: bm25_champion_r100,  label: "Champion list r=100",       axes: [3], vs: bm25_tuned}
     - {config: bm25_champion_noskip, label: "Champion r=500, không skip", axes: [3], vs: bm25_tuned}
     - {config: bm25_champion,       label: "Champion r=500, skip √P",   axes: [3], vs: bm25_champion_noskip}
     - {config: bm25_champion_skip8, label: "Champion r=500, skip 8",    axes: [3], vs: bm25_champion_noskip}
     - {config: bm25_tiered,         label: "Chỉ mục phân tầng",         axes: [3], vs: bm25_tuned}
+  # Cặp so sánh ngoài chuỗi vs: [trước, sau]
+  extra_pairs:
+    - [rerank_hybrid, hybrid_2hop_rerank]   # 2 hop có hơn 1 hop khi cùng có rerank?
 
 # Chọn câu dẫn chứng (Supporting-Fact F1) — tham số dò trên train: runs/eval/dan_chung_tune.csv
 evidence:
@@ -109,7 +107,9 @@ plots:
   label_offsets:            # [dx, dy, căn lề] (điểm ảnh) cho nhãn dễ đè nhau; mặc định [9, 0, left]
     bm25_champion: [-9, 8, right]
     dense_bge: [9, -8, left]
-    hybrid_rrf: [9, -8, left]
+    hybrid_rrf: [-9, 9, right]
+    bm25_tuned: [9, -9, left]
+    bm25_tuned_vbyte: [9, 9, left]
     rerank_hybrid: [-10, 9, right]
   curve_systems: [bm25_tuned, hybrid_rrf, rerank_hybrid]   # mỗi hệ thống một khung trong hình độ phủ
   # Màu theo HỌ phương pháp, cố định giữa các hình (bộ ba màu đã kiểm tra an toàn với người mù màu)

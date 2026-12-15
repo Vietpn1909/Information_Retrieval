@@ -1,16 +1,24 @@
 # [M4 – Cường] Truy xuất đa bước. Tham số riêng từng chiến lược dò trên 1.000 câu train.
 retrievers:
+  # Mỗi hop dùng BM25 (runs/multihop/tune_best_bm25_tuned.json)
   multihop_expand: {type: multihop_expand, beam: 5, max_entities: 3, hop_weight: 0.25}
   multihop_entity: {type: multihop_entity, beam: 1, max_entities: 1, hop_weight: 1.0}
   multihop_entity_only: {type: multihop_entity_only, beam: 1, max_entities: 3, hop_weight: 1.0}
+  # Mỗi hop dùng truy xuất lai (runs/multihop/tune_best_hybrid_rrf.json) — tên khớp ablation.systems của M5
+  hybrid_2hop: &hybrid_2hop {type: multihop_entity_only, base: hybrid_rrf, beam: 1, max_entities: 5, hop_weight: 1.0, stop_titles: 0}
+  hybrid_2hop_rerank:         # + cross-encoder chấm lại 100 đoạn đầu sau khi gộp hop (như rerank_hybrid của M3)
+    <<: *hybrid_2hop
+    rerank_model: bge_reranker
+    rerank_depth: 100
 multihop:
-  base: bm25_tuned   # đổi thành hybrid_rrf khi đã dựng dense
+  base: bm25_tuned   # bộ truy xuất mỗi hop mặc định; cấu hình riêng ghi đè bằng khoá base
   max_hops: 2
   beam: 3            # số đoạn đầu dùng để sinh truy vấn hop sau
   max_entities: 3    # số thực thể mỗi đoạn
   depth: 100
   rrf_k: 20
   hop_weight: 1.0
+  stop_titles: 0     # >0: bỏ hop sau nếu title của chừng ấy đoạn đầu hop 1 đều có trong câu hỏi
   experiments:
     tune_split: train      # dò trên train, KHÔNG dùng dev
     tune_questions: 1000
@@ -20,4 +28,5 @@ multihop:
       beam: [1, 2, 3, 5]
       max_entities: [1, 3, 5]
       hop_weight: [0.25, 0.5, 1.0]
+      stop_titles: [0, 2]   # thêm sau khi dò cho BM25 (bản BM25 dùng 0)
     both_gold_k: [2, 10]

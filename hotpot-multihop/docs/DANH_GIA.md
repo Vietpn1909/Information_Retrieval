@@ -42,7 +42,7 @@ Không phải sửa code. Cấu hình chưa có được giữ trong bảng vớ
   `ablation.systems` (`config/parts/eval.yaml`), rồi chạy lại `run` và `report`. Điền `HopTrace.bridge_entities`
   thì phân tích lỗi mới tách được nhóm "trích sai thực thể cầu nối", và demo mới hiện được bảng từng hop.
 - **M1.** Khai báo chỉ mục `stem_vbyte` trong `config/parts/index.yaml`, dựng chỉ mục, rồi chạy `run`, `index-cost`,
-  `report`. Cấu hình `bm25_vbyte` đã chờ sẵn.
+  `report`. Bảng dùng cấu hình `bm25_tuned_vbyte` của M1 (`config/parts/index.yaml`).
 
 ## Các độ đo
 
@@ -56,7 +56,8 @@ Không phải sửa code. Cấu hình chưa có được giữ trong bảng vớ
 | Độ trễ p50, p95 | Đo từng câu một, sau 20 câu chạy nháp. |
 
 So sánh cặp: hiệu trung bình theo từng câu hỏi, khoảng tin cậy 95% bằng bootstrap 10 000 lần, p-value bằng kiểm định
-hoán vị đổi dấu. Kết quả ở `runs/eval/so_sanh.csv`.
+hoán vị đổi dấu. Kết quả ở `runs/eval/so_sanh.csv`. Mỗi cấu hình được so với cấu hình `vs` đứng trước; muốn so thêm một
+cặp ngoài chuỗi đó, khai báo `[trước, sau]` trong `ablation.extra_pairs` (hiện có: lai + rerank 1 hop so với 2 hop + rerank).
 
 ## File
 
