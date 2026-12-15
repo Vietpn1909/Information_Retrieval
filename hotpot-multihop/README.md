@@ -50,7 +50,7 @@ interface giữa các module. Các thành viên phát triển phần của mình
 | Nguyên | Chỉ mục ngược, chuẩn hoá văn bản, nén postings (delta + VByte) | Chưa bắt đầu |
 | Việt | Truy xuất thưa: TF-IDF, BM25, tinh chỉnh k1/b, skip pointer, champion list, chỉ mục phân tầng | ✅ Xong |
 | Khiêm | Truy xuất dày & lai: BGE-small, FAISS, RRF, rerank bằng cross-encoder | ✅ Xong |
-| Cường | Truy xuất đa bước: sinh truy vấn bước 2, thực thể cầu nối, điều kiện dừng | Chưa bắt đầu |
+| Cường | Truy xuất đa bước: sinh truy vấn bước 2, thực thể cầu nối, điều kiện dừng | Xong phần BM25, xem [docs/MULTIHOP.md](docs/MULTIHOP.md) |
 | Vinh | Đánh giá & demo: harness chấm điểm, ablation, đồ thị, phân tích lỗi, giao diện | Chưa bắt đầu |
 
 ## Kết quả hiện có (tập dev)

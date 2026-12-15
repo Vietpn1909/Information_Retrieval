@@ -1,16 +1,14 @@
-"""Số liệu nền: tỉ lệ câu bridge mà đoạn hop 2 KHÔNG nằm trong top-K của truy vấn gốc.
+"""Phân tích đoạn hop 2 của câu bridge trên dev: đa bước cứu / làm mất câu nào so với một bước [M4].
 
-Đây là lý do tồn tại của toàn bộ phần đa bước: nếu truy vấn gốc đã kéo được hop 2
-lên top-K thì không cần hop thứ hai.
-Hop 2 được xác định bằng heuristic trong ``hmr.data.hops`` (câu mơ hồ bị loại, có báo số).
+Ví dụ: uv run python scripts/analyze_hop2.py
+Ghi: runs/multihop/hop2_summary.csv và hop2_cases.csv
 """
 
 from __future__ import annotations
 
 import argparse
-import json
+import csv
 import logging
-from collections import Counter
 from pathlib import Path
 
 from tqdm import tqdm
@@ -18,85 +16,70 @@ from tqdm import tqdm
 from hmr.common.config import load_config
 from hmr.common.io import read_jsonl
 from hmr.common.log import setup_logging
+from hmr.data.corpus import Corpus
 from hmr.data.hops import GoldPassage, identify_hop2
+from hmr.multihop.entities import normalize
 from hmr.retrieval.factory import build_retriever
 
 logger = logging.getLogger("analyze_hop2")
 
 
+def rank_of(doc_id: int, ids: list[int]) -> int | None:
+    return ids.index(doc_id) + 1 if doc_id in ids else None
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--split", choices=["dev", "train", "all"], default="dev")
-    parser.add_argument("--retriever", default=None, help="Mặc định analysis.hop2_retriever")
-    parser.add_argument("--depth", type=int, default=None, help="Mặc định analysis.hop2_depth")
-    parser.add_argument("--limit", type=int, default=None)
-    parser.add_argument("--config-file", default=None)
     setup_logging()
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--configs", nargs="+", default=["multihop_entity", "multihop_entity_only"])
+    parser.add_argument("--limit", type=int, default=None, help="Chỉ chạy N câu (thử nhanh)")
     args = parser.parse_args()
 
-    cfg = load_config(args.config_file)
-    paths = cfg["paths"]
-    name = args.retriever or cfg["analysis"]["hop2_retriever"]
-    depth = args.depth or int(cfg["analysis"]["hop2_depth"])
+    cfg = load_config()
+    depth = int(cfg["multihop"]["depth"])
+    docs = Corpus.load(cfg["paths"]["corpus"]).docs
+    base = build_retriever(cfg, cfg["multihop"]["base"])
+    systems = {name: build_retriever(cfg, name) for name in args.configs}
+    questions = [q for q in read_jsonl(cfg["paths"]["questions"]) if q["split"] == "dev" and q["type"] == "bridge"]
 
-    bridge = [
-        q
-        for q in read_jsonl(paths["questions"])
-        if q["type"] == "bridge" and (args.split == "all" or q["split"] == args.split)
-    ]
-    if args.limit:
-        bridge = bridge[: args.limit]
-    needed = {d for q in bridge for d in q["gold_doc_ids"]}
-    docs = {d["doc_id"]: d for d in read_jsonl(paths["corpus"]) if d["doc_id"] in needed}
-    retriever = build_retriever(cfg, name)
-
-    methods: Counter[str] = Counter()
-    n_eval = hop2_miss = hop1_miss = any_miss = both_miss = 0
-    hop2_ranks: list[int] = []
-    for q in tqdm(bridge, desc=f"{name}@{depth}", unit="q"):
+    cases = []
+    for q in tqdm(questions[: args.limit], unit="q"):
         gold = [GoldPassage(d, docs[d]["title"], docs[d]["text"]) for d in q["gold_doc_ids"]]
-        hop2, method = identify_hop2(gold, q["answer"])
-        methods[method] += 1
+        hop2, _ = identify_hop2(gold, q["answer"])
         if hop2 is None:
             continue
-        hop1 = next(g.doc_id for g in gold if g.doc_id != hop2)
-        ranked = [d for d, _ in retriever.search(q["question"], depth)]
-        n_eval += 1
-        miss2, miss1 = hop2 not in ranked, hop1 not in ranked
-        hop2_miss += miss2
-        hop1_miss += miss1
-        any_miss += miss1 or miss2
-        both_miss += miss1 and miss2
-        if not miss2:
-            hop2_ranks.append(ranked.index(hop2) + 1)
+        before = rank_of(hop2, [d for d, _ in base.search(q["question"], depth)])
+        target = normalize(docs[hop2]["title"].split(" (")[0])
+        for name, system in systems.items():
+            res = system.search(q["question"], depth)
+            cases.append({
+                "config": name, "qid": q["qid"], "question": q["question"], "hop2_title": docs[hop2]["title"],
+                "rank_one_step": before, "rank_multihop": rank_of(hop2, [p.doc_id for p in res.ranked_passages]),
+                # entity linking có tìm ra đúng title hop 2 không
+                "bridge_found": any(normalize(e) == target for h in res.hops for e in h.bridge_entities),
+            })
 
-    pct = lambda x: 100 * x / n_eval if n_eval else 0.0  # noqa: E731
-    stats = {
-        "retriever": name,
-        "depth": depth,
-        "n_bridge": len(bridge),
-        "hop2_method": dict(methods),
-        "n_evaluated": n_eval,
-        "hop2_not_in_topK_pct": pct(hop2_miss),
-        "hop1_not_in_topK_pct": pct(hop1_miss),
-        "any_gold_not_in_topK_pct": pct(any_miss),
-        "both_not_in_topK_pct": pct(both_miss),
-        "median_hop2_rank_when_found": sorted(hop2_ranks)[len(hop2_ranks) // 2] if hop2_ranks else None,
-    }
-    logger.info(
-        "Câu bridge (%s): %d, xác định được hop 2: %d (%s)",
-        args.split,
-        len(bridge),
-        n_eval,
-        dict(methods),
-    )
-    logger.info(">>> Hop 2 KHÔNG nằm trong top-%d của %s: %.2f%%", depth, name, stats["hop2_not_in_topK_pct"])
-    logger.info("    (đối chứng) hop 1 không nằm trong top-%d: %.2f%%", depth, stats["hop1_not_in_topK_pct"])
-    logger.info("    thiếu ít nhất một đoạn vàng: %.2f%% | thiếu cả hai: %.2f%%", pct(any_miss), pct(both_miss))
-    out = Path(paths["runs_dir"]) / f"hop2_analysis_{name}_{args.split}.json"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(stats, ensure_ascii=False, indent=2), encoding="utf-8")
-    logger.info("Đã ghi %s", out)
+    summary = []
+    for name in args.configs:
+        rows = [c for c in cases if c["config"] == name]
+        for k in (10, depth):
+            hit = [(c["rank_one_step"] is not None and c["rank_one_step"] <= k,
+                    c["rank_multihop"] is not None and c["rank_multihop"] <= k) for c in rows]
+            summary.append({
+                "config": name, "k": k, "questions": len(rows),
+                "kept": sum(a and b for a, b in hit), "rescued": sum(b and not a for a, b in hit),
+                "lost": sum(a and not b for a, b in hit), "still_missed": sum(not a and not b for a, b in hit),
+                "bridge_found_pct": round(100 * sum(c["bridge_found"] for c in rows) / len(rows), 2),
+            })
+
+    out = Path(cfg["paths"]["runs_dir"]) / "multihop"
+    out.mkdir(parents=True, exist_ok=True)
+    for filename, rows in (("hop2_summary.csv", summary), ("hop2_cases.csv", cases)):
+        with (out / filename).open("w", encoding="utf-8-sig", newline="") as f:
+            writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+            writer.writeheader()
+            writer.writerows(rows)
+        logger.info("Đã ghi %s (%d dòng)", out / filename, len(rows))
 
 
 if __name__ == "__main__":

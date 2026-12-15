@@ -1,8 +1,8 @@
-# [M4 – Cường] Truy xuất đa bước. Giá trị khởi điểm, CHƯA dò trên train.
+# [M4 – Cường] Truy xuất đa bước. Tham số riêng từng chiến lược dò trên 1.000 câu train.
 retrievers:
-  multihop_expand: {type: multihop_expand}
-  multihop_entity: {type: multihop_entity}
-  multihop_entity_only: {type: multihop_entity_only}
+  multihop_expand: {type: multihop_expand, beam: 5, max_entities: 3, hop_weight: 0.25}
+  multihop_entity: {type: multihop_entity, beam: 1, max_entities: 1, hop_weight: 1.0}
+  multihop_entity_only: {type: multihop_entity_only, beam: 1, max_entities: 3, hop_weight: 1.0}
 multihop:
   base: bm25_tuned   # đổi thành hybrid_rrf khi đã dựng dense
   max_hops: 2

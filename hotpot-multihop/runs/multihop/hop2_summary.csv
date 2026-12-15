@@ -1,0 +1,5 @@
+﻿config,k,questions,kept,rescued,lost,still_missed,bridge_found_pct
+multihop_entity,10,5631,3394,228,34,1975,17.51
+multihop_entity,100,5631,4513,348,36,734,17.51
+multihop_entity_only,10,5631,3359,521,69,1682,36.8
+multihop_entity_only,100,5631,4487,562,62,520,36.8
