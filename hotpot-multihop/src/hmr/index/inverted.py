@@ -20,7 +20,7 @@ from typing import Any
 from tqdm import tqdm
 
 from hmr.common.tokenizer import tokenize
-from hmr.index.compression import PostingsCodec, get_codec
+from hmr.index.compression import BlockSkipTable, DeltaVByteCodec, PostingsCodec, get_codec
 
 logger = logging.getLogger(__name__)
 
@@ -155,6 +155,21 @@ class InvertedIndex:
             return []
         start = sum(tfs[:i])
         return list(positions[start : start + tfs[i]])
+
+    # ------------------------------------------------------------ dung lượng, skip pointer trên postings nén
+    def postings_bytes(self) -> tuple[int, int, int]:
+        """Số byte dữ liệu của (doc_ids, tfs, positions) cộng trên mọi term, không tính vỏ object Python."""
+        totals = [0, 0, 0]
+        for blob in self._postings.values():
+            for i, part in enumerate(blob):
+                totals[i] += memoryview(part).nbytes
+        return totals[0], totals[1], totals[2]
+
+    def block_skip_table(self, block: int) -> BlockSkipTable:
+        """Skip pointer theo khối ``block`` posting, đặt ngay trên postings nén (codec ``delta_vbyte``)."""
+        if not isinstance(self._codec, DeltaVByteCodec):
+            raise ValueError(f"Skip pointer theo khối cần codec '{DeltaVByteCodec.name}', chỉ mục dùng '{self._codec.name}'")
+        return BlockSkipTable(self._postings, self._df, block)
 
     # ------------------------------------------------------------ lưu / nạp
     def save(self, path: str | Path) -> None:

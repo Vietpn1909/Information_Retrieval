@@ -1,0 +1,28 @@
+# [M1 – Nguyên] Chỉ mục ngược & nén postings — được gộp tự động vào config/default.yaml.
+
+paths:
+  index_runs: runs/index    # bảng kết quả thí nghiệm [M1]
+
+indexes:
+  # Giống hệt "stem" (config/default.yaml), chỉ khác codec: gap cho doc_id + VByte cho mọi dãy số
+  stem_vbyte: {stem: true, remove_stopwords: true, include_title: true, codec: delta_vbyte}
+
+retrievers:
+  # bm25_tuned [M2] chạy trên chỉ mục nén. k1/b phải giống bm25_tuned (sparse.yaml);
+  # `index_experiments.py query` báo lỗi nếu hai cấu hình lệch nhau.
+  bm25_tuned_vbyte: {type: bm25, index: stem_vbyte, k1: 0.9, b: 1.0}
+
+# Thí nghiệm nén [M1 – Nguyên] — scripts/index_experiments.py
+compression:
+  base: stem                # chỉ mục gốc, không nén
+  compressed: stem_vbyte    # chỉ mục nén — phải cho kết quả giống hệt base
+  df_bins: [1, 10, 100, 1000, 10000]   # cận trên của các nhóm độ dài postings (df)
+  repeats: 5                # số lần đo thời gian lưu / nạp / giải mã (lấy trung vị)
+  depth: 100                # độ sâu run (cần cho R@100)
+  retrievers: [bm25, tfidf, bm25_tuned, bm25_champion]   # chạy trên cả hai chỉ mục rồi so từng byte
+  normalize_retriever: bm25   # k1/b mặc định: chưa dò trên biến thể nào nên so sánh stemming / stopword công bằng
+  skip:                     # skip pointer theo khối trên postings nén
+    blocks: [16, 32, 64, 128, 256]     # số posting mỗi khối
+    champion_block: 64      # cỡ khối khi lắp vào bm25_champion
+    df_ratio_bins: [3, 10, 100]        # gom cặp term theo tỉ lệ df dài / df ngắn
+    # số cặp term và seed: dùng chung sparse.skip [M2] để đo trên đúng bộ cặp của runs/sparse/skip.csv

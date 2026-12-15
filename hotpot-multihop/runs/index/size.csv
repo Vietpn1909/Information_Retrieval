@@ -1,0 +1,6 @@
+component,values,raw_mb,vbyte_mb,delta_vbyte_mb,bytes_per_value,ratio,terms_checked,terms_mismatched
+doc_id,4525820,18.1,12.86,6.28,1.389,2.88,192823,0
+tf,4525820,18.1,4.53,4.53,1.0,4.0,192823,0
+positions,6092640,24.37,6.19,6.19,1.016,3.94,192823,0
+total,15144280,60.58,23.57,17.0,1.123,3.56,192823,0
+positions (thử delta trong từng đoạn),6092640,24.37,6.19,6.15,1.01,3.96,192823,0

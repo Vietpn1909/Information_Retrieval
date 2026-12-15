@@ -1,0 +1,3 @@
+skip_table,r,n,table_ram_mb,build_s,latency_ms_mean,latency_ms_p95,queries_different
+skip.py [M2]: doc_id đã giải mã,500,7405,85.5,1.66,10.53,24.46,0
+khối 64 trên postings nén,500,7405,3.1,0.73,12.37,29.18,0

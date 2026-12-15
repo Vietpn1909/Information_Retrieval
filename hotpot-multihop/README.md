@@ -47,7 +47,7 @@ interface giữa các module. Các thành viên phát triển phần của mình
 
 | Thành viên | Phần việc | Tiến độ |
 |---|---|---|
-| Nguyên | Chỉ mục ngược, chuẩn hoá văn bản, nén postings (delta + VByte) | Chưa bắt đầu |
+| Nguyên | Chỉ mục ngược, chuẩn hoá văn bản, nén postings (delta + VByte) | ✅ Xong |
 | Việt | Truy xuất thưa: TF-IDF, BM25, tinh chỉnh k1/b, skip pointer, champion list, chỉ mục phân tầng | ✅ Xong |
 | Khiêm | Truy xuất dày & lai: BGE-small, FAISS, RRF, rerank bằng cross-encoder | ✅ Xong |
 | Cường | Truy xuất đa bước: sinh truy vấn bước 2, thực thể cầu nối, điều kiện dừng | Chưa bắt đầu |
@@ -95,4 +95,5 @@ docs/        tài liệu chi tiết
 - **Thành viên nhóm — đọc trước khi code:** [docs/HUONG_DAN_THANH_VIEN.md](docs/HUONG_DAN_THANH_VIEN.md)
   (đặc tả dữ liệu, những gì đã có, ai sở hữu file nào, cách thêm phần mới mà không conflict).
 - **Chi tiết cài đặt, toàn bộ bảng số liệu và minh chứng kiểm thử:** [docs/CHI_TIET.md](docs/CHI_TIET.md).
+- **Chỉ mục ngược & nén postings:** [docs/INDEX.md](docs/INDEX.md).
 - **Truy xuất dày & lai (dense, hybrid, rerank):** [docs/DENSE.md](docs/DENSE.md).

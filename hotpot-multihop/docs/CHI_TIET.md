@@ -182,14 +182,14 @@ config/parts/         cấu hình riêng từng phần, tự gộp: sparse.yaml 
 src/hmr/
   common/             interfaces.py (HỢP ĐỒNG CHUNG), tokenizer.py, io.py, config.py, log.py
   data/               hotpot.py, corpus.py, alignment.py, hops.py
-  index/       [M1]   inverted.py, compression.py (delta+VByte: TODO)
+  index/       [M1]   inverted.py, compression.py — xem INDEX.md
                [M2]   skip.py (skip pointer)
   retrieval/   [M2]   weighting.py, scoring.py, merge.py, bm25.py, tfidf.py, bm25_grid.py,
                       pruning.py, champion.py, tiered.py, factory.py
                [M3]   dense.py, hybrid.py, rerank.py — xem DENSE.md
   multihop/    [M4]   trích thực thể, sinh truy vấn hop 2: TODO
   eval/        [M5]   metrics.py
-scripts/              build_corpus, build_index, run_retrieval, evaluate, analyze_hop2,
+scripts/              build_corpus, build_index, run_retrieval, evaluate, analyze_hop2, index_experiments [M1],
                       sparse_experiments [M2], build_dense + dense_experiments [M3]
 tests/
 ```
