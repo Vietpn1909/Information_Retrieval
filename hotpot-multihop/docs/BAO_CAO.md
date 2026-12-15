@@ -139,6 +139,11 @@ Postings tính doc_id + tf và phần dựng thêm (champion list, tầng), khô
 chạm 89 °C và bị giảm xung khi chạy rerank, nên 1.1 giây cao hơn mức GPU này đạt được khi mát; máy
 của M3 (RTX 4090) đo được 0.18 giây.
 
+Đo lại nhanh trên một máy bàn (CPU Intel 24 luồng, RTX 5070 Ti; 500 câu dev, `scripts/benchmark_latency.py`,
+`runs/latency/latency.csv`): BM25 15 ms, champion list r = 500 7 ms, dense 12 ms, lai 30 ms, lai + rerank **247 ms** mỗi câu.
+Thứ tự và kết luận giữ nguyên; rerank vẫn chiếm gần 90% thời gian của cấu hình tốt nhất. **[CẦN BỔ SUNG – Vinh: chạy lại
+`run_ablation.py run` trên một máy không giảm xung để mọi dòng của bảng trên cùng điều kiện]**
+
 ### 5.4 Dẫn chứng và câu trả lời
 
 | LLM được đọc | Top-5 đủ 2 đoạn vàng | EM | F1 | Joint-F1 | Trả lời "unknown" | SP-F1 (toàn dev) |
@@ -157,6 +162,24 @@ EM, F1 và Joint-F1 chấm trên **mẫu 200 câu dev** chọn ngẫu nhiên (se
   xuất; một phần nhỏ có thể do điều kiện trần chỉ đưa 2 đoạn, ít nhiễu hơn 5 đoạn.
 - EM thấp ngay cả khi đọc đúng hai đoạn vàng (0.600), phần lớn vì khác cách viết: "40" so với "40 members", "Norwegian" so với
   "Norwegian language".
+
+**Kiểm chứng bằng bộ đọc thứ hai, trên toàn bộ dev.** Để loại trừ khả năng kết luận trên chỉ đúng với Claude Haiku hoặc với mẫu
+200 câu, nhóm chạy thêm FLAN-T5-large (mô hình mở, chạy trong máy, tất định) trên cả 7405 câu, cùng 5 đoạn đầu và cùng hàm chấm.
+Mô hình và số đoạn chọn trên 1000 câu train (`docs/ANSWER.md`, `runs/answer/tune.csv`).
+
+| FLAN-T5-large được đọc | Top-5 đủ 2 đoạn vàng | EM | F1 | F1 bridge | F1 comparison |
+|---|---|---|---|---|---|
+| BM25 | 44% | 0.405 | 0.516 | 0.482 | 0.653 |
+| Lai BM25 + dense | 61% | 0.438 | 0.555 | 0.520 | 0.693 |
+| Lai + rerank | 75% | 0.490 | 0.610 | 0.591 | 0.688 |
+| Đưa sẵn 2 đoạn vàng (trần) | 100% | 0.649 | 0.790 | 0.807 | 0.724 |
+
+Hai bộ đọc cho cùng thứ tự và cùng khoảng cách tới trần (17–18 điểm F1). Với lai + rerank, ở 25% số câu bộ đọc không nhận được
+đủ 2 đoạn vàng, và F1 ở nhóm này chỉ 0.23 so với 0.74 khi đủ. Riêng câu comparison không hưởng lợi từ rerank (0.693 → 0.688);
+ngay cả với 2 đoạn vàng, F1 comparison chỉ đạt 0.724, nên ở loại câu này bộ đọc mới là giới hạn.
+
+Một bài học thực nghiệm: khi đặt câu hỏi trước các đoạn văn và dặn "trả lời cụm từ ngắn hoặc yes/no", FLAN-T5 trả lời yes/no cho
+998/1000 câu (EM 3–5%). Đặt câu hỏi ở cuối theo đúng mẫu huấn luyện của FLAN nâng EM lên khoảng 0.59 trên cùng dữ liệu.
 
 ### 5.5 Phân tích lỗi
 
@@ -195,13 +218,18 @@ nhãn tự động theo đúng thứ tự pipeline, rồi đọc từng câu đ�
 4. **Về hiệu năng**, champion list r = 500 là lựa chọn hợp lý nhất cho truy xuất thưa. Skip pointer và chỉ mục phân tầng không có lợi
    trong cài đặt này.
 
-**Hạn chế.** Độ trễ của dense, rerank (GPU) và BM25 (CPU, Python thuần) không cùng loại phần cứng. EM/F1 chỉ chấm trên 200 câu. Thứ tự
+**Hạn chế.** Độ trễ của dense, rerank (GPU) và BM25 (CPU, Python thuần) không cùng loại phần cứng. EM/F1 của Claude Haiku chỉ chấm
+trên 200 câu (bộ đọc FLAN-T5 chấm toàn dev cho cùng kết luận). Thứ tự
 hop suy ra bằng heuristic, nên 287 câu bridge không xác định được bị loại khỏi các số liệu theo hop.
 
 ## 7. Việc còn lại trước khi nộp
 
-- M1: nén delta + VByte, rồi điền mục 4.1 và dòng "Nén delta + VByte" ở mục 5.3.
-- M4: hai cấu hình 2 hop, rồi điền mục 4.4, hai dòng cuối bảng 5.1, và kiểm chứng giả thuyết ở mục 5.2.
+- M1 (đã merge): điền mục 4.1 từ phần "Tóm tắt cho báo cáo chung" cuối `docs/INDEX.md`, và dòng "Nén delta + VByte" ở mục 5.3
+  (cấu hình `bm25_vbyte` của M5 và `bm25_tuned_vbyte` của M1 là một: giữ một tên).
+- M4 (đã merge bản chạy trên BM25): chuyển sang nền `hybrid_rrf`, dò lại trên train, chốt tên cấu hình với `ablation.systems`,
+  rồi điền mục 4.4, hai dòng cuối bảng 5.1, và kiểm chứng giả thuyết ở mục 5.2.
+- Thêm dòng FLAN-T5 cho cấu hình 2 hop: `scripts/answer_questions.py --run runs/<cấu hình 2 hop>.txt`.
+- Soát lại nhãn 50 câu lỗi do Claude gán (mục 5.5).
 - Chạy lại `run_ablation.py run`, `report` và `plot_results.py` sau mỗi lần merge.
 
 Cách chạy lại từng bảng: [DANH_GIA.md](DANH_GIA.md).

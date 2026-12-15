@@ -52,17 +52,22 @@ interface giữa các module. Các thành viên phát triển phần của mình
 | Khiêm | Truy xuất dày & lai: BGE-small, FAISS, RRF, rerank bằng cross-encoder | ✅ Xong |
 | Cường | Truy xuất đa bước: sinh truy vấn bước 2, thực thể cầu nối, điều kiện dừng | Xong phần BM25, xem [docs/MULTIHOP.md](docs/MULTIHOP.md) |
 | Vinh | Đánh giá & demo: harness chấm điểm, ablation, đồ thị, phân tích lỗi, giao diện | ✅ Harness, demo, phân tích lỗi, nháp báo cáo ([chi tiết](docs/DANH_GIA.md)); dòng nén và 2 hop chờ M1, M4 |
+| Việt | Sinh câu trả lời (FLAN-T5, EM / F1), lưu vết từng hop, đo thời gian chạy, bản nháp báo cáo và slide | ✅ Xong |
 
 ## Kết quả hiện có (tập dev)
 
-| Phương pháp | Recall@100 | nDCG@10 | Thời gian / câu |
-|---|---|---|---|
-| TF-IDF (lnc.ltc) | 0.909 | 0.683 | ~20 ms |
-| BM25 đã tinh chỉnh | **0.910** | **0.721** | ~19 ms |
-| BM25 + champion list (r = 500) | 0.905 | 0.721 | **~8 ms** |
-| Dense BGE-small (FAISS flat) | 0.912 | 0.776 | ~21 ms |
-| Lai BM25 + dense (RRF) | **0.943** | 0.805 | ~46 ms |
-| Lai + rerank bge-reranker-base (top-100) | **0.943** | **0.882** | ~180 ms (GPU) |
+| Phương pháp | Recall@100 | nDCG@10 | F1 câu trả lời | Thời gian / câu |
+|---|---|---|---|---|
+| TF-IDF (lnc.ltc) | 0.909 | 0.683 | | 15 ms |
+| BM25 đã tinh chỉnh | 0.910 | 0.721 | 0.516 | 15 ms |
+| BM25 + champion list (r = 500) | 0.905 | 0.721 | | **7 ms** |
+| Dense BGE-small (FAISS flat) | 0.912 | 0.776 | | 12 ms |
+| Lai BM25 + dense (RRF) | **0.943** | 0.805 | 0.555 | 30 ms |
+| Lai + rerank bge-reranker-base (top-100) | **0.943** | **0.882** | **0.610** | 247 ms |
+
+Thời gian đo trên cùng một máy (`scripts/benchmark_latency.py`, `runs/latency/latency.csv`): BM25 và FAISS chạy CPU, mã hoá
+câu hỏi và rerank chạy GPU RTX 5070 Ti. F1: bộ đọc FLAN-T5-large với 5 đoạn đầu; mức trần khi đưa đúng 2 đoạn vàng là 0.790
+([docs/ANSWER.md](docs/ANSWER.md)).
 
 Truy xuất lai giảm tỉ lệ câu bridge có đoạn hop 2 trượt top-100 từ 19,2% xuống **12,8%**; phần
 còn lại là việc của truy xuất đa bước. Chi tiết phần dày & lai: [docs/DENSE.md](docs/DENSE.md).
@@ -77,6 +82,7 @@ uv run python scripts/build_corpus.py                                     # tả
 uv run python scripts/build_index.py --index stem                         # dựng chỉ mục ngược
 uv run python scripts/run_retrieval.py --config bm25_tuned --split dev --k 100   # chạy truy xuất
 uv run python scripts/evaluate.py --run runs/bm25_tuned.txt               # chấm điểm
+uv run python scripts/answer_questions.py --run runs/bm25_tuned.txt       # sinh và chấm câu trả lời (cần --extra dense)
 ```
 
 ## Cấu trúc thư mục
@@ -97,3 +103,5 @@ docs/        tài liệu chi tiết
 - **Chi tiết cài đặt, toàn bộ bảng số liệu và minh chứng kiểm thử:** [docs/CHI_TIET.md](docs/CHI_TIET.md).
 - **Chỉ mục ngược & nén postings:** [docs/INDEX.md](docs/INDEX.md).
 - **Truy xuất dày & lai (dense, hybrid, rerank):** [docs/DENSE.md](docs/DENSE.md).
+- **Sinh câu trả lời:** [docs/ANSWER.md](docs/ANSWER.md).
+- **Việc còn lại của từng người:** [docs/VIEC_CON_LAI.md](docs/VIEC_CON_LAI.md). Bản nháp báo cáo: [docs/BAO_CAO.md](docs/BAO_CAO.md), slide: [docs/SLIDE.md](docs/SLIDE.md).

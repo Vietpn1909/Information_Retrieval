@@ -1,0 +1,17 @@
+# Sinh câu trả lời từ các đoạn đã truy xuất — được gộp tự động vào config/default.yaml.
+
+paths:
+  answer_dir: runs/answer   # bảng EM / F1; file dự đoán .jsonl không commit
+
+answer:
+  reader: flan_t5_large     # bộ đọc mặc định (chọn trên train: runs/answer/tune.csv)
+  top_n: 5                  # số đoạn đầu bảng xếp hạng đưa vào bộ đọc (chọn trên train)
+  readers:
+    flan_t5_base:
+      model: google/flan-t5-base
+    flan_t5_large:
+      model: google/flan-t5-large
+  max_input_tokens: 2048    # T5 dùng vị trí tương đối nên nhận được đầu vào dài hơn 512
+  max_new_tokens: 32
+  batch_size: 16
+  device: cpu               # "cuda" nếu có GPU; hoặc truyền --device cuda

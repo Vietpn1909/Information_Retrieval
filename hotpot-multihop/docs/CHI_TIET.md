@@ -188,6 +188,7 @@ src/hmr/
                       pruning.py, champion.py, tiered.py, factory.py
                [M3]   dense.py, hybrid.py, rerank.py — xem DENSE.md
   multihop/    [M4]   trích thực thể, sinh truy vấn hop 2: TODO
+  answer/             reader.py (FLAN-T5), metrics.py (EM / F1) — xem ANSWER.md
   eval/        [M5]   metrics.py
 scripts/              build_corpus, build_index, run_retrieval, evaluate, analyze_hop2, index_experiments [M1],
                       sparse_experiments [M2], build_dense + dense_experiments [M3]
