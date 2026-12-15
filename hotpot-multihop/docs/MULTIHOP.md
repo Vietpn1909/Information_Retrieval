@@ -46,7 +46,7 @@ Dev 7.405 câu, bộ truy xuất mỗi hop: `bm25_tuned`. Tham số dò trên 1.
 - `expand` kém hơn BM25 ở mọi độ đo xếp hạng và chậm nhất. Giả thuyết (chưa kiểm chứng): truy vấn dài gây nhiễu.
 
 ## Phân tích hop 2
-5.631 câu bridge dev xác định được đoạn hop 2. Tái lập: `uv run python scripts/analyze_hop2.py`.
+5.631 câu bridge dev xác định được đoạn hop 2. Tái lập: `uv run python scripts/analyze_multihop.py`.
 
 | Cấu hình | Top-k | Một bước | Đa bước | Cứu được | Làm mất |
 |---|---|---|---|---|---|
