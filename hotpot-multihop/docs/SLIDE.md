@@ -27,27 +27,27 @@ Phạm Nguyễn Hùng Nguyên (20260082E) · Nguyễn Quang Vinh (20250752E)
 1. Đoạn **Kiss and Tell (1945 film)** → vai diễn do **Shirley Temple** đóng
 2. Đoạn **Shirley Temple** → bà từng là **Chief of Protocol**
 
-"Shirley Temple" không có trong câu hỏi → tìm một lượt rất khó ra đoạn thứ hai.
+"Shirley Temple" không có trong câu hỏi → truy xuất đơn bước rất khó lấy được đoạn thứ hai.
 
 ---
 
 ## Dữ liệu và cách đo
 
-- HotpotQA *distractor*: 5.000 câu train (chọn tham số), 7.405 câu dev (báo cáo)
-- Kho chung **105.862 đoạn** Wikipedia; mỗi câu có đúng 2 đoạn vàng
-- Độ đo: R@100 (có bỏ sót không), nDCG@10 (thứ tự), cả 2 đoạn vàng trong top-10, EM / F1 câu trả lời
-- Chỉ số riêng: **% câu bridge có đoạn hop 2 trượt top-100**
+- HotpotQA *distractor*: 5.000 câu train (tinh chỉnh tham số), 7.405 câu dev (báo cáo)
+- Kho chung **105.862 đoạn** Wikipedia; mỗi câu có đúng 2 đoạn chuẩn (gold passage)
+- Độ đo: R@100 (có bỏ sót không), nDCG@10 (thứ tự), cả 2 đoạn chuẩn trong top-10, EM / F1 câu trả lời
+- Chỉ số riêng: **tỉ lệ câu bridge bỏ sót đoạn hop 2 ở top-100**
 
 ---
 
 ## Kiến trúc
 
 ```
-Câu hỏi → Truy xuất hop 1 → Thực thể cầu nối → Truy xuất hop 2 → Gộp & xếp hạng lại → Bộ đọc → Câu trả lời
+Câu hỏi → Truy xuất hop 1 → Thực thể cầu nối → Truy xuất hop 2 → Hợp nhất & xếp hạng lại → Mô hình đọc → Câu trả lời
           BM25 / dày / lai                      truy vấn mới       RRF, cross-encoder     FLAN-T5
 ```
 
-Chỉ mục ngược, TF-IDF, BM25 **tự cài đặt**. Mọi cấu hình xuất cùng định dạng, chấm cùng một harness.
+Chỉ mục ngược, TF-IDF, BM25 **tự cài đặt**. Mọi cấu hình xuất cùng định dạng, đánh giá bằng cùng một khung.
 
 ---
 
@@ -60,7 +60,7 @@ Chỉ mục ngược, TF-IDF, BM25 **tự cài đặt**. Mọi cấu hình xuấ
 | BM25: R@100 / nDCG@10 | 0,910 / 0,721 | **giống hệt** (trùng từng byte) |
 | BM25: thời gian mỗi câu | 21,0 ms | 22,9 ms |
 
-Bỏ stopword: mỗi câu chấm ít postings hơn 11 lần, chất lượng không giảm.
+Bỏ stopword: mỗi câu phải tính điểm ít posting hơn 11 lần, chất lượng không giảm.
 Stemming (Porter): nDCG@10 +1,3 điểm (0,710 → 0,723).
 
 ---
@@ -78,12 +78,12 @@ Stemming (Porter): nDCG@10 +1,3 điểm (0,710 → 0,723).
 
 ---
 
-## Một lượt tìm là không đủ
+## Giới hạn của truy xuất đơn bước
 
 Với BM25 đã tinh chỉnh:
 
-- Đoạn hop 1 trượt top-100: **3,5%** câu bridge
-- Đoạn hop 2 trượt top-100: **19,2%** câu bridge
+- Bỏ sót đoạn hop 1 ở top-100: **3,5%** câu bridge
+- Bỏ sót đoạn hop 2 ở top-100: **19,2%** câu bridge
 
 Tinh chỉnh tham số không giúp được (19,7% → 19,2%): vấn đề là **thiếu từ khoá**, không phải công thức.
 
@@ -91,63 +91,63 @@ Tinh chỉnh tham số không giúp được (19,7% → 19,2%): vấn đề là 
 
 ## Truy xuất dày, lai và xếp hạng lại
 
-| | R@100 | nDCG@10 | Cả 2 vàng @10 | Hop 2 trượt |
+| | R@100 | nDCG@10 | AllGold@10 | Bỏ sót hop 2 |
 |---|---|---|---|---|
 | BM25 | 0,910 | 0,721 | 59% | 19,2% |
 | Dày BGE-small | 0,912 | 0,776 | 64% | 18,2% |
 | Lai (RRF) | **0,943** | 0,805 | 72% | **12,8%** |
 | Lai + cross-encoder | **0,943** | **0,882** | **81%** | **12,8%** |
 
-BM25 và dày chỉ trùng 19% top-100 → gộp lại bổ sung cho nhau.
+BM25 và dày chỉ trùng 19% top-100 → hợp nhất để bổ sung cho nhau.
 
 ---
 
 ## Truy xuất đa bước
 
-Thực thể cầu nối = **tiêu đề Wikipedia** được nhắc trong đoạn hop 1 → truy vấn hop 2 → gộp RRF.
+Thực thể cầu nối = **tiêu đề Wikipedia** được nhắc trong đoạn hop 1 → truy vấn hop 2 → hợp nhất bằng RRF.
 
-| Mỗi hop dùng BM25 | R@100 | Đủ 2 vàng @10 | Hop 2 trượt |
+| Mỗi hop dùng BM25 | R@100 | AllGold@10 | Bỏ sót hop 2 |
 |---|---|---|---|
-| Một lượt | 0,910 | 59% | 19,2% |
+| Đơn bước | 0,910 | 59% | 19,2% |
 | Câu hỏi + thực thể | 0,932 | 62% | 13,7% |
 | **Chỉ thực thể** | **0,942** | **64%** | **10,3%** |
 
-Trên nền lai (dò lại trên train, chốt "chỉ thực thể"), dev:
+Trên nền lai (tinh chỉnh lại trên train, chọn "chỉ thực thể"), dev:
 
-| Mỗi hop dùng lai | R@100 | nDCG@10 | Đủ 2 vàng @10 | Hop 2 trượt |
+| Mỗi hop dùng lai | R@100 | nDCG@10 | AllGold@10 | Bỏ sót hop 2 |
 |---|---|---|---|---|
-| Lai, 1 lượt | 0,943 | 0,805 | 72% | 12,8% |
+| Lai, đơn bước | 0,943 | 0,805 | 72% | 12,8% |
 | Lai, 2 hop | **0,973** | 0,803 | 77% | **4,6%** |
 
 ---
 
 ## Đa bước + xếp hạng lại: cấu hình tốt nhất
 
-| | R@100 | nDCG@10 | Đủ 2 vàng @10 | Bridge đủ 2 vàng @10 | ms / câu |
+| | R@100 | nDCG@10 | AllGold@10 | Bridge AllGold@10 | ms / câu |
 |---|---|---|---|---|---|
 | Lai + cross-encoder, 1 hop | 0,943 | 0,882 | 81% | 76% | 231 |
 | **Lai, 2 hop + cross-encoder** | **0,973** | **0,892** | **84%** | **80%** | 248 |
 
-- Hơn cấu hình một lượt tốt nhất ở cả ba độ đo, p < 0,001; chỉ thêm 16 ms mỗi câu
+- Hơn cấu hình đơn bước tốt nhất ở cả ba độ đo, p < 0,001; chỉ thêm 16 ms mỗi câu
 - Lợi ích nằm trọn ở câu **bridge**; câu comparison không đổi (99,7%)
-- Không có xếp hạng lại, đa bước làm hỏng thứ tự câu comparison (nDCG@10 0,941 → 0,874)
+- Không có xếp hạng lại, đa bước làm giảm chất lượng xếp hạng câu comparison (nDCG@10 0,941 → 0,874)
 
 ---
 
 ## Sinh câu trả lời
 
-Cùng bộ đọc FLAN-T5-large, 5 đoạn đầu, chỉ đổi bộ truy xuất (dev):
+Cùng mô hình đọc FLAN-T5-large, 5 đoạn đầu, chỉ đổi bộ truy xuất (dev):
 
-| Ngữ cảnh | EM | F1 | Đủ 2 đoạn vàng |
+| Ngữ cảnh | EM | F1 | Đủ 2 đoạn chuẩn |
 |---|---|---|---|
 | BM25 | 0,405 | 0,516 | 44% |
 | Lai | 0,438 | 0,555 | 61% |
 | Lai + xếp hạng lại | 0,490 | 0,610 | 75% |
 | Lai, 2 hop | 0,478 | 0,599 | 66% |
 | **Lai, 2 hop + xếp hạng lại** | **0,499** | **0,621** | **77%** |
-| 2 đoạn vàng (mức trần) | 0,649 | 0,790 | 100% |
+| Cung cấp sẵn 2 đoạn chuẩn (giới hạn trên) | 0,649 | 0,790 | 100% |
 
-Truy xuất tốt hơn → trả lời tốt hơn; còn cách mức trần 17 điểm F1.
+Truy xuất tốt hơn → trả lời tốt hơn; còn cách giới hạn trên 17 điểm F1.
 
 ---
 
@@ -166,24 +166,24 @@ Cùng một máy (CPU Intel 24 luồng, RTX 5070 Ti), toàn bộ 7.405 câu dev,
 | Lai + xếp hạng lại (GPU) | 231,3 |
 | Lai, 2 hop + xếp hạng lại | 247,6 |
 
-Xếp hạng lại chiếm hơn 90% thời gian của cấu hình tốt nhất; bước hop 2 chỉ thêm 16–21 ms.
+Xếp hạng lại chiếm khoảng 80% thời gian của cấu hình tốt nhất; bước hop 2 chỉ thêm 16–21 ms.
 
 ---
 
 ## Phân tích lỗi và demo
 
-50 câu sai (F1 < 0,5) của cấu hình một lượt tốt nhất, gán nhãn theo thứ tự pipeline:
+50 câu sai (F1 < 0,5) của cấu hình đơn bước tốt nhất, gán nhãn theo thứ tự các bước xử lý:
 
 | Nguyên nhân | Số câu |
 |---|---|
-| **Hop 2 không lấy được đoạn đúng** | **27 (54%)** |
-| Nhãn gốc sai / mơ hồ | 8 |
-| Đúng ý, khác cách viết | 8 |
-| Đủ đoạn, bộ đọc trả lời sai | 5 |
-| Hop 1 sai | 2 |
+| **Bỏ sót đoạn hop 2** | **27 (54%)** |
+| Nhãn chuẩn sai / mơ hồ | 8 |
+| Đúng ý, khác cách diễn đạt | 8 |
+| Đủ đoạn, mô hình đọc trả lời sai | 5 |
+| Bỏ sót đoạn hop 1 | 2 |
 
 *"When was the singer of Miss Emily's Picture born?"*: đoạn hop 1 nêu tên John Conlee, nhưng 4 đoạn tiếp theo là Mick Jagger,
-Mariah Carey, Gwen Stefani, David Bowie. Với 2 hop: 25/27 câu loại này có đủ đoạn vàng trong top-100 (trước 14), chỉ 3 câu lên top-5.
+Mariah Carey, Gwen Stefani, David Bowie. Với 2 hop: 25/27 câu loại này có đủ đoạn chuẩn trong top-100 (trước 14), chỉ 3 câu lên top-5.
 
 **[CẦN BỔ SUNG: ảnh chụp demo]**
 
@@ -191,10 +191,10 @@ Mariah Carey, Gwen Stefani, David Bowie. Với 2 hop: 25/27 câu loại này có
 
 ## Kết luận
 
-- Truy xuất thưa tự cài đặt là mốc mạnh, nhưng thiếu từ khoá thì không cứu được
+- Truy xuất thưa tự cài đặt là mốc mạnh, nhưng không khắc phục được khi truy vấn thiếu từ khoá
 - Lai + xếp hạng lại: R@100 0,910 → 0,943; nDCG@10 0,721 → 0,882
-- Đa bước (thực thể cầu nối = tiêu đề Wikipedia): đoạn hop 2 trượt top-100 giảm 12,8% → 4,6%
-- Đa bước + xếp hạng lại là tốt nhất: nDCG@10 0,892, đủ 2 vàng @10 84%, F1 trả lời 0,621; lợi ích nằm ở câu bridge
+- Đa bước (thực thể cầu nối = tiêu đề Wikipedia): tỉ lệ bỏ sót đoạn hop 2 ở top-100 giảm 12,8% → 4,6%
+- Đa bước + xếp hạng lại là tốt nhất: nDCG@10 0,892, AllGold@10 84%, F1 trả lời 0,621; lợi ích nằm ở câu bridge
 - Còn lại là bài toán **xếp hạng**: đoạn hop 2 đã có trong top-100 ở 95,5% câu bridge nhưng chưa lên top đầu
 
-Hạn chế: kho nhỏ hơn Wikipedia đầy đủ; nhãn hop 2 suy ra bằng quy tắc; bộ đọc không huấn luyện thêm.
+Hạn chế: kho nhỏ hơn Wikipedia đầy đủ; nhãn hop 2 suy ra bằng quy tắc; mô hình đọc không huấn luyện thêm.

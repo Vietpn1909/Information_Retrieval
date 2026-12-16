@@ -53,7 +53,7 @@ Dev 7.405 câu, bộ truy xuất mỗi hop: `bm25_tuned`. Tham số dò trên 1.
 | entity | 10 | 60,9% | 64,3% | 228 | 34 |
 | entity | 100 | 80,8% | 86,3% | 348 | 36 |
 | entity_only | 10 | 60,9% | 68,9% | 521 | 69 |
-| entity_only | 100 | 80,8% | 89,6% | 562 | 62 |
+| entity_only | 100 | 80,8% | 89,7% | 562 | 62 |
 
 Title hop 2 nằm trong các thực thể trích được ở 17,5% số câu (`entity`) và 36,8% (`entity_only`).
 Đây là điểm nghẽn chính: tham số đã dò chỉ dùng đoạn đầu của hop 1 (`beam = 1`) để trích thực thể.

@@ -3,7 +3,7 @@
 Cần thêm matplotlib: uv sync --extra plot
 Hình ghi vào paths.figures_dir (docs/hinh/):
   hieu_qua_do_tre.png  nDCG@10 theo độ trễ p50 (thang log) + đường bao các cấu hình đáng dùng
-  loai_cau.png         tỉ lệ đủ 2 đoạn vàng trong top-10, bridge so với comparison
+  loai_cau.png         tỉ lệ đủ 2 đoạn chuẩn trong top-10, bridge so với comparison
   do_phu_hop.png       độ phủ hop 1 và hop 2 theo k
   bm25_k1_b.png        bề mặt dò tham số BM25 (số liệu của M2)
 """
@@ -96,7 +96,7 @@ def plot_tradeoff(cfg: Config, rows: Sequence[Mapping[str, str]], out: Path) -> 
     ax.set_xscale("log")
     low, high = min(p[1] for p in points), max(p[1] for p in points)
     ax.set_xlim(low / 1.6, high * 2.6)
-    ax.set_xlabel("Độ trễ trung vị mỗi câu (ms, thang log). Đường nối: các cấu hình không bị cấu hình nào vừa nhanh hơn vừa tốt hơn", color=MUTED, fontsize=9)
+    ax.set_xlabel("Độ trễ trung vị mỗi câu (ms, thang log). Đường nối: biên Pareto", color=MUTED, fontsize=9)
     ax.set_ylabel("nDCG@10", color=MUTED)
     ax.xaxis.set_major_formatter(lambda v, _: f"{v:g}")
     style(ax, "both")
@@ -122,9 +122,9 @@ def plot_by_type(cfg: Config, rows: Sequence[Mapping[str, str]], out: Path) -> N
     ax.set_yticks(range(len(labels)), labels, color=INK)
     ax.invert_yaxis()
     ax.set_xlim(0, 1.08)
-    ax.set_xlabel("Tỉ lệ câu có đủ 2 đoạn vàng trong top-10", color=MUTED)
+    ax.set_xlabel("Tỉ lệ câu có đủ 2 đoạn chuẩn trong top-10", color=MUTED)
     style(ax, "x")
-    title(ax, "Câu bridge là chỗ khó còn lại")
+    title(ax, "AllGold@10 theo loại câu hỏi")
     ax.legend(frameon=False, fontsize=9, ncols=2, loc="lower right", bbox_to_anchor=(1, 1.0))
     save(fig, out / "loai_cau.png", int(pcfg["dpi"]))
 
@@ -154,7 +154,7 @@ def plot_hop_coverage(cfg: Config, rows: Sequence[Mapping[str, str]], out: Path)
         style(ax, "y")
     axes[0][0].set_ylabel("Tỉ lệ câu bridge có đoạn trong top-k", color=MUTED)
     axes[0][0].legend(frameon=False, fontsize=9, loc="lower right")
-    fig.suptitle("Đoạn hop 2 khó lấy hơn đoạn hop 1 ở mọi cấu hình một lượt", x=0.01, ha="left", fontsize=11, fontweight="bold", color=INK)
+    fig.suptitle("Độ phủ đoạn hop 1 và hop 2 theo k ở các cấu hình đơn bước", x=0.01, ha="left", fontsize=11, fontweight="bold", color=INK)
     fig.tight_layout()
     save(fig, out / "do_phu_hop.png", int(pcfg["dpi"]))
 
